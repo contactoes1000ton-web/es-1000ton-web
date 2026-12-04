@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://es-1000ton.netlify.app/sitemap.xml
