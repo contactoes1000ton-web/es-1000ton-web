@@ -464,6 +464,35 @@
   .eq.sm{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.eq.sm i{width:3px;background:#ff3d8b;animation:eqb 1s infinite ease-in-out}.eq.sm i:nth-child(2){animation-delay:.2s}.eq.sm i:nth-child(3){animation-delay:.4s}
   @keyframes eqb{0%,100%{height:4px}50%{height:14px}}
   body.paused .eq.sm i{animation-play-state:paused}
+  .mp{display:grid;grid-template-columns:300px 1fr;gap:16px}
+  .mp-side{display:flex;flex-direction:column;gap:12px}
+  .mp-layers{display:flex;flex-wrap:wrap;gap:8px}
+  .mp-layer{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--stroke-2);background:var(--glass);color:var(--fg);cursor:pointer;font:inherit;font-size:13px}
+  .mp-layer i{width:10px;height:10px;border-radius:50%}
+  .mp-layer[aria-pressed="false"]{opacity:.4}
+  .mp-prog{padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--stroke);font-size:13px;color:var(--muted)}
+  .mp-prog b{color:var(--fg);font-size:18px}
+  .mp-card{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--stroke);min-height:150px}
+  .mp-card .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .mp-card h3{margin:6px 0 8px;font-size:1.2rem}
+  .mp-card p{color:var(--muted);margin:0 0 12px;line-height:1.55;font-size:14px}
+  .mp-card .chk{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:14px}
+  .mp-stage{position:relative;height:min(78vh,720px);border-radius:26px;overflow:hidden;border:1px solid var(--stroke-2);background:#05070d;touch-action:none;cursor:grab}
+  .mp-stage.drag{cursor:grabbing}
+  .mp-stage svg{width:100%;height:100%;display:block}
+  .mp-ctrl{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:8px}
+  .mp-ctrl button{width:42px;height:42px;border-radius:14px;border:1px solid var(--stroke-2);background:rgba(10,10,16,.75);backdrop-filter:blur(10px);color:var(--fg);font-size:20px;cursor:pointer}
+  .mp-legend{position:absolute;left:14px;bottom:14px;padding:8px 12px;border-radius:12px;background:rgba(10,10,16,.7);backdrop-filter:blur(10px);font-size:12px;color:var(--muted)}
+  .mpz{cursor:pointer}
+  .mpz text{font-family:var(--display);font-weight:700;letter-spacing:.12em;fill:#fff;paint-order:stroke;stroke:#05070d;stroke-width:5px;text-anchor:middle;pointer-events:none}
+  .mpm{cursor:pointer}
+  .mpm .ring{fill:none;stroke-width:2;opacity:.7}
+  .mpm.found .dot{opacity:.35}
+  .mpm.sel .ring{stroke:#fff;stroke-width:3;opacity:1}
+  .mpm text{font-size:13px;fill:#fff;paint-order:stroke;stroke:#05070d;stroke-width:4px;pointer-events:none}
+  .mp-edit{padding:14px;border-radius:16px;border:1px dashed #ff3d8b;background:rgba(255,61,139,.06);font-size:13px}
+  .mp-edit textarea,.mp-edit select,.mp-edit input{width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--stroke-2);background:rgba(0,0,0,.35);color:var(--fg);font:inherit}
+  @media (max-width:900px){.mp{grid-template-columns:1fr}.mp-stage{order:-1;height:62vh}}
 </style>
 </head>
 <body>
@@ -480,6 +509,7 @@
     <a href="#guias" data-i18n="nav.guides">Guías</a>
     <a href="#galeria" data-i18n="nav.gallery">Galería</a>
     <a href="#leonida" data-i18n="nav.leonida">Leonida</a>
+    <a href="#mapa" data-mp="nav">Mapa</a>
     <a href="#faq" data-i18n="nav.faq">Preguntas</a>
     <a href="#comunidad" data-i18n="nav.comm">Comunidad</a>
   </div>
@@ -554,7 +584,7 @@
       <div><div class="big-n">~212 GB</div><p data-i18n="t.size.p">Dato de PlayStation Store, sin confirmar por Rockstar.</p></div>
     </a>
 
-    <a class="tile t-map rise" style="animation-delay:.52s" href="#leonida">
+    <a class="tile t-map rise" style="animation-delay:.52s" href="#mapa">
       <span class="go">→</span>
       <svg class="mini-map" viewBox="0 0 300 200" aria-hidden="true"><path d="M60 20c40-10 90 0 120 20s30 50 50 70 40 40 20 60-60 20-90 10-50-30-80-30-50-20-40-50 0-70 20-80z" fill="none" stroke="url(#mg)" stroke-width="2"/><circle cx="210" cy="130" r="5" fill="#ff3d8b"/><circle cx="150" cy="60" r="4" fill="#8b5cf6"/><circle cx="110" cy="120" r="4" fill="#3dff9a"/><circle cx="250" cy="175" r="4" fill="#2dd4ee"/><defs><linearGradient id="mg"><stop stop-color="#ff3d8b"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs></svg>
       <div class="k" data-i18n="t.map.k">Mapa</div>
@@ -652,6 +682,52 @@
 </section>
 
 <!-- ===================== TEST ===================== -->
+<!-- ===================== MAPA INTERACTIVO ===================== -->
+<section class="block wrap" id="mapa" style="content-visibility:visible">
+  <div class="sec-head reveal in">
+    <div><div class="kicker" id="mpKicker">Mapa interactivo</div><h2 id="mpTitle">Explora <em>Leonida</em></h2></div>
+    <p id="mpLede">Nuestro mapa del estado. Arrastra para moverte, usa la rueda o los botones para hacer zoom y pulsa los puntos para ver qué esconden.</p>
+  </div>
+  <div class="mp">
+    <aside class="mp-side">
+      <input class="w-input" id="mpSearch" type="search">
+      <div class="mp-layers" id="mpLayers"></div>
+      <div class="mp-prog"><div><b id="mpFound">0</b>/<span id="mpTotal">0</span> <span id="mpFoundL">encontrados</span></div><div class="bar2"><i id="mpBar"></i></div></div>
+      <div class="mp-card" id="mpCard"></div>
+      <div class="mp-edit" id="mpEdit" hidden></div>
+    </aside>
+    <div class="mp-stage" id="mpStage">
+      <svg id="mpSvg" viewBox="0 0 1000 1000" role="img" aria-label="Mapa de Leonida">
+        <defs>
+          <linearGradient id="mpCoast" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d8b"/><stop offset=".5" stop-color="#ff9a3d"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+          <radialGradient id="mpSea" cx=".6" cy=".7" r=".9"><stop offset="0" stop-color="#0b1a2e"/><stop offset="1" stop-color="#05070d"/></radialGradient>
+          <pattern id="mpGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="rgba(120,180,255,.06)"/></pattern>
+          <filter id="mpGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g id="mpWorld">
+          <rect x="-1000" y="-1000" width="3000" height="3000" fill="url(#mpSea)"/>
+          <rect x="-1000" y="-1000" width="3000" height="3000" fill="url(#mpGrid)"/>
+          <path id="mpLand" d="M39 175 L55 173 L62 170 L82 169 L98 168 L122 170 L141 166 L155 168 L174 162 L197 155 L217 153 L240 152 L263 146 L281 147 L304 144 L324 149 L343 151 L369 151 L392 146 L410 147 L435 148 L453 143 L474 142 L497 141 L525 139 L542 140 L565 137 L591 138 L612 138 L637 134 L662 133 L684 131 L704 128 L723 128 L744 121 L768 122 L777 126 L793 125 L804 124 L812 123 L822 130 L833 140 L836 142 L842 146 L843 151 L847 160 L850 170 L854 181 L852 193 L853 199 L851 209 L853 220 L850 231 L846 240 L843 253 L845 261 L845 273 L841 287 L841 294 L840 304 L842 320 L837 337 L841 344 L836 358 L838 367 L834 382 L835 392 L836 398 L835 405 L838 423 L838 432 L844 439 L842 450 L839 461 L839 474 L838 483 L835 495 L830 510 L828 520 L827 529 L823 540 L825 550 L826 561 L813 569 L822 580 L815 588 L817 603 L813 612 L813 623 L805 632 L806 640 L806 649 L797 661 L804 665 L800 674 L797 682 L797 689 L794 697 L797 711 L793 717 L788 728 L790 732 L787 740 L780 755 L774 760 L774 775 L769 785 L764 795 L762 801 L759 809 L758 821 L751 824 L742 830 L740 838 L735 845 L731 848 L722 859 L720 861 L715 866 L706 867 L702 875 L696 879 L688 880 L684 881 L674 882 L670 884 L666 882 L659 880 L652 880 L648 879 L638 876 L634 871 L627 866 L629 865 L620 858 L611 855 L608 853 L602 847 L603 838 L599 832 L595 828 L596 819 L590 816 L585 807 L582 799 L582 795 L583 790 L576 779 L568 773 L560 770 L559 758 L554 756 L553 747 L545 742 L537 737 L533 727 L530 721 L524 715 L516 710 L515 702 L508 702 L502 692 L502 684 L498 676 L495 671 L489 666 L488 655 L484 647 L484 640 L484 629 L479 627 L478 617 L479 608 L475 599 L476 592 L469 582 L466 574 L469 562 L465 549 L466 544 L461 537 L458 525 L456 515 L460 509 L452 503 L442 493 L446 483 L443 473 L438 473 L429 461 L429 457 L423 452 L420 442 L415 436 L405 427 L407 426 L403 417 L393 416 L387 411 L382 403 L371 398 L374 398 L366 391 L356 386 L351 385 L343 385 L332 380 L323 378 L316 372 L309 374 L300 367 L288 366 L280 363 L273 364 L262 362 L258 356 L248 362 L234 358 L222 356 L214 355 L203 352 L194 351 L183 351 L172 350 L165 345 L154 347 L141 345 L132 345 L125 343 L118 342 L110 345 L98 343 L98 338 L88 336 L80 333 L72 332 L70 327 L65 326 L58 318 L56 318 L43 308 L43 306 L44 298 L39 293 L33 286 L33 278 L32 267 L29 262 L30 252 L32 242 L27 232 L29 223 L33 216 L32 208 L29 202 L28 193 L27 186 L32 181 Z" fill="#0d0b14" stroke="url(#mpCoast)" stroke-width="3" filter="url(#mpGlow)"/>
+          <g fill="#0d0b14" stroke="url(#mpCoast)" stroke-width="2">
+            <ellipse cx="672" cy="905" rx="22" ry="8" transform="rotate(-20 672 905)"/><ellipse cx="625" cy="925" rx="20" ry="7" transform="rotate(-15 625 925)"/><ellipse cx="578" cy="940" rx="18" ry="6"/><ellipse cx="532" cy="950" rx="18" ry="6"/><ellipse cx="486" cy="956" rx="16" ry="6"/><ellipse cx="442" cy="960" rx="14" ry="5"/>
+          </g>
+          <path d="M690 897 Q560 960 430 962" fill="none" stroke="#ffd36b" stroke-width="1.5" stroke-dasharray="4 5" opacity=".6"/>
+          <ellipse cx="660" cy="520" rx="55" ry="40" fill="#0b1a2e" stroke="rgba(120,180,255,.35)"/>
+          <g fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2">
+            <path d="M800 680 Q700 600 660 470 Q620 330 520 260 Q400 200 260 230 Q160 250 90 270"/>
+            <path d="M780 700 Q650 690 560 640 Q520 560 480 470"/>
+            <path d="M600 150 Q620 300 660 470"/>
+          </g>
+          <g id="mpZones"></g>
+          <g id="mpMarkers"></g>
+        </g>
+      </svg>
+      <div class="mp-ctrl"><button id="mpIn" aria-label="Acercar">+</button><button id="mpOut" aria-label="Alejar">−</button><button id="mpReset" aria-label="Centrar">⟲</button></div>
+      <div class="mp-legend" id="mpLegend"></div>
+    </div>
+  </div>
+</section>
+
 <section class="block wrap" id="test">
   <div class="sec-head reveal">
     <div><div class="kicker" data-i18n="q.kicker">Test</div><h2 data-i18n-html="q.title">¿Qué personaje de <em>Leonida</em> eres?</h2></div>
@@ -1612,7 +1688,7 @@ let colState={}; try{colState=JSON.parse(localStorage.getItem('es1000ton-cols')|
 function colHtml(){ return COLS.map(([k,n,max])=>{const v=colState[k]||0;return `<div class="ctr"><div style="flex:1"><b>${L(n)}</b><div class="bar2"><i style="width:${v/max*100}%"></i></div></div><button data-c="${k}" data-d="-1">−</button><span class="n">${v}/${max}</span><button data-c="${k}" data-d="1">+</button></div>`}).join(''); }
 function bindCols(){ document.querySelectorAll('#cols button').forEach(b=>b.onclick=()=>{ const [k,,max]=COLS.find(c=>c[0]===b.dataset.c); colState[k]=Math.max(0,Math.min(max,(colState[k]||0)+ +b.dataset.d)); try{localStorage.setItem('es1000ton-cols',JSON.stringify(colState))}catch(e){} $('#cols').innerHTML=colHtml(); bindCols(); }); }
 const GW={
- map:()=>{ setTimeout(()=>document.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{W.close();document.querySelector('#leonida').scrollIntoView({behavior:'smooth'});}));
+ map:()=>{ setTimeout(()=>{W.close();document.querySelector('#mapa').scrollIntoView({behavior:'smooth'});}); setTimeout(()=>document.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>{W.close();document.querySelector('#mapa').scrollIntoView({behavior:'smooth'});}));
    return head('Guía · Mapa|Guide · Map|Guide · Carte','Las 6 zonas de Leonida|Leonida’s 6 regions|Les 6 zones de Leonida')+`<p>${L('Del sur al norte del estado. Pulsa una zona para verla en el recorrido.|From the south to the north of the state. Tap a region to see it in the tour.|Du sud au nord de l’État. Touchez une zone pour la voir dans la visite.')}</p><div class="w-grid">${REGIONS.map((r,i)=>`<button class="w-card st-btn" style="text-align:left;border-radius:16px" data-reg="${i}"><b>${r.n}</b><small>${L(r.tag)}</small></button>`).join('')}</div>`; },
  missions:()=>head('Guía · Misiones|Guide · Missions|Guide · Missions','Cómo es la historia|How the story works|Comment fonctionne l’histoire')+
    `<div class="w-grid"><div class="w-card"><b>${L('Prólogo + 5 capítulos|Prologue + 5 chapters|Prologue + 5 chapitres')}</b><small>${L('Estructura de la historia|Story structure|Structure')}</small></div><div class="w-card"><b>~91–95</b><small>${L('Misiones principales, según la prensa|Main missions, per the press|Missions principales, selon la presse')}</small></div><div class="w-card"><b>Jason & Lucia</b><small>${L('Protagonistas|Protagonists|Protagonistes')}</small></div></div>
@@ -1663,6 +1739,94 @@ document.addEventListener('click',e=>{
     if(k && GW[k]){ if(g.querySelector('.spoiler') && !g.querySelector('.spoiler.revealed')) return; openWin(GW[k]()); GW[k].after&&setTimeout(GW[k].after); } }
 });
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ') && e.target.matches('[data-win]')){ e.preventDefault(); e.target.click(); } });
+})();
+</script>
+
+<script>
+/* =========================================================
+   MAPA INTERACTIVO DE LEONIDA (diseño propio ES-1000TON)
+   ========================================================= */
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const CATS={
+  zona:{c:'#8b5cf6',n:'Zonas|Regions|Zones'},
+  lugar:{c:'#3dd6ff',n:'Lugares|Places|Lieux'},
+  secreto:{c:'#ff3d8b',n:'Secretos|Secrets|Secrets'},
+  colec:{c:'#ffd36b',n:'Coleccionables|Collectibles|Objets'},
+  tienda:{c:'#3dff9a',n:'Tiendas y talleres|Shops and garages|Magasins et garages'}
+};
+const ZONES=[[0,790,700,'VICE CITY'],[1,560,925,'LEONIDA KEYS'],[2,610,720,'GRASSRIVERS'],[3,150,295,'PORT GELLHORN'],[4,600,330,'AMBROSIA'],[5,330,215,'MOUNT KALAGA']];
+// Puntos verificados. x,y en el sistema 0-1000. aprox = ubicación aproximada
+const PTS=[
+ {id:'oceandrive',cat:'lugar',x:812,y:678,aprox:1,n:'Ocean Drive',d:'La avenida de neón frente al mar de Vice City, vista en los tráilers oficiales.|Vice City’s neon seafront avenue, seen in the official trailers.|L’avenue néon face à la mer de Vice City, vue dans les bandes-annonces officielles.'},
+ {id:'vicebeach',cat:'lugar',x:828,y:640,aprox:1,n:'Vice Beach',d:'La playa de Vice City: arena, fiesta y socorristas.|Vice City’s beach: sand, parties and lifeguards.|La plage de Vice City : sable, fête et sauveteurs.'},
+ {id:'littlehavana',cat:'lugar',x:765,y:715,aprox:1,n:'Little Havana',d:'Barrio de Vice City con sabor latino.|A Vice City neighbourhood with Latin flavour.|Un quartier de Vice City aux saveurs latines.'},
+ {id:'puentes',cat:'lugar',x:640,y:912,aprox:1,n:'Puentes de los Keys|Keys bridges|Ponts des Keys',d:'Los largos puentes que unen las islas de Leonida Keys.|The long bridges linking the Leonida Keys islands.|Les longs ponts qui relient les îles des Leonida Keys.'}
+];
+let draft=[]; try{draft=JSON.parse(localStorage.getItem('es1000ton-mp-draft')||'[]')}catch(e){}
+let found=new Set(); try{found=new Set(JSON.parse(localStorage.getItem('es1000ton-mp-found')||'[]'))}catch(e){}
+let on=Object.fromEntries(Object.keys(CATS).map(k=>[k,true])); let q=''; let sel=null;
+const editor=/[?&]creador=1/.test(location.search);
+const svg=$('#mpSvg'), world=$('#mpWorld'), stage=$('#mpStage');
+let vb={x:0,y:0,w:1000,h:1000};
+const setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+function zoom(f,cx=vb.x+vb.w/2,cy=vb.y+vb.h/2){ const nw=Math.min(1400,Math.max(140,vb.w*f)); const k=nw/vb.w; vb.x=cx-(cx-vb.x)*k; vb.y=cy-(cy-vb.y)*k; vb.w=vb.h=nw; setVB(); draw(); }
+function toWorld(e){ const r=svg.getBoundingClientRect(); const s=Math.max(vb.w/r.width,vb.h/r.height); const ox=(r.width*s-vb.w)/2, oy=(r.height*s-vb.h)/2; return {x:vb.x+(e.clientX-r.left)*s-ox, y:vb.y+(e.clientY-r.top)*s-oy}; }
+$('#mpIn').onclick=()=>zoom(.7); $('#mpOut').onclick=()=>zoom(1/.7); $('#mpReset').onclick=()=>{vb={x:0,y:0,w:1000,h:1000};setVB();draw();};
+stage.addEventListener('wheel',e=>{e.preventDefault(); const p=toWorld(e); zoom(e.deltaY>0?1.15:1/1.15,p.x,p.y);},{passive:false});
+let dragging=null, moved=false; const ptrs=new Map(); let pinch=null;
+stage.addEventListener('pointerdown',e=>{ ptrs.set(e.pointerId,e); stage.setPointerCapture(e.pointerId); moved=false;
+  if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}; dragging=null; }
+  else dragging={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y}; stage.classList.add('drag'); });
+stage.addEventListener('pointermove',e=>{ if(!ptrs.has(e.pointerId))return; ptrs.set(e.pointerId,e);
+  if(pinch && ptrs.size===2){ const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); const m={clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2}; const p=toWorld(m); zoom(pinch.d/d,p.x,p.y); pinch.d=d; moved=true; return; }
+  if(!dragging)return; const r=svg.getBoundingClientRect(); const s=Math.max(vb.w/r.width,vb.h/r.height); const dx=e.clientX-dragging.x, dy=e.clientY-dragging.y; if(Math.abs(dx)+Math.abs(dy)>4) moved=true; vb.x=dragging.vx-dx*s; vb.y=dragging.vy-dy*s; setVB(); });
+const end=e=>{ ptrs.delete(e.pointerId); if(ptrs.size<2) pinch=null; if(!ptrs.size){ dragging=null; stage.classList.remove('drag'); } };
+stage.addEventListener('pointerup',e=>{ const wasMoved=moved; end(e);
+  if(!wasMoved){ const hit=document.elementFromPoint(e.clientX,e.clientY); const m=hit&&hit.closest('.mpm,.mpz'); if(m){ m.dataset.z!=null?showZone(+m.dataset.z):select(m.dataset.id); } else if(editor){ addDraft(toWorld(e)); } } });
+stage.addEventListener('pointercancel',end);
+const all=()=>PTS.concat(draft.map(d=>({...d,draftP:1})));
+function el(t,a,p){const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);p&&p.appendChild(n);return n;}
+function draw(){
+  const z=$('#mpZones'); z.innerHTML=''; const k=vb.w/1000;
+  if(on.zona) ZONES.forEach(([i,x,y,n])=>{ const g=el('g',{class:'mpz','data-z':i},z); el('circle',{cx:x,cy:y,r:70,fill:CATS.zona.c,opacity:.12},g); const t=el('text',{x,y:y+6,'font-size':Math.max(14,22*k)},g); t.textContent=n; });
+  const m=$('#mpMarkers'); m.innerHTML=''; const r=Math.max(5,9*k);
+  all().filter(p=>on[p.cat] && (!q || (L(p.n)+' '+L(p.d)).toLowerCase().includes(q))).forEach(p=>{
+    const g=el('g',{class:'mpm'+(found.has(p.id)?' found':'')+(sel===p.id?' sel':''),'data-id':p.id},m);
+    el('circle',{class:'ring',cx:p.x,cy:p.y,r:r*1.8,stroke:CATS[p.cat].c},g);
+    el('circle',{class:'dot',cx:p.x,cy:p.y,r,fill:CATS[p.cat].c},g);
+    if(vb.w<600){ const t=el('text',{x:p.x+r*2.2,y:p.y+r*.5,'font-size':13*k*1.6},g); t.textContent=L(p.n); }
+  });
+  const tot=all().length; $('#mpTotal').textContent=tot; $('#mpFound').textContent=[...found].filter(id=>all().some(p=>p.id===id)).length; $('#mpBar').style.width=(tot?($('#mpFound').textContent/tot*100):0)+'%';
+}
+function showZone(i){ const r=REGIONS[i]; sel=null; $('#mpCard').innerHTML=`<div class="k" style="color:${CATS.zona.c}">${L(CATS.zona.n)} · ${L(r.tag)}</div><h3>${r.n}</h3><p>${L(r.d)}</p>`; const [,x,y]=ZONES[i]; vb={x:x-250,y:y-250,w:500,h:500}; setVB(); draw(); }
+function select(id){ const p=all().find(p=>p.id===id); if(!p)return; sel=id;
+  $('#mpCard').innerHTML=`<div class="k" style="color:${CATS[p.cat].c}">${L(CATS[p.cat].n)}${p.aprox?' · '+L('ubicación aproximada|approximate location|emplacement approximatif'):''}${p.draftP?' · borrador':''}</div><h3>${L(p.n)}</h3><p>${L(p.d)||''}</p><label class="chk"><input type="checkbox" id="mpChk" ${found.has(id)?'checked':''}> ${L('Ya lo he encontrado|I’ve found it|Je l’ai trouvé')}</label>${p.draftP?`<button class="st-btn" id="mpDel" style="margin-top:10px">Borrar</button>`:''}`;
+  $('#mpChk').onchange=e=>{ e.target.checked?found.add(id):found.delete(id); try{localStorage.setItem('es1000ton-mp-found',JSON.stringify([...found]))}catch(e){} draw(); };
+  const del=$('#mpDel'); if(del) del.onclick=()=>{ draft=draft.filter(d=>d.id!==id); saveDraft(); $('#mpCard').innerHTML=''; draw(); };
+  draw(); }
+function renderSide(){
+  $('#mpSearch').placeholder=L('Buscar en el mapa…|Search the map…|Rechercher sur la carte…');
+  $('#mpLayers').innerHTML=Object.entries(CATS).map(([k,c])=>`<button class="mp-layer" data-k="${k}" aria-pressed="${on[k]}"><i style="background:${c.c}"></i>${L(c.n)}</button>`).join('');
+  document.querySelectorAll('.mp-layer').forEach(b=>b.onclick=()=>{ on[b.dataset.k]=!on[b.dataset.k]; b.setAttribute('aria-pressed',on[b.dataset.k]); draw(); });
+  $('#mpFoundL').textContent=L('encontrados|found|trouvés');
+  $('#mpLegend').textContent=L('Mapa ilustrado por ES-1000TON · no es el mapa oficial|Map illustrated by ES-1000TON · not the official map|Carte illustrée par ES-1000TON · pas la carte officielle');
+  $('#mpKicker').textContent=L('Mapa interactivo|Interactive map|Carte interactive');
+  $('#mpTitle').innerHTML=L('Explora <em>Leonida</em>|Explore <em>Leonida</em>|Explorez <em>Leonida</em>');
+  $('#mpLede').textContent=L('Nuestro mapa del estado. Arrastra para moverte, haz zoom y pulsa los puntos. Marca lo que encuentres: se guarda en tu navegador. Cada semana añadimos secretos nuevos.|Our map of the state. Drag to move, zoom in and tap the points. Tick what you find: it’s saved in your browser. New secrets every week.|Notre carte de l’État. Glissez, zoomez et touchez les points. Cochez vos trouvailles : c’est enregistré dans votre navigateur. Nouveaux secrets chaque semaine.');
+  if(!$('#mpCard').innerHTML) $('#mpCard').innerHTML=`<div class="k" style="color:#ff7ab0">${L('Consejo|Tip|Astuce')}</div><h3>${L('Toca una zona o un punto|Tap a region or a point|Touchez une zone ou un point')}</h3><p>${L('Activa y desactiva capas arriba. Los secretos y coleccionables se irán sumando a medida que los verifiquemos jugando.|Toggle layers above. Secrets and collectibles are added as we verify them in-game.|Activez ou masquez les calques ci-dessus. Secrets et objets sont ajoutés au fur et à mesure qu’on les vérifie en jeu.')}</p>`;
+}
+$('#mpSearch').oninput=e=>{ q=e.target.value.toLowerCase().trim(); draw(); };
+/* ---- modo creador (?creador=1): añadir puntos y copiarlos ---- */
+function saveDraft(){ try{localStorage.setItem('es1000ton-mp-draft',JSON.stringify(draft))}catch(e){} }
+function addDraft(p){ const box=$('#mpEdit'); box.hidden=false;
+  box.innerHTML=`<b>Nuevo punto</b> (${Math.round(p.x)}, ${Math.round(p.y)})<select id="deCat">${Object.keys(CATS).filter(k=>k!=='zona').map(k=>`<option value="${k}">${L(CATS[k].n)}</option>`).join('')}</select><input id="deN" placeholder="Nombre"><textarea id="deD" rows="3" placeholder="Qué es y cómo llegar"></textarea><button class="st-btn" id="deOk" style="margin-top:8px">Guardar punto</button> <button class="st-btn" id="deCopy" style="margin-top:8px">Copiar todos (${draft.length})</button>`;
+  $('#deOk').onclick=()=>{ const n=$('#deN').value.trim(); if(!n)return; draft.push({id:'d'+Date.now(),cat:$('#deCat').value,x:Math.round(p.x),y:Math.round(p.y),n,d:$('#deD').value.trim()}); saveDraft(); box.hidden=true; draw(); };
+  $('#deCopy').onclick=()=>navigator.clipboard.writeText(JSON.stringify(draft,null,1)).then(()=>$('#deCopy').textContent='¡Copiado!');
+}
+if(editor){ const b=$('#mpEdit'); b.hidden=false; b.innerHTML='<b>Modo creador activo</b><br>Pulsa en el mapa donde esté el secreto para añadirlo. Tus puntos se guardan en este navegador. Cuando acabes, pulsa «Copiar todos» y mándamelos.'; }
+renderSide(); setVB(); draw();
+document.addEventListener('click',e=>{ if(e.target.closest('.lang button')) setTimeout(()=>{renderSide();draw();},50); });
 })();
 </script>
 
