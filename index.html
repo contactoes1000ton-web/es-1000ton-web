@@ -493,6 +493,15 @@
   .mp-edit{padding:14px;border-radius:16px;border:1px dashed #ff3d8b;background:rgba(255,61,139,.06);font-size:13px}
   .mp-edit textarea,.mp-edit select,.mp-edit input{width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--stroke-2);background:rgba(0,0,0,.35);color:var(--fg);font:inherit}
   @media (max-width:900px){.mp{grid-template-columns:1fr}.mp-stage{order:-1;height:62vh}}
+  .x-h{margin:22px 0 10px;font-size:1rem;font-weight:600}
+  .xstats{display:grid;gap:8px}
+  .xs{display:grid;grid-template-columns:150px 1fr 34px;gap:12px;align-items:center;font-size:13px;color:var(--muted)}
+  .xs b{color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
+  .xb{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}.xb i{display:block;height:100%;background:var(--grad);border-radius:8px}
+  .x-note{font-size:12px;color:var(--dim);margin-top:10px}.x-note a{color:#ff9ac4}
+  .x-bio{color:var(--muted);line-height:1.6}
+  @media (max-width:560px){.xs{grid-template-columns:110px 1fr 30px}}
+  #modal .sheet{max-height:94vh;overflow-y:auto;overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -792,6 +801,7 @@
       <p class="desc" id="mDesc"></p>
       <div class="views" id="mViews"></div>
       <div class="facts" id="mFacts"></div>
+      <div id="mExtra"></div>
       <div class="m-actions">
         <button class="ibtn" id="mFav"></button>
         <div class="m-nav"><button class="ibtn" id="mPrev" aria-label="←">←</button><button class="ibtn" id="mNext" aria-label="→">→</button></div>
@@ -960,7 +970,7 @@ const ITEMS = [
   {cat:'vehiculos', name:'Bravado Buffalo STX', img:'img/veh/buffalo-v2', views:'img/veh/buffalo', vl:['3/4 delantera|Front 3/4|3/4 avant','Lateral|Side|Profil','3/4 trasera|Rear 3/4|3/4 arrière','Frontal|Front|Avant','Otro lado|Other side|Autre côté'], sheet:true, paint:'#6b7280', icon:'sedan4', sub:'Muscle car', desc:'Berlina musculosa, habitual también en las patrullas.|A muscular saloon, also common as a patrol car.|Une berline musclée, fréquente aussi en voiture de patrouille.', facts:[['clase','Muscle'],['marca','Bravado'],['insp','Dodge Charger'],['fuente','Visto en tráileres|Seen in trailers|Vu dans les bandes-annonces'],['imagen','Diseño propio · 5 vistas|Own design · 5 views|Design maison · 5 vues']]},
   {cat:'vehiculos', name:'Bravado Banshee', img:'img/veh/banshee-v2', views:'img/veh/banshee', vl:['3/4 delantera|Front 3/4|3/4 avant','Lateral|Side|Profil','Trasera|Rear|Arrière','Frontal|Front|Avant','3/4 trasera|Rear 3/4|3/4 arrière'], sheet:true, paint:'#1f4fd8', o:{stripe:'#ffffff'}, icon:'roadster', sub:'Deportivo|Sports car|Sportive', desc:'Roadster de morro largo y mucho motor.|A long-nosed roadster with plenty of engine.|Un roadster au long capot et au gros moteur.', facts:[['clase','Deportivo|Sports|Sportive'],['marca','Bravado'],['insp','Dodge Viper'],['fuente','Visto en tráileres|Seen in trailers|Vu dans les bandes-annonces'],['imagen','Diseño propio · 5 vistas|Own design · 5 views|Design maison · 5 vues']]},
   {cat:'vehiculos', name:'Pfister Comet', img:'img/veh/comet-v2', views:'img/veh/comet', vl:['3/4 delantera|Front 3/4|3/4 avant','Lateral|Side|Profil','Trasera|Rear|Arrière','Frontal|Front|Avant','3/4 trasera|Rear 3/4|3/4 arrière'], sheet:true, icon:'coupe', sub:'Deportivo|Sports car|Sportive', desc:'El deportivo de motor trasero de siempre, ágil en curvas.|The trusty rear-engined sports car, nimble in the bends.|La sportive à moteur arrière de toujours, agile en virage.', facts:[['clase','Deportivo|Sports|Sportive'],['marca','Pfister'],['insp','Porsche 911'],['fuente','Visto en tráileres|Seen in trailers|Vu dans les bandes-annonces'],['imagen','Diseño propio · 5 vistas|Own design · 5 views|Design maison · 5 vues']]},
-  {cat:'vehiculos', name:'Obey 8F Drafter', img:'img/veh/concept-lateral', views:'img/veh/concept', sheet:true, icon:'coupe', sub:'', desc:'', facts:[]},
+  {cat:'vehiculos', name:'Obey 8F Drafter', img:'img/veh/concept-lateral', views:'img/veh/concept', sheet:true, icon:'coupe', sub:'Coupé deportivo|Sports coupe|Coupé sportif', desc:'Coupé deportivo de tres puertas, elegante y con más maletero de lo normal en su clase. Suele llevar sistemas de seguridad modernos.|A sleek, sporty three-door coupe with more boot space than most in its class. Often fitted with modern security.|Coupé sportif trois portes, élégant et avec un coffre plus grand que la moyenne. Souvent équipé d’une sécurité moderne.', facts:[['clase','Coupé|Coupe|Coupé'],['marca','Obey'],['insp','Audi RS5'],['fuente','Registro de vehículos del juego|In-game vehicle log|Registre des véhicules du jeu'],['imagen','Diseño propio · 5 vistas|Own design · 5 views|Design maison · 5 vues']]},
   {cat:'vehiculos', name:'Benefactor Dubsta', img:'img/veh/dubsta-v2', views:'img/veh/dubsta', vl:['3/4 delantera|Front 3/4|3/4 avant','Lateral|Side|Profil','Trasera|Rear|Arrière','Frontal|Front|Avant','3/4 trasera|Rear 3/4|3/4 arrière'], sheet:true, paint:'#202226', icon:'suv', sub:'SUV de lujo|Luxury SUV|SUV de luxe', desc:'Todoterreno cuadrado y de lujo, favorito de los que mandan.|A boxy luxury 4x4, a favourite of those in charge.|Un 4x4 de luxe tout en angles, prisé de ceux qui commandent.', facts:[['clase','SUV'],['marca','Benefactor'],['insp','Mercedes-Benz Clase G|Mercedes-Benz G-Class|Mercedes-Benz Classe G'],['fuente','Visto en tráileres|Seen in trailers|Vu dans les bandes-annonces'],['imagen','Diseño propio · 5 vistas|Own design · 5 views|Design maison · 5 vues']]},
   {cat:'vehiculos', name:'Canis Mesa', img:'img/veh/mesa-v2', views:'img/veh/mesa', vl:['3/4 delantera|Front 3/4|3/4 avant','Lateral|Side|Profil','Trasera|Rear|Arrière','Frontal|Front|Avant','3/4 trasera|Rear 3/4|3/4 arrière'], sheet:true, paint:'#c8a46b', icon:'jeep', sub:'Todoterreno|Off-road|Tout-terrain', desc:'El 4x4 de siempre para caminos de tierra y playa.|The go-to 4x4 for dirt roads and beaches.|Le 4x4 de référence pour les pistes et la plage.', facts:[['clase','Todoterreno|Off-road|Tout-terrain'],['marca','Canis'],['insp','Jeep Wrangler'],['fuente','Visto en tráileres|Seen in trailers|Vu dans les bandes-annonces'],['imagen','Diseño propio · 5 vistas|Own design · 5 views|Design maison · 5 vues']]},
   {cat:'vehiculos', name:'Dinka Enduro', img:'img/veh/enduro-v2', views:'img/veh/enduro', vl:['3/4 delantera|Front 3/4|3/4 avant','Lateral|Side|Profil','3/4 trasera|Rear 3/4|3/4 arrière','Frontal|Front|Avant','Otro lado|Other side|Autre côté'], sheet:true, paint:'#6b7a3a', icon:'enduro', sub:'Moto de enduro|Enduro bike|Moto d’enduro', desc:'Moto ligera para asfalto y tierra.|A light bike for tarmac and dirt.|Une moto légère pour l’asphalte et la terre.', facts:[['clase','Moto|Motorbike|Moto'],['marca','Dinka'],['insp','Trail japonesa|Japanese dual-sport|Trail japonaise'],['fuente','Oficial (Rockstar)|Official (Rockstar)|Officiel (Rockstar)'],['imagen','Diseño propio · 5 vistas|Own design · 5 views|Design maison · 5 vues']]},
@@ -1298,6 +1308,57 @@ function setStaticCountdown(){
   $('#cdZone').textContent = tz;
 }
 
+
+/* ---------- Estadísticas del juego (menú Progreso) y biografías oficiales ---------- */
+const VSTATS={ // [velocidad, aceleración, manejo asfalto, manejo fuera de carretera, resistencia] sobre 10
+ "Grotti Cheetah '95":[6.6,5.9,6.5,4.4,3.0], 'Vapid Ganado':[4.7,5.3,3.6,4.5,3.0], "Vapid Dominator '67 Buggy":[5.0,6.1,3.5,6.7,3.0],
+ 'Invetero Coquette':[6.1,6.8,5.5,3.9,3.0], 'Albany Buccaneer':[4.2,4.1,3.2,3.9,3.0], 'Progen Emerus':[8.3,8.3,8.4,3.4,3.0],
+ 'Albany Manana':[3.7,3.6,3.4,3.2,3.0], 'Pegassi Tempesta':[7.6,7.8,6.9,3.8,3.0], "Vapid Stanier '55":[3.9,3.7,3.2,3.7,3.0],
+ 'Declasse Tulip':[5.1,4.8,3.4,3.9,3.0], 'Vapid Dominator':[5.6,6.0,4.4,3.9,3.0], 'Bravado Banshee':[6.0,6.3,5.8,3.8,3.0],
+ 'Pfister Comet':[6.1,6.4,6.5,4.0,3.7], 'Benefactor Dubsta':[4.7,5.5,3.9,5.0,3.0], 'Canis Mesa':[4.4,5.4,3.2,6.7,3.0],
+ 'Dinka Enduro':[3.9,5.7,5.2,7.6,null], 'Principe Alvino V1':[6.9,7.9,7.9,2.3,4.0], 'Western Nightblade':[4.4,5.9,5.8,3.0,4.0],
+ 'Maibatsu Sanchez':[3.9,5.9,5.2,7.7,null]
+};
+const NOSTATS=['Shitzu Squalo','Crest Kayak','Seashark','Aerodeslizador|Airboat|Hydroglisseur','Maverick','Dodo'];
+const BIOS={
+ 'Jason Duval':'Creció rodeado de estafadores y delincuentes. Tras su paso por el ejército volvió a los Keys y acabó trabajando para traficantes de la zona. Quiere una vida tranquila, pero conocer a Lucia lo cambia todo: aún no sabe si será lo mejor o lo peor que le ha pasado.|Raised around con artists and criminals, he left the Army, came back to the Keys and ended up working for local drug runners. He wants a quiet life, but meeting Lucia changes everything: he still can’t tell if she’s the best or worst thing to happen to him.|Élevé parmi des escrocs et des criminels, il a quitté l’armée, est revenu dans les Keys et a fini par travailler pour des trafiquants locaux. Il veut une vie tranquille, mais rencontrer Lucia change tout.',
+ 'Lucia Caminos':'Su padre le enseñó a pelear casi antes de andar, y la vida no le ha dado tregua desde entonces. Defender a su familia la llevó a la Penitenciaría de Leonida y salió por pura suerte. Ahora quiere la vida que su madre soñaba desde sus días en Liberty City, y está dispuesta a conseguirla con su propio plan.|Her father taught her to fight almost before she could walk, and life hasn’t let up since. Defending her family landed her in Leonida Penitentiary, and luck got her out. Now she wants the life her mother dreamed of since their Liberty City days, on her own terms.|Son père lui a appris à se battre presque avant de marcher. Défendre sa famille l’a menée au pénitencier de Leonida, dont elle est sortie par chance. Elle veut désormais la vie dont rêvait sa mère depuis Liberty City, à sa manière.',
+ 'Cal Hampton':'Amigo de Jason y colaborador de Brian. Prefiere quedarse en casa con una cerveza investigando teorías de la conspiración en internet y escuchando las comunicaciones de la Guardia Costera. Le basta con una vida sin complicaciones, aunque Jason aspira a más.|Jason’s friend and one of Brian’s associates. He’d rather stay home with a beer, digging into online conspiracy theories and listening in on the Coast Guard. A low-key life suits him, even if Jason wants more.|Ami de Jason et associé de Brian. Il préfère rester chez lui avec une bière, à fouiller les théories du complot et à écouter les communications des garde-côtes.',
+ 'Boobie Ike':'Figura conocida de Vice City que pasó de la calle a montar un pequeño imperio: inmuebles, un club de striptease y un estudio de grabación. Cercano en el trato, pero muy serio cuando se habla de negocios. Ha apostado fuerte por su sello discográfico y busca un éxito.|A well-known Vice City figure who went from the streets to a small empire: real estate, a strip club and a recording studio. Friendly, but all business when it counts. He’s invested in his record label and wants a hit.|Figure de Vice City passée de la rue à un petit empire : immobilier, club de strip-tease et studio d’enregistrement. Sympathique, mais intraitable en affaires. Il mise sur son label et veut un tube.',
+ "Dre'Quan Priest":'Buscavidas de corazón: vendió droga para salir adelante, pero siempre quiso llegar a la industria musical. Ha fichado a las Real Dimez y quiere que su sello, Only Raw Records, pese de verdad en la escena de Vice City.|A hustler at heart: he sold drugs to get by but always aimed for the music business. He’s signed the Real Dimez and wants his label, Only Raw Records, to matter in Vice City’s scene.|Débrouillard dans l’âme : il a vendu de la drogue pour s’en sortir, mais visait l’industrie musicale. Il a signé les Real Dimez et veut faire compter son label, Only Raw Records.',
+ 'Real Dimez':'Bae-Luxe y Roxy son amigas desde el instituto. Convirtieron su ingenio en carrera musical a base de temas pegadizos y redes sociales. Tras un primer éxito y años de tropiezos, han firmado con Only Raw Records para volver a lo más alto.|Bae-Luxe and Roxy have been friends since high school. They turned their hustle into a music career with catchy tracks and social media. After an early hit and years of setbacks, they’ve signed with Only Raw Records to get back on top.|Bae-Luxe et Roxy sont amies depuis le lycée. Elles ont transformé leur débrouille en carrière musicale grâce à des titres accrocheurs et aux réseaux. Après un premier tube et des années difficiles, elles ont signé chez Only Raw Records.',
+ 'Raul Bautista':'Atracador de bancos seguro, encantador y calculador. Busca gente con talento dispuesta a arriesgarlo todo, y su vena temeraria sube la apuesta en cada golpe: tarde o temprano su equipo tendrá que decidir si va hasta el final.|A confident, charming and calculating bank robber. He looks for skilled people ready to risk it all, and his reckless streak raises the stakes on every job: sooner or later, his crew must go all in or walk away.|Braqueur de banques sûr de lui, charmeur et calculateur. Il cherche des gens doués prêts à tout risquer ; son côté imprudent fait monter les enjeux à chaque coup.',
+ 'Brian Heder':'Veterano del contrabando de la época dorada de los Keys. Sigue moviendo mercancía desde su astillero junto a su mujer, Lori, y deja que otros hagan el trabajo sucio. Deja a Jason vivir sin pagar alquiler a cambio de que le ayude con algunos cobros por la zona.|A veteran smuggler from the Keys’ glory days. He still runs operations from his boatyard with his wife, Lori, and lets others do the dangerous work. Jason lives rent-free in exchange for help with local shakedowns.|Vétéran de la contrebande de l’âge d’or des Keys. Il opère toujours depuis son chantier naval avec sa femme, Lori, et laisse Jason vivre sans loyer en échange de quelques services.'
+};
+
+const WSTATS={ // arma del juego de referencia: [daño, manejo, precisión, alcance] sobre 10
+ 'Rifle de asalto|Assault rifle|Fusil d’assaut':['Duke 556',[5.0,5.8,6.0,6.2],'$1,450'],
+ 'Subfusil|SMG|Pistolet-mitrailleur':['Vom Feuer VF5',[4.2,6.7,5.0,4.5],'$2,325']
+};
+const WLBL=['Daño|Damage|Dégâts','Manejo|Handling|Maniabilité','Precisión|Accuracy|Précision','Alcance|Range|Portée'];
+const NOWSTATS=['Bate de béisbol|Baseball bat|Batte de baseball','Cuchillo|Knife|Couteau','Cóctel molotov|Molotov cocktail|Cocktail Molotov'];
+const SLBL=['Velocidad|Speed|Vitesse','Aceleración|Acceleration|Accélération','Manejo en asfalto|Asphalt handling|Tenue sur asphalte','Fuera de carretera|Off-road|Tout-terrain','Resistencia|Strength|Résistance'];
+function extraHtml(it){
+  const nm=it.name; let h='';
+  if(it.cat==='vehiculos'){
+    const st=VSTATS[nm];
+    h+=`<h3 class="x-h">${L('Estadísticas del juego|In-game stats|Statistiques du jeu')}</h3>`;
+    if(st){ h+=`<div class="xstats">${st.map((v,i)=>`<div class="xs"><span>${L(SLBL[i])}</span><div class="xb"><i style="width:${v==null?0:v*10}%"></i></div><b>${v==null?'—':v.toFixed(1)}</b></div>`).join('')}</div><p class="x-note">${L('Barras sobre 10 del menú Progreso del juego (modelo base).|Bars out of 10 from the in-game Progress menu (base model).|Barres sur 10 du menu Progression du jeu (modèle de base).')} <a href="https://www.dexerto.com/wikis/gta-6/best-vehicles/" target="_blank" rel="noopener">${L('Fuente|Source|Source')} ↗</a></p>`; }
+    else if(NOSTATS.includes(nm)) h+=`<p class="x-note">${L('El juego no muestra estadísticas para barcos y aeronaves.|The game shows no stats for boats and aircraft.|Le jeu n’affiche pas de statistiques pour les bateaux et aéronefs.')}</p>`;
+    else h+=`<p class="x-note">${L('Aún no hay cifras confirmadas para este modelo. Las añadiremos en cuanto se verifiquen.|No confirmed figures yet for this model. We’ll add them once verified.|Pas encore de chiffres confirmés pour ce modèle.')}</p>`;
+  }
+  if(it.cat==='armas'){
+    const w=WSTATS[nm]; h+=`<h3 class="x-h">${L('Estadísticas del juego|In-game stats|Statistiques du jeu')}</h3>`;
+    if(w) h+=`<p class="x-note" style="margin:0 0 10px">${L('Modelo de referencia en el juego|In-game reference model|Modèle de référence en jeu')}: <b style="color:var(--fg)">${w[0]}</b> · ${w[2]}</p><div class="xstats">${w[1].map((v,i)=>`<div class="xs"><span>${L(WLBL[i])}</span><div class="xb"><i style="width:${v*10}%"></i></div><b>${v.toFixed(1)}</b></div>`).join('')}</div><p class="x-note">${L('Barras sobre 10 de la tarjeta del arma en el juego.|Bars out of 10 from the in-game weapon card.|Barres sur 10 de la fiche de l’arme en jeu.')} <a href="https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-weapons-list" target="_blank" rel="noopener">${L('Fuente|Source|Source')} ↗</a></p>`;
+    else if(NOWSTATS.includes(nm)) h+=`<p class="x-note">${L('Las armas cuerpo a cuerpo y arrojadizas no tienen tarjeta de estadísticas en el juego.|Melee and throwable weapons have no stat card in the game.|Les armes de mêlée et de lancer n’ont pas de fiche de statistiques.')}</p>`;
+    else h+=`<p class="x-note">${L('Hay varios modelos en el juego; añadiremos sus cifras cuando estén verificadas.|There are several models in the game; we’ll add their figures once verified.|Il existe plusieurs modèles ; nous ajouterons leurs chiffres une fois vérifiés.')}</p>`;
+  }
+  if(it.cat==='personajes' && BIOS[nm]){
+    h+=`<h3 class="x-h">${L('Su historia|Their story|Son histoire')}</h3><p class="x-bio">${L(BIOS[nm])}</p><p class="x-note">${L('Resumen de la biografía oficial de Rockstar Games.|Summary of Rockstar Games’ official bio.|Résumé de la biographie officielle de Rockstar Games.')} <a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener">rockstargames.com/VI ↗</a></p>`;
+  }
+  return h;
+}
+
 /* ---------- Guías ---------- */
 function renderGuides(){
   $('#guides').innerHTML = GUIDES.map((g,i)=>{
@@ -1377,6 +1438,7 @@ function openItem(id){
       box.querySelectorAll('.vbtn').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; box.querySelectorAll('.vbtn').forEach(x=>x.setAttribute('aria-pressed',x===b)); const vis=$('#mVisual'); vis.querySelectorAll('svg.ic,img.sheet').forEach(x=>x.remove()); vis.insertAdjacentHTML('beforeend',vw[k][1].replace('sizes="(max-width:600px) 30vw, 760px"','sizes="760px"')); });
     } else box.innerHTML=''; }
   $('#mFacts').innerHTML=cur.facts.map(([k,v])=>`<div class="fact"><span>${L(FK[k])}</span><b>${L(v)}</b></div>`).join('');
+  $('#mExtra').innerHTML=extraHtml(cur);
   updFav();
   if(!modal.open) modal.showModal();
 }
