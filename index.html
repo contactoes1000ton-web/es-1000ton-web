@@ -2096,7 +2096,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('.lang button')) setT
 fetch('mapa/lugares.json').then(r=>r.json()).then(D=>{
   PTS=D.map(([id,cat,x,y,n,a,r,f])=>idx({id,cat,x,y,n,a,r,f}));
   renderSide(); draw();
-  const h=location.hash.match(/^#p=(.+)$/); if(h){ document.querySelector('#mapa').scrollIntoView(); setTimeout(()=>focusPt(decodeURIComponent(h[1])),300); }
+  const h=location.hash.match(/^#p=(.+)$/); if(h){ const go=()=>box.scrollIntoView({block:'center'}); go(); setTimeout(()=>{go();focusPt(decodeURIComponent(h[1]));},300); setTimeout(go,1500); }
 }).catch(()=>{});
 document.querySelectorAll('[data-logo]').forEach(i=>{ if(!i.src){ const o=document.querySelector('.brand img'); if(o) i.src=o.src; } });
 })();
