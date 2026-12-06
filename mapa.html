@@ -105,7 +105,7 @@
   #tiles .t.ok{opacity:1}
   #tiles{transition:filter .7s ease}
   .stage{transition:background .7s ease}
-  .stage.night{background:#0d2238}
+  .stage.night{background:#16334f}
   .stage.night #tiles{filter:invert(1) hue-rotate(195deg) brightness(.8) contrast(1.1) saturate(1.3)}
   .stage.night::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 55%,rgba(2,6,14,.55))}
   .ctrl .mode{font-size:18px}
@@ -344,7 +344,7 @@ const T={
 const t=(k,v)=>{ let s=L(T[k]); if(v) for(const a in v) s=s.replace('{'+a+'}',v[a]); return s; };
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??d}catch(e){return d}};
 const SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-let SET=Object.assign({found:'dim',group:1,names:'zoom',labels:1,resume:1},LS('es1000ton-map-set',{})), openCats=new Set();
+let SET=Object.assign({found:'dim',group:0,names:'zoom',labels:1,resume:1},LS('es1000ton-map-set',{})), openCats=new Set();
 let notes=LS('es1000ton-map-notes',{}), pins=LS('es1000ton-map-pins',[]);
 let found=new Set(LS('es1000ton-map-found',[])), favs=new Set(LS('es1000ton-map-fav',[])), closedG=new Set(LS('es1000ton-map-closed',null)||['act','style','food','serv','veh','place','park','ilegal','rob','race'])
 let hidden=null, q='', sel=null, onlyFav=false, hideFound=false, hover=null;
@@ -385,10 +385,10 @@ const icoHtml=c=>`<span class="ic" style="background:${c.c}"><svg viewBox="0 0 2
 function visible(p){ if(hidden.has(C[p.c].id)) return false; if(onlyFav&&!favs.has(p.id)) return false; if((hideFound||SET.found==='hide')&&found.has(p.id)) return false; if(q&&!p.s.includes(q)) return false; return true; }
 let shown=[], clusters=[], clCache={key:'',list:[]};
 const iconZ=3.4;
-const iconSize=()=>Math.max(24,Math.min(36,24+(z-iconZ)*4));
+const iconSize=()=>z>=iconZ?Math.max(22,Math.min(30,22+(z-iconZ)*2.5)):Math.max(14,Math.min(22,12+z*3));
 function drawMarkers(){
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
-  const icons=z>=iconZ||!SET.group, S=icons?(z>=iconZ?iconSize():Math.max(14,12+z*3)):0; shown=[];
+  const icons=z>=iconZ||!SET.group, S=icons?iconSize():0; shown=[];
   const pad=40;
   for(const p of P){ const s=toS(p.x,p.y); if(s.x<-pad||s.y<-pad||s.x>W+pad||s.y>H+pad) continue; if(!visible(p)) continue; shown.push([p,s.x,s.y]); }
   ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
@@ -419,9 +419,9 @@ function drawMarkers(){
         clusters.push({x,y,r:size/2+6,n:c.n}); }
       else if(f){ ctx.fillStyle='#3dff9a'; ctx.beginPath(); ctx.arc(x+size/2-3,y-size/2+3,5,0,7); ctx.fill(); }
     }
-  } else {
+  } else { const lite=shown.length>1200;
     for(const [p,x,y] of shown){ const f=found.has(p.id); ctx.globalAlpha=f&&SET.found==='dim'?.45:1; const c=C[p.c]; const big=(p.id===sel||p.id===hover)?1.25:1, SS2=S*big;
-      if(night){ ctx.shadowColor=c.c; ctx.shadowBlur=16; } else { ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=5; ctx.shadowOffsetY=1.5; }
+      if(lite){} else if(night){ ctx.shadowColor=c.c; ctx.shadowBlur=16; } else { ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=5; ctx.shadowOffsetY=1.5; }
       const im=icoImg[p.c]; if(im&&im.complete) ctx.drawImage(im,x-SS2/2,y-SS2/2,SS2,SS2); ctx.shadowBlur=0; ctx.shadowOffsetY=0;
       if(notes[p.id]){ ctx.globalAlpha=1; ctx.fillStyle='#ffd400'; ctx.beginPath(); ctx.arc(x-SS2/2+3,y-SS2/2+3,4.5,0,7); ctx.fill(); ctx.strokeStyle='#1a1400'; ctx.lineWidth=1.2; ctx.stroke(); ctx.globalAlpha=f?.45:1; }
       if(f){ ctx.globalAlpha=1; ctx.fillStyle='#3dff9a'; ctx.beginPath(); ctx.arc(x+SS2/2-3,y-SS2/2+3,6,0,7); ctx.fill(); ctx.strokeStyle='#03210f'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(x+SS2/2-6,y-SS2/2+3); ctx.lineTo(x+SS2/2-3.8,y-SS2/2+5.4); ctx.lineTo(x+SS2/2-0.2,y-SS2/2+0.8); ctx.stroke(); } }
@@ -437,7 +437,7 @@ function drawMarkers(){
   const hl=(id,col)=>{ const e=shown.find(a=>a[0].id===id); if(!e) return; const r=icons?S/2+5:9; ctx.lineWidth=2.5; ctx.strokeStyle=col; ctx.beginPath(); ctx.arc(e[1],e[2],r,0,7); ctx.stroke(); };
   if(hover&&hover!==sel) hl(hover,'rgba(255,255,255,.65)'); if(sel) hl(sel,'#fff');
 }
-function hit(sx,sy){ if(!hidden) return null; if(z<iconZ&&SET.group&&hitCluster(sx,sy)) return null; const R=z>=iconZ?iconSize()/2+3:13; let best=null,bd=R*R; for(let i=shown.length-1;i>=0;i--){ const [p,x,y]=shown[i]; const d=(x-sx)**2+(y-sy)**2; if(d<bd){bd=d;best=p;} } return best; }
+function hit(sx,sy){ if(!hidden) return null; if(z<iconZ&&SET.group&&hitCluster(sx,sy)) return null; const R=(z>=iconZ||!SET.group)?iconSize()/2+3:13; let best=null,bd=R*R; for(let i=shown.length-1;i>=0;i--){ const [p,x,y]=shown[i]; const d=(x-sx)**2+(y-sy)**2; if(d<bd){bd=d;best=p;} } return best; }
 function hitCluster(sx,sy){ for(const c of clusters) if((c.x-sx)**2+(c.y-sy)**2<c.r*c.r) return c; return null; }
 function hitZone(sx,sy){ if(!hidden||hidden.has('reg')||z>=5.2) return null; for(const [i,x,y] of ZONES){ const p=toS(x,y); if(Math.abs(p.x-sx)<95&&Math.abs(p.y-sy)<16) return i; } return null; }
 let raf=0, viewT=0; function frame(){ if(raf) return; clearTimeout(viewT); viewT=setTimeout(()=>{ if(SET.resume&&P.length) SS('es1000ton-map-view',{cx,cy,z}); },800); raf=requestAnimationFrame(()=>{ raf=0; drawTiles(); if(P.length||!hidden) {} if(hidden) drawMarkers(); placePop(); }); }
