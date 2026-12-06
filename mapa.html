@@ -365,7 +365,7 @@ function smoothZoom(target,sx,sy){ target=Math.min(MAXZ,Math.max(MINZ,target)); 
   const st=()=>{ if(!zAnim) return; const d=zAnim.target-z; z=Math.abs(d)<0.004?zAnim.target:z+d*0.28; const s=sc(); cx=zAnim.w.x-(zAnim.sx-W/2)/s; cy=zAnim.w.y+(zAnim.sy-H/2)/s; frame(); if(z===zAnim.target){ zAnim=null; clampV(); frame(); return; } requestAnimationFrame(st); };
   requestAnimationFrame(st); }
 const zTarget=()=>zAnim?zAnim.target:z;
-if(/[?&]debug=1/.test(location.search)) window.__v=()=>({cx,cy,z,W,H});
+if(/[?&]debug=1/.test(location.search)) window.__v=()=>({cx,cy,z,W,H,cl:clusters.map(c=>[Math.round(c.x),Math.round(c.y),c.n])});
 let anim=0;
 function flyTo(x,y,nz,ms=650){ const a={cx,cy,z},t0=performance.now(); cancelAnimationFrame(anim);
   const st=tt=>{ let k=Math.min(1,(tt-t0)/ms); k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; cx=a.cx+(x-a.cx)*k; cy=a.cy+(y-a.cy)*k; z=a.z+(nz-a.z)*k; frame(); if(k<1) anim=requestAnimationFrame(st); }; anim=requestAnimationFrame(st); }
@@ -383,7 +383,7 @@ function buildIcons(){ C.forEach((c,i)=>{ const svg=`<svg xmlns="http://www.w3.o
 const icoHtml=c=>`<span class="ic" style="background:${c.c}"><svg viewBox="0 0 24 24">${ICO[c.i]||ICO.pin}</svg></span>`;
 /* puntos: p = {c, x, y, id, n, d, a, r, f} */
 function visible(p){ if(hidden.has(C[p.c].id)) return false; if(onlyFav&&!favs.has(p.id)) return false; if((hideFound||SET.found==='hide')&&found.has(p.id)) return false; if(q&&!p.s.includes(q)) return false; return true; }
-let shown=[], clusters=[];
+let shown=[], clusters=[], clCache={key:'',list:[]};
 const iconZ=3.4;
 const iconSize=()=>Math.max(24,Math.min(36,24+(z-iconZ)*4));
 function drawMarkers(){
@@ -393,13 +393,19 @@ function drawMarkers(){
   for(const p of P){ const s=toS(p.x,p.y); if(s.x<-pad||s.y<-pad||s.x>W+pad||s.y>H+pad) continue; if(!visible(p)) continue; shown.push([p,s.x,s.y]); }
   ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round';
   clusters=[];
-  if(!icons){ // agrupa puntos cercanos con contador
-    const CELL=z<1.6?60:z<2.4?52:z<3?44:38, cells=new Map();
-    for(const e of shown){ const k=Math.floor(e[1]/CELL)+','+Math.floor(e[2]/CELL); let c=cells.get(k); if(!c){ c={n:0,x:0,y:0,cnt:{},items:[]}; cells.set(k,c); } c.n++; c.x+=e[1]; c.y+=e[2]; c.cnt[e[0].c]=(c.cnt[e[0].c]||0)+1; c.items.push(e); }
-    const list=[...cells.values()]; for(const c of list){ c.cx=c.x/c.n; c.cy=c.y/c.n; }
-    for(let i=0;i<list.length;i++){ const a=list[i]; if(!a.n) continue; for(let j=i+1;j<list.length;j++){ const b=list[j]; if(!b.n) continue; const ra=a.n>1?20:12, rb=b.n>1?20:12; if((a.cx-b.cx)**2+(a.cy-b.cy)**2<(ra+rb)**2){ a.n+=b.n; a.x+=b.x; a.y+=b.y; for(const k in b.cnt) a.cnt[k]=(a.cnt[k]||0)+b.cnt[k]; a.items.push(...b.items); a.cx=a.x/a.n; a.cy=a.y/a.n; b.n=0; } } }
+  if(!icons){ // agrupa puntos cercanos: la rejilla va pegada al mapa (no a la pantalla) para que los grupos no salten al mover
+    const zq=Math.floor(z*2)/2, sq=Math.pow(2,zq)/32, CELL=zq<1.5?60:zq<2.5?52:zq<3?44:38, cw=CELL/sq;
+    let hsh=0, nv=0; for(let i=0;i<P.length;i++){ if(visible(P[i])){ hsh=(hsh*31+i)|0; nv++; } }
+    const key=zq+':'+nv+':'+hsh+':'+(SET.found);
+    if(clCache.key!==key){ const cells=new Map();
+      for(const p of P){ if(!visible(p)) continue; const k=Math.floor(p.x/cw)+','+Math.floor(p.y/cw); let c=cells.get(k); if(!c){ c={n:0,x:0,y:0,cnt:{},items:[]}; cells.set(k,c); } c.n++; c.x+=p.x; c.y+=p.y; c.cnt[p.c]=(c.cnt[p.c]||0)+1; c.items.push(p); }
+      const L2=[...cells.values()]; for(const c of L2){ c.cx=c.x/c.n; c.cy=c.y/c.n; }
+      L2.sort((a,b)=>a.cx-b.cx); const rmax=40/sq;
+      for(let i=0;i<L2.length;i++){ const a=L2[i]; if(!a.n) continue; for(let j=i+1;j<L2.length;j++){ const b=L2[j]; if(b.cx-a.cx>rmax*2) break; if(!b.n) continue; const r=((a.n>1?20:12)+(b.n>1?20:12))/sq; if(Math.abs(a.cx-b.cx)<r&&Math.abs(a.cy-b.cy)<r&&(a.cx-b.cx)**2+(a.cy-b.cy)**2<r*r){ a.n+=b.n; a.x+=b.x; a.y+=b.y; for(const k in b.cnt) a.cnt[k]=(a.cnt[k]||0)+b.cnt[k]; a.items.push(...b.items); a.cx=a.x/a.n; a.cy=a.y/a.n; b.n=0; } } }
+      clCache={key,list:L2.filter(c=>c.n)}; }
+    const list=[]; for(const c of clCache.list){ const one=c.n===1, wp=one?c.items[0]:{x:c.cx,y:c.cy}; const sp=toS(wp.x,wp.y); if(sp.x<-pad||sp.y<-pad||sp.x>W+pad||sp.y>H+pad) continue; list.push({n:c.n,cnt:c.cnt,items:c.items.map(p=>[p]),sx:sp.x,sy:sp.y}); }
     for(const c of list){ if(!c.n) continue;
-      const one=c.n===1, x=one?c.items[0][1]:c.x/c.n, y=one?c.items[0][2]:c.y/c.n;
+      const one=c.n===1, x=c.sx, y=c.sy;
       const dom=one?c.items[0][0].c:+Object.entries(c.cnt).sort((a,b)=>b[1]-a[1])[0][0], col=C[dom].c;
       const size=one?22:Math.min(34,26+Math.log2(c.n)*1.6);
       const f=one&&found.has(c.items[0][0].id); ctx.globalAlpha=f&&SET.found==='dim'?.45:1;
