@@ -431,7 +431,7 @@ $('#bFav').onclick=e=>{ onlyFav=!onlyFav; e.currentTarget.setAttribute('aria-pre
 $('#moreLang').onchange=e=>{ const tl=e.target.value; if(!tl) return; const host=location.hostname.replace(/-/g,'--').replace(/\./g,'-'); location.href=`https://${host}.translate.goog${location.pathname}?_x_tr_sl=${lang}&_x_tr_tl=${tl}&_x_tr_hl=${tl}${location.hash}`; };
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('leonida-lang',lang)}catch(e){} P.forEach(idx); renderSide(); frame(); if(sel) select(sel,false); });
 const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-function idx(p){ const c=C[p.c]; p.s=norm([p.n,p.a,p.r,L(c.n),L(G[c.g].n),p.d&&L(p.d)].join(' ')); return p; }
+function idx(p){ const c=C[p.c]; p.n=L(p.nr); p.s=norm([p.nr.replace(/\|/g,' '),p.a,p.r,L(c.n),L(G[c.g].n),p.d&&L(p.d)].join(' ')); return p; }
 $('#q').oninput=e=>{ q=norm(e.target.value.trim()); frame(); const h=$('#hits'); if(!q){ h.hidden=true; return; }
   const hits=P.filter(p=>p.s.includes(q)); h.hidden=false;
   h.innerHTML=hits.length?hits.slice(0,10).map(p=>`<button data-id="${esc(p.id)}">${icoHtml(C[p.c])}<span><b>${esc(p.n||L(C[p.c].n))}</b><small>${esc(L(C[p.c].n))}${p.a?' · '+esc(p.a):''}</small></span></button>`).join('')+(hits.length>10?`<p>+${hits.length-10} ${t('more')}</p>`:''):`<p>${t('noRes')}</p>`;
@@ -542,7 +542,7 @@ resize(); new ResizeObserver(resize).observe(stage);
 fetch('mapa/datos.json').then(r=>r.json()).then(D=>{
   G=D.groups; STR=D.strs;
   C=[{id:'reg',g:0,n:'Regiones de Leonida|Leonida regions|Régions de Leonida',i:'map',c:'#8b5cf6',col:0,on:1,cnt:6}].concat(D.cats.map(c=>({...c,cnt:0})));
-  P=D.pts.map(a=>{ const c=a[0]+1; C[c].cnt++; return idx({c,x:a[1],y:a[2],id:a[3],n:a[4]>=0?STR[a[4]]:'',d:a[5]>=0?STR[a[5]]:'',a:a[6]>=0&&a[6]!=null?STR[a[6]]:'',r:a[7]>=0&&a[7]!=null?STR[a[7]]:'',f:a[8]||0}); });
+  P=D.pts.map(a=>{ const c=a[0]+1; C[c].cnt++; return idx({c,x:a[1],y:a[2],id:a[3],nr:a[4]>=0?STR[a[4]]:'',d:a[5]>=0?STR[a[5]]:'',a:a[6]>=0&&a[6]!=null?STR[a[6]]:'',r:a[7]>=0&&a[7]!=null?STR[a[7]]:'',f:a[8]||0}); });
   const saved=LS('es1000ton-map-hidden',null); hidden=new Set(saved||C.filter(c=>!c.on).map(c=>c.id));
   buildIcons(); renderSide(); $('#loading').remove(); frame();
   const h=location.hash.match(/^#p=(.+)$/); if(h) setTimeout(()=>focusPt(decodeURIComponent(h[1])),200);
