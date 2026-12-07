@@ -346,7 +346,7 @@ const icoHtml=c=>{ const f=ICF[c.i]||ICF.pin; return `<span class="ic" style="ba
 function visible(p){ if(hidden.has(C[p.c].id)) return false; if(onlyFav&&!favs.has(p.id)) return false; if((hideFound||SET.found==='hide')&&found.has(p.id)) return false; if(q&&!p.s.includes(q)) return false; return true; }
 let shown=[], clusters=[], clCache={key:'',list:[]};
 const iconZ=3.4;
-const iconSize=()=>z>=iconZ?Math.max(26,Math.min(34,26+(z-iconZ)*2.5)):Math.max(16,Math.min(26,15+z*3.2));
+const iconSize=()=>z>=iconZ?Math.max(18,Math.min(26,18+(z-iconZ)*2.2)):Math.max(10,Math.min(18,8+z*2.8));
 function drawMarkers(){
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
   const icons=z>=iconZ||!SET.group, S=icons?iconSize():0; shown=[];
@@ -381,6 +381,13 @@ function drawMarkers(){
       else if(f){ ctx.fillStyle='#3dff9a'; ctx.beginPath(); ctx.arc(x+size/2-3,y-size/2+3,5,0,7); ctx.fill(); }
     }
   } else { const lite=shown.length>1200;
+    if(z>=4.2&&shown.length<4000){ // iconos en el mismo sitio: se colocan uno al lado del otro, sin taparse
+      const G2=new Map(), cs=S*0.8, gap=S+2; const key=(x,y)=>Math.floor(x/cs)+','+Math.floor(y/cs);
+      const grp=[]; for(const e of shown){ const gx=Math.floor(e[1]/cs), gy=Math.floor(e[2]/cs); let g=null;
+        for(let dx=-1;dx<=1&&!g;dx++) for(let dy=-1;dy<=1&&!g;dy++){ const c=G2.get((gx+dx)+','+(gy+dy)); if(c) for(const q of c){ if((q.x-e[1])**2+(q.y-e[2])**2<(S*0.75)**2){ g=q; break; } } }
+        if(!g){ g={x:e[1],y:e[2],m:[]}; grp.push(g); const k=gx+','+gy; (G2.get(k)||G2.set(k,[]).get(k)).push(g); } g.m.push(e); }
+      for(const g of grp){ const n=g.m.length; if(n<2) continue; g.m.sort((a,b)=>a[0].c-b[0].c||(a[0].id<b[0].id?-1:1)); const cols=Math.min(n,4), rows=Math.ceil(n/cols);
+        g.m.forEach((e,i)=>{ const r=Math.floor(i/cols), c=i%cols, inRow=Math.min(cols,n-r*cols); e[1]=g.x+(c-(inRow-1)/2)*gap; e[2]=g.y+(r-(rows-1)/2)*gap; }); } }
     for(const [p,x,y] of shown){ const f=found.has(p.id); ctx.globalAlpha=f&&SET.found==='dim'?.45:1; const c=C[p.c]; const big=(p.id===sel||p.id===hover)?1.25:1, SS2=S*big;
       if(lite){} else if(night){ ctx.shadowColor=c.c; ctx.shadowBlur=16; } else { ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=5; ctx.shadowOffsetY=1.5; }
       const im=icoImg[p.c]; if(im&&im.complete) ctx.drawImage(im,x-SS2/2,y-SS2/2,SS2,SS2); ctx.shadowBlur=0; ctx.shadowOffsetY=0;
@@ -688,7 +695,7 @@ setInterval(()=>{ if(mode==='auto') applyMode(true); },60000);
 applyMode(true);
 /* arranque */
 resize(); new ResizeObserver(resize).observe(stage);
-fetch('mapa/datos.json?v=87df7a5c').then(r=>r.json()).then(D=>{
+fetch('mapa/datos.json?v=527716db').then(r=>r.json()).then(D=>{
   G=D.groups; STR=D.strs;
   const IOV={ff_scoop:'container',ff_event:'alert',ff_shipwreck:'wreck',veh_boats:'boatp',standout_vehicles:'car',ff_standout:'car',ff_weapon_u:'gun',ff_armor:'vest',ff_doubloon:'coin',native_region_electric_chargers:'plug',native_ahol_street_art:'trash',native_unique_playlists:'disc',ff_parking:'parking',ff_egg:'egg',native_skunk_ape_mystery:'foot',native_tattoos:'tattoo'};
   C=[{id:'reg',g:0,n:'Regiones de Leonida|Leonida regions|Régions de Leonida',i:'map',c:'#8b5cf6',col:0,on:1,cnt:6}].concat(D.cats.map(c=>({...c,i:IOV[c.id]||c.i,cnt:0})));
