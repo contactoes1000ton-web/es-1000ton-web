@@ -61,7 +61,10 @@
   <h2 style="margin-top:0">Fotos de la comunidad · Community photos</h2>
   <p>Gracias a quienes envían sus capturas desde el botón «📷 Subir foto» del mapa. Cada foto aparece en su punto con el nombre de quien la aportó.</p>
   <p id="ugcList" class="dim">Todavía no hay fotos publicadas. ¡Sé el primero!</p>
-  <script>fetch('mapa/fotos.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{const c={};Object.values(j).forEach(a=>a.forEach(f=>c[f.by]=(c[f.by]||0)+1));const k=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(k.length){const el=document.getElementById('ugcList');el.className='';el.textContent=k.map(([n,v])=>n+' ('+v+')').join(' · ');}}).catch(()=>{});</script>
+  <script>(async()=>{const c={};const add=n=>c[n]=(c[n]||0)+1;
+try{const j=await fetch('mapa/fotos.json',{cache:'no-cache'}).then(r=>r.json());Object.values(j).forEach(a=>a.forEach(f=>add(f.by)));}catch(e){}
+try{const K='sb_publishable_cTGfoscy1S60_sVzXqww3Q_T9MQCTpR';const r=await fetch('https://lbttnbwmrqpxrblrtgqi.supabase.co/rest/v1/fotos?select=nick&status=eq.approved&limit=10000',{headers:{apikey:K,Authorization:'Bearer '+K}});if(r.ok)(await r.json()).forEach(f=>add(f.nick));}catch(e){}
+const k=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(k.length){const el=document.getElementById('ugcList');el.className='';el.textContent=k.map(([n,v])=>n+' ('+v+')').join(' · ');}})();</script>
 </div>
 
 <div class="card">

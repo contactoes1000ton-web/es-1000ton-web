@@ -83,7 +83,7 @@
   .pnav{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 0;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
   .pnav button{width:30px;height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;cursor:pointer;font-size:14px}
   .pnav button:hover{background:rgba(255,255,255,.1)}
-  .row3{display:grid;grid-template-columns:1fr 1fr 44px;gap:6px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 44px 44px;gap:6px}
   .row3 button{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:11px;border:1px solid var(--stroke-2);background:rgba(255,255,255,.03);font-size:12.5px;cursor:pointer}
   .row3 button[aria-pressed="true"]{border-color:#ffd400;background:rgba(255,212,0,.12)}
   .set{display:grid;gap:14px}
@@ -130,9 +130,21 @@
   .pop .real{display:block;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);font-size:12px;color:var(--muted)}
   .pop .bds{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.pop .bd{font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#dfe6ee}
   .pop .xy{font:11px ui-monospace,monospace;color:var(--dim);margin-bottom:10px}
-  .pop .acts{display:flex;gap:6px;flex-wrap:wrap}
+  .pop .acts,dialog .acts{display:flex;gap:6px;flex-wrap:wrap}
   .tip{position:absolute;z-index:6;pointer-events:none;padding:6px 10px;border-radius:10px;background:rgba(10,13,20,.92);border:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:600;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 20px rgba(0,0,0,.4)}
   .tip small{display:block;font-weight:500;font-size:11px;opacity:.85}
+  .frm.acc{display:grid;gap:8px;margin:10px 0}
+  .frm.acc input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:inherit}
+  .mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:8px 0}
+  .mine figure{margin:0;background:#0d1118;border-radius:10px;overflow:hidden;font-size:12px}
+  .mine img{width:100%;height:90px;object-fit:cover;display:block}
+  .mine figcaption{padding:6px 8px;line-height:1.4}
+  .mine figcaption a{color:inherit}
+  .mine.adm{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .mine.adm img{height:120px}
+  .mine button{font:inherit;font-size:11px;padding:3px 7px;border-radius:7px;border:1px solid #2a3140;background:#151b25;color:inherit;cursor:pointer;margin-top:4px}
+  .mine button.ok{border-color:#16a34a}.mine button.no{border-color:#dc2626}
+  #bAcc .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;vertical-align:middle}
   .pop .ugc{margin:0 0 10px}
   .pop .ugc img{width:100%;border-radius:12px;display:block;max-height:220px;object-fit:cover}
   .pop .ugc small{display:block;font-size:11px;color:var(--dim);margin-top:4px}
@@ -154,6 +166,8 @@
   @media (hover:none){ .c .solo{opacity:.75} }
   .mineBar{display:flex;gap:6px;margin:6px 0 2px}
   .mineBar button{flex:1;padding:7px;border-radius:10px;border:1px dashed rgba(255,212,0,.5);background:rgba(255,212,0,.06);color:#ffe27a;font-size:12px;cursor:pointer}
+  dialog .acts button{padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;font-size:13px;cursor:pointer;color:inherit}
+  dialog .acts .main{background:var(--grad);border:none;color:#1a0710;font-weight:700}
   .pop .acts button{padding:8px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;font-size:12.5px;cursor:pointer}
   .pop .acts .main{background:var(--grad);border:none;color:#1a0710;font-weight:700}
   .pop .acts .main[aria-pressed="true"]{background:#3dff9a;color:#03210f}
@@ -215,7 +229,7 @@
     <div class="hits" id="hits" hidden></div>
     <div class="row2"><button id="bAll"></button><button id="bNone"></button></div>
     <div class="row2"><button id="bHideF" aria-pressed="false"></button><button id="bFav" aria-pressed="false"></button></div>
-    <div class="row3"><button id="b100" aria-pressed="false">🏆 100%</button><button id="bSet">⚙️ <span id="bSetL"></span></button><button id="bTop" title="↑" aria-label="↑">⇡</button></div>
+    <div class="row3"><button id="b100" aria-pressed="false">🏆 100%</button><button id="bSet">⚙️ <span id="bSetL"></span></button><button id="bAcc" aria-label="Cuenta">👤</button><button id="bTop" title="↑" aria-label="↑">⇡</button></div>
     <div class="groups" id="groups"></div>
     <div class="foot" id="foot"></div>
   </aside>
@@ -280,7 +294,7 @@ const t=(k,v)=>{ let s=L(T[k]); if(v) for(const a in v) s=s.replace('{'+a+'}',v[
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??d}catch(e){return d}};
 const SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 let SET=Object.assign({found:'dim',group:0,names:'off',labels:1,resume:1},LS('es1000ton-map-set',{})), openCats=new Set();
-let UGC={}; fetch('mapa/fotos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{UGC=j||{};}).catch(()=>{});
+let UGC={}; fetch('mapa/fotos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{ Object.entries(j||{}).forEach(([k,v])=>{ UGC[k]=(UGC[k]||[]).concat(v); }); }).catch(()=>{});
 let notes=LS('es1000ton-map-notes',{}), pins=LS('es1000ton-map-pins',[]);
 let found=new Set(LS('es1000ton-map-found',[])), favs=new Set(LS('es1000ton-map-fav',[])), closedG=new Set(LS('es1000ton-map-closed',null)||['act','style','food','serv','veh','place','park','ilegal','rob','race'])
 let hidden=null, q='', sel=null, onlyFav=false, hideFound=false, hover=null;
@@ -415,7 +429,7 @@ function renderSide(){
   updProg();
 }
 function saveHidden(){ SS('es1000ton-map-hidden',[...hidden]); }
-$('#b100').onclick=toggle100; $('#bSet').onclick=openSet; $('#bTop').onclick=()=>{ $('#groups').scrollIntoView({behavior:'smooth'}); $('#side').scrollTop=0; };
+$('#bAcc').onclick=()=>accDlg(); $('#b100').onclick=toggle100; $('#bSet').onclick=openSet; $('#bTop').onclick=()=>{ $('#groups').scrollIntoView({behavior:'smooth'}); $('#side').scrollTop=0; };
 $('#bAll').onclick=()=>{ soloPrev=soloId=null; prev100=null; $('#b100').setAttribute('aria-pressed',false); hidden.clear(); saveHidden(); renderSide(); frame(); };
 $('#bNone').onclick=()=>{ C.forEach(c=>hidden.add(c.id)); saveHidden(); closePop(); renderSide(); frame(); };
 $('#bHideF').onclick=e=>{ hideFound=!hideFound; e.currentTarget.setAttribute('aria-pressed',hideFound); frame(); };
@@ -491,29 +505,73 @@ function proposeForm(x,y,pt){ const opts=C.filter(o=>o.id!=='reg'&&o.id!=='mine'
     const subj=(pt?'[Mapa] Corrección: ':'[Mapa] Nueva ubicación: ')+(name||cat);
     const body=`${pt?'Punto: '+name+' ('+pt.id+')':'Nombre: '+name}\nCategoría: ${cat}\nCoordenadas: X ${Math.round(x)}, Y ${Math.round(y)}\n${pt?'Problema':'Detalles'}: ${txt}\n\n${link}`;
     location.href='mailto:contacto.es1000ton@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body); closePop(); toast('📨 '+L('¡Gracias!|Thank you!|Merci !')); }; }
-/* foto de la comunidad: se prepara en el navegador y se envía al equipo para revisarla */
-function photoForm(p){ const nick=LS('es1000ton-nick','');
+/* fotos de la comunidad: cuenta propia (Supabase), subida directa y aprobación previa */
+const SB_URL='https://lbttnbwmrqpxrblrtgqi.supabase.co', SB_KEY='sb_publishable_cTGfoscy1S60_sVzXqww3Q_T9MQCTpR';
+const sbPub=path=>SB_URL+'/storage/v1/object/public/fotos/'+path.split('/').map(encodeURIComponent).join('/');
+let sess=LS('es1000ton-sb',null), isAdm=false;
+function sbSave(s){ sess=s; if(s) SS('es1000ton-sb',s); else localStorage.removeItem('es1000ton-sb'); accBtn(); }
+function sbErr(j){ const m=(j&&(j.msg||j.message||j.error_description||j.error))||''; return /Invalid login/i.test(m)?L('Correo o contraseña incorrectos|Wrong email or password|E-mail ou mot de passe incorrect'):/already registered|already exists/i.test(m)?L('Ese correo ya tiene cuenta: pulsa Entrar|That email already has an account: press Sign in|Cet e-mail a déjà un compte : appuyez sur Se connecter'):/Password should|weak/i.test(m)?L('La contraseña debe tener al menos 8 caracteres|Password must be at least 8 characters|Le mot de passe doit faire au moins 8 caractères'):/rate limit|too many/i.test(m)?L('Demasiados intentos, espera unos minutos|Too many attempts, wait a few minutes|Trop de tentatives, patientez quelques minutes'):/20 fotos/i.test(m)?L('Has llegado al máximo de 20 fotos al día|You reached the limit of 20 photos a day|Vous avez atteint la limite de 20 photos par jour'):(m||L('Algo ha fallado, inténtalo otra vez|Something went wrong, try again|Un problème est survenu, réessayez')); }
+async function sbAuth(path,body){ const r=await fetch(SB_URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}); const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(sbErr(j)); return j; }
+function sbKeep(j){ if(!j.access_token) return null; const s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,uid:j.user&&j.user.id,email:j.user&&j.user.email}; sbSave(s); return s; }
+async function sbToken(){ if(!sess) return null; if(Date.now()<sess.exp) return sess.at; try{ const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:sess.rt}); return sbKeep(j).at; }catch(e){ sbSave(null); return null; } }
+async function sbReq(path,opt={}){ const at=await sbToken(); const h=Object.assign({apikey:SB_KEY,Authorization:'Bearer '+(at||SB_KEY)},opt.headers||{}); const r=await fetch(SB_URL+path,Object.assign({},opt,{headers:h})); const j=r.status===204?null:await r.json().catch(()=>null); if(!r.ok) throw new Error(sbErr(j)); return j; }
+async function loadUgc(){ try{ const rows=await sbReq('/rest/v1/fotos?select=point_id,path,nick&status=eq.approved&order=created_at.desc&limit=5000'); const m={}; (rows||[]).forEach(f=>(m[f.point_id]=m[f.point_id]||[]).push({u:sbPub(f.path),by:f.nick})); Object.keys(m).forEach(k=>{ UGC[k]=m[k].concat(UGC[k]||[]); }); }catch(e){} }
+async function chkAdm(){ isAdm=false; if(!sess) return; try{ isAdm=!!(await sbReq('/rest/v1/rpc/is_admin',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})); }catch(e){} accBtn(); }
+function accBtn(){ const b=$('#bAcc'); if(b) b.innerHTML=sess?'👤 <span class="dot"></span>'+(isAdm?' 🛡️':''):'👤'; if(b) b.title=sess?sess.email:L('Entrar para subir fotos|Sign in to upload photos|Se connecter pour envoyer des photos'); }
+/* volver desde el enlace de "olvidé mi contraseña" */
+(()=>{ const h=new URLSearchParams(location.hash.slice(1)); if(h.get('access_token')){ sbKeep({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600,user:null}); history.replaceState(null,'',location.pathname); if(h.get('type')==='recovery') setTimeout(()=>accDlg('newpw'),600); sbReq('/auth/v1/user').then(u=>{ if(u&&sess){ sess.uid=u.id; sess.email=u.email; sbSave(sess); chkAdm(); } }).catch(()=>{}); } })();
+loadUgc(); chkAdm();
+let accAfter=null;
+function accDlg(mode){ const B=$('#dlgBody');
+  if(mode==='newpw'){ B.innerHTML=`<h2>🔑 ${L('Nueva contraseña|New password|Nouveau mot de passe')}</h2><div class="frm acc"><input type="password" id="aPw" minlength="8" autocomplete="new-password" placeholder="${L('Nueva contraseña (mín. 8)|New password (min. 8)|Nouveau mot de passe (min. 8)')}"></div><div class="acts"><button class="main" id="aGo">${L('Guardar|Save|Enregistrer')}</button></div>`;
+    $('#aGo').onclick=async()=>{ try{ await sbReq('/auth/v1/user',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#aPw').value})}); toast('✓ '+L('Contraseña cambiada|Password changed|Mot de passe modifié')); accDlg(); }catch(e){ toast(e.message); } }; }
+  else if(!sess){ B.innerHTML=`<h2>👤 ${L('Tu cuenta|Your account|Votre compte')}</h2><p class="sub">${L('Entra con tu correo para subir fotos de lo que encuentres. Se publican con tu nick cuando el equipo las aprueba.|Sign in with your email to upload photos of what you find. They are published with your nickname once the team approves them.|Connectez-vous avec votre e-mail pour envoyer des photos de vos trouvailles. Elles sont publiées avec votre pseudo après validation par l’équipe.')}</p>
+    <div class="frm acc"><input type="email" id="aEm" autocomplete="email" placeholder="${L('Correo electrónico|Email|E-mail')}" value="${esc(LS('es1000ton-email',''))}"><input type="password" id="aPw" autocomplete="current-password" placeholder="${L('Contraseña (mín. 8)|Password (min. 8)|Mot de passe (min. 8)')}"></div>
+    <div class="acts"><button class="main" id="aIn">${L('Entrar|Sign in|Se connecter')}</button><button id="aUp">${L('Crear cuenta|Create account|Créer un compte')}</button><button id="aFg">${L('He olvidado la contraseña|Forgot password|Mot de passe oublié')}</button></div>
+    <p class="sub" style="margin-top:10px;font-size:11px">${L('Solo guardamos tu correo para iniciar sesión; no se muestra en la web ni lo compartimos.|We only keep your email to sign you in; it is never shown on the site or shared.|Nous gardons votre e-mail uniquement pour la connexion ; il n’est jamais affiché ni partagé.')}</p>`;
+    const go=async(kind)=>{ const em=$('#aEm').value.trim(), pw=$('#aPw').value; if(!/^\S+@\S+\.\S+$/.test(em)){ toast(L('Escribe un correo válido|Enter a valid email|Saisissez un e-mail valide')); return; } SS('es1000ton-email',em);
+      try{ if(kind==='fg'){ await sbAuth('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:em}); toast('📨 '+L('Te hemos enviado un enlace al correo|We sent a link to your email|Nous vous avons envoyé un lien par e-mail')); return; }
+        if(pw.length<8){ toast(L('La contraseña debe tener al menos 8 caracteres|Password must be at least 8 characters|Le mot de passe doit faire au moins 8 caractères')); return; }
+        const j=kind==='up'?await sbAuth('signup',{email:em,password:pw}):await sbAuth('token?grant_type=password',{email:em,password:pw});
+        if(!sbKeep(j)){ toast('📨 '+L('Revisa tu correo para confirmar la cuenta|Check your email to confirm the account|Vérifiez votre e-mail pour confirmer le compte')); return; }
+        toast('✓ '+L('Sesión iniciada|Signed in|Connecté')); await chkAdm(); if(accAfter){ const f=accAfter; accAfter=null; $('#dlg').close(); f(); } else accDlg(); }catch(e){ toast(e.message); } };
+    $('#aIn').onclick=()=>go('in'); $('#aUp').onclick=()=>go('up'); $('#aFg').onclick=()=>go('fg'); $('#aPw').onkeydown=e=>{ if(e.key==='Enter') go('in'); }; }
+  else { B.innerHTML=`<h2>👤 ${L('Tu cuenta|Your account|Votre compte')}</h2><p class="sub">${esc(sess.email||'')}</p><div id="aMine"><p class="sub">…</p></div>${isAdm?`<h2 style="margin-top:18px">🛡️ ${L('Fotos por revisar|Photos to review|Photos à vérifier')}</h2><div id="aAdm"><p class="sub">…</p></div>`:''}<div class="acts" style="margin-top:14px"><button id="aOut">↩ ${L('Cerrar sesión|Sign out|Se déconnecter')}</button></div>`;
+    $('#aOut').onclick=()=>{ sbReq('/auth/v1/logout',{method:'POST'}).catch(()=>{}); sbSave(null); isAdm=false; accBtn(); accDlg(); };
+    const stL={pending:L('⏳ En revisión|⏳ In review|⏳ En attente'),approved:L('✓ Publicada|✓ Published|✓ Publiée'),rejected:L('✕ No aprobada|✕ Not approved|✕ Refusée')};
+    const nameOf=id=>{ const p=P.find(q=>q.id===id); return p?(p.n||L(C[p.c].n)):id; };
+    sbReq('/rest/v1/fotos?select=id,point_id,path,status,created_at&user_id=eq.'+sess.uid+'&order=created_at.desc&limit=100').then(rows=>{ const el=$('#aMine'); if(!el) return; el.innerHTML=rows.length?`<div class="mine">${rows.map(f=>`<figure><img src="${esc(sbPub(f.path))}" loading="lazy" alt=""><figcaption><a href="#p=${esc(encodeURIComponent(f.point_id))}" data-go="${esc(f.point_id)}">${esc(nameOf(f.point_id))}</a><br>${stL[f.status]||''}</figcaption></figure>`).join('')}</div>`:`<p class="sub">${L('Aún no has subido fotos. Abre cualquier punto del mapa y pulsa 📷 Subir foto.|You have not uploaded photos yet. Open any point on the map and press 📷 Upload photo.|Vous n’avez encore envoyé aucune photo. Ouvrez un point de la carte et appuyez sur 📷 Envoyer une photo.')}</p>`;
+      el.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{ e.preventDefault(); $('#dlg').close(); focusPt(a.dataset.go); }); }).catch(e=>{ const el=$('#aMine'); if(el) el.innerHTML=`<p class="sub">${esc(e.message)}</p>`; });
+    if(isAdm) admList(); }
+  if(!$('#dlg').open) $('#dlg').showModal(); }
+function admList(){ const nameOf=id=>{ const p=P.find(q=>q.id===id); return p?(p.n||L(C[p.c].n)):id; };
+  sbReq('/rest/v1/fotos?select=id,point_id,path,nick,created_at&status=eq.pending&order=created_at.asc&limit=60').then(rows=>{ const el=$('#aAdm'); if(!el) return;
+    el.innerHTML=rows.length?`<div class="mine adm">${rows.map(f=>`<figure data-id="${esc(f.id)}" data-path="${esc(f.path)}"><a href="${esc(sbPub(f.path))}" target="_blank" rel="noopener"><img src="${esc(sbPub(f.path))}" loading="lazy" alt=""></a><figcaption><b>${esc(f.nick)}</b> · <a href="#" data-go="${esc(f.point_id)}">${esc(nameOf(f.point_id))}</a><br><button class="ok">✓ ${L('Aprobar|Approve|Approuver')}</button> <button class="no">✕ ${L('Rechazar|Reject|Refuser')}</button></figcaption></figure>`).join('')}</div>`:`<p class="sub">${L('No hay fotos pendientes. 🎉|No photos pending. 🎉|Aucune photo en attente. 🎉')}</p>`;
+    el.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{ e.preventDefault(); $('#dlg').close(); focusPt(a.dataset.go); });
+    el.querySelectorAll('figure').forEach(fg=>{ const id=fg.dataset.id, path=fg.dataset.path;
+      fg.querySelector('.ok').onclick=async()=>{ try{ await sbReq('/rest/v1/fotos?id=eq.'+id,{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:'approved'})}); fg.remove(); toast('✓ '+L('Publicada|Published|Publiée')); UGC={}; loadUgc(); }catch(e){ toast(e.message); } };
+      fg.querySelector('.no').onclick=async()=>{ try{ await sbReq('/rest/v1/fotos?id=eq.'+id,{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:'rejected'})}); await sbReq('/storage/v1/object/fotos/'+path,{method:'DELETE'}).catch(()=>{}); fg.remove(); toast('✕ '+L('Rechazada y borrada|Rejected and deleted|Refusée et supprimée')); }catch(e){ toast(e.message); } }; }); }).catch(e=>{ const el=$('#aAdm'); if(el) el.innerHTML=`<p class="sub">${esc(e.message)}</p>`; }); }
+function photoForm(p){ if(!sess){ accAfter=()=>photoForm(p); closePop(); accDlg(); toast(L('Entra o crea tu cuenta para subir fotos|Sign in or create an account to upload photos|Connectez-vous ou créez un compte pour envoyer des photos')); return; }
+  const nick=LS('es1000ton-nick','');
   showPop(`<div class="k" style="color:#7dd3fc">📷 ${L('Sube tu foto de este lugar|Upload your photo of this place|Envoyez votre photo de ce lieu')}</div><h4>${esc(p.n||L(C[p.c].n))}</h4><div class="upl">
   <input type="text" id="uNick" maxlength="30" placeholder="${L('Tu nombre o nick (saldrá en los créditos)|Your name or nickname (shown in the credits)|Votre nom ou pseudo (affiché dans les crédits)')}" value="${esc(nick)}">
   <input type="file" id="uFile" accept="image/*"><img id="uPrev" hidden alt="">
   <label><input type="checkbox" id="uOk"> ${L('Es una captura mía del juego y acepto que se publique en ES-1000TON con mi nombre.|It is my own in-game screenshot and I agree to it being published on ES-1000TON with my name.|C’est ma propre capture du jeu et j’accepte qu’elle soit publiée sur ES-1000TON avec mon nom.')}</label>
-  <small style="color:var(--dim);font-size:11px">${L('La revisamos antes de publicarla. En el móvil se abre el menú para enviarla; en el ordenador se descarga y se abre tu correo para adjuntarla.|We review it before publishing. On mobile the share menu opens; on a computer it is downloaded and your email opens so you can attach it.|Nous la vérifions avant publication. Sur mobile, le menu de partage s’ouvre ; sur ordinateur, elle est téléchargée et votre messagerie s’ouvre pour la joindre.')}</small></div>
-  <div class="acts"><button class="main" id="uSend">📨 ${L('Enviar foto|Send photo|Envoyer la photo')}</button></div>`,p.x,p.y);
+  <small style="color:var(--dim);font-size:11px">${L('Se sube al momento y aparece aquí en cuanto el equipo la aprueba. Puedes ver su estado en 👤 Tu cuenta.|It uploads right away and appears here as soon as the team approves it. You can see its status in 👤 Your account.|Elle est envoyée tout de suite et apparaît ici dès que l’équipe l’approuve. Suivez son état dans 👤 Votre compte.')}</small></div>
+  <div class="acts"><button class="main" id="uSend">⬆ ${L('Subir foto|Upload photo|Envoyer la photo')}</button></div>`,p.x,p.y);
   let blob=null;
-  $('#uFile').onchange=async()=>{ const f=$('#uFile').files[0]; if(!f) return; try{ const bmp=await createImageBitmap(f); const k=Math.min(1,1600/Math.max(bmp.width,bmp.height)); const cv=document.createElement('canvas'); cv.width=Math.round(bmp.width*k); cv.height=Math.round(bmp.height*k); cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height); blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86)); const im=$('#uPrev'); im.src=URL.createObjectURL(blob); im.hidden=false; placePop(); }catch(e){ toast(L('No se pudo leer la imagen|Could not read the image|Impossible de lire l’image')); } };
-  $('#uSend').onclick=async()=>{ const nk=$('#uNick').value.trim().slice(0,30);
+  $('#uFile').onchange=async()=>{ const f=$('#uFile').files[0]; if(!f) return; try{ const bmp=await createImageBitmap(f); let k=Math.min(1,1600/Math.max(bmp.width,bmp.height)); const cv=document.createElement('canvas'); for(let q=.86;;){ cv.width=Math.round(bmp.width*k); cv.height=Math.round(bmp.height*k); cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height); blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',q)); if(blob.size<1.9e6||k<.3) break; k*=.8; q=.8; } const im=$('#uPrev'); im.src=URL.createObjectURL(blob); im.hidden=false; placePop(); }catch(e){ toast(L('No se pudo leer la imagen|Could not read the image|Impossible de lire l’image')); } };
+  $('#uSend').onclick=async()=>{ const nk=$('#uNick').value.trim().slice(0,30), btn=$('#uSend');
     if(!nk){ toast(L('Pon tu nombre o nick para el crédito|Add your name or nickname for the credit|Indiquez votre nom ou pseudo pour le crédit')); return; }
     if(!blob){ toast(L('Elige una imagen|Choose an image|Choisissez une image')); return; }
     if(!$('#uOk').checked){ toast(L('Marca la casilla de permiso|Tick the permission box|Cochez la case d’autorisation')); return; }
-    SS('es1000ton-nick',nk);
-    const fname=`es1000ton_${p.id.replace(/[^a-z0-9]+/gi,'-')}_${nk.replace(/[^a-z0-9]+/gi,'-')}.jpg`, file=new File([blob],fname,{type:'image/jpeg'});
-    const link=location.origin+location.pathname+'#p='+encodeURIComponent(p.id);
-    const body=`Foto para el mapa de ES-1000TON\nPunto: ${p.n||L(C[p.c].n)} (${p.id})\nCoordenadas: X ${Math.round(p.x)}, Y ${Math.round(p.y)}\nCrédito: ${nk}\nAcepto que se publique con mi nombre.\n\n${link}`;
-    const subj='[Mapa] Foto: '+(p.n||L(C[p.c].n))+' — '+nk;
-    if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:subj,text:'Para: contacto.es1000ton@gmail.com\n'+body}); toast('📷 '+L('¡Gracias! La revisaremos pronto.|Thanks! We will review it soon.|Merci ! Nous la vérifierons bientôt.')); closePop(); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>{ location.href='mailto:contacto.es1000ton@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body+'\n\n(Adjunta la imagen descargada: '+fname+')'); },400);
-    toast('📷 '+L('Imagen descargada: adjúntala al correo que se abre|Image downloaded: attach it to the email that opens|Image téléchargée : joignez-la au courriel qui s’ouvre')); closePop(); };
+    SS('es1000ton-nick',nk); btn.disabled=true; btn.textContent='⏳ '+L('Subiendo…|Uploading…|Envoi…');
+    try{ await sbToken(); if(!sess) throw new Error(L('La sesión ha caducado, vuelve a entrar|Session expired, sign in again|Session expirée, reconnectez-vous'));
+      const path=sess.uid+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))+'.jpg';
+      await sbReq('/storage/v1/object/fotos/'+path,{method:'POST',headers:{'Content-Type':'image/jpeg','x-upsert':'false'},body:blob});
+      await sbReq('/rest/v1/fotos',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({point_id:p.id,path,nick:nk})});
+      toast('📷 '+L('¡Gracias! Foto enviada: saldrá en cuanto la aprobemos.|Thanks! Photo sent: it will appear once approved.|Merci ! Photo envoyée : elle apparaîtra après validation.')); closePop();
+    }catch(e){ toast(e.message); btn.disabled=false; btn.textContent='⬆ '+L('Subir foto|Upload photo|Envoyer la photo'); } };
 }
 function showZone(i){ const [,x,y,n]=ZONES[i]; sel=null; flyTo(x,y,Math.max(z,3.4)); showPop(`<div class="k" style="color:#8b5cf6">${t('region')}</div><h4>${n}</h4><p>${L(ZD[i])}</p>`,x,y); }
 function focusPt(id){ const p=P.find(p=>p.id===id); if(!p) return; const c=C[p.c]; if(hidden.has(c.id)){ hidden.delete(c.id); saveHidden(); renderSide(); } const nz=Math.max(z,5.6); flyTo(p.x,p.y+H*.2/(Math.pow(2,nz)/32),nz); select(id); }
