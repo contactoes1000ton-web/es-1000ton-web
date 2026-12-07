@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mapa interactivo de GTA 6: 21.800+ ubicaciones de Leonida | ES-1000TON</title>
+<title>Mapa interactivo de GTA 6: 18.400+ ubicaciones de Leonida | ES-1000TON</title>
 <meta name="description" content="Mapa interactivo de GTA 6 con más de 21.800 ubicaciones: las 480 cartas, armas, paquetes ocultos, flamencos, easter eggs, meteoritos, WAiNK, saltos, cajas fuertes con código, robos, comida, ropa y vehículos. Marca lo que encuentras y guarda tu progreso.">
 <link rel="canonical" href="https://contactoes1000ton-web.github.io/es-1000ton-web/mapa.html">
 <meta name="theme-color" content="#050507">
 <link rel="icon" type="image/webp" href="img/logo.webp">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mapa interactivo de GTA 6 · ES-1000TON">
-<meta property="og:description" content="21.800+ ubicaciones de Leonida: cartas, easter eggs, meteoritos, cajas fuertes, robos y vehículos. Guarda tu progreso.">
+<meta property="og:description" content="18.400+ ubicaciones de Leonida: cartas, easter eggs, meteoritos, cajas fuertes, robos y vehículos. Guarda tu progreso.">
 <meta property="og:url" content="https://contactoes1000ton-web.github.io/es-1000ton-web/mapa.html">
 <meta property="og:image" content="https://contactoes1000ton-web.github.io/es-1000ton-web/og-mapa.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -131,6 +131,15 @@
   .pop .bds{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.pop .bd{font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#dfe6ee}
   .pop .xy{font:11px ui-monospace,monospace;color:var(--dim);margin-bottom:10px}
   .pop .acts{display:flex;gap:6px;flex-wrap:wrap}
+  .tip{position:absolute;z-index:6;pointer-events:none;padding:6px 10px;border-radius:10px;background:rgba(10,13,20,.92);border:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:600;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  .tip small{display:block;font-weight:500;font-size:11px;opacity:.85}
+  .pop .ugc{margin:0 0 10px}
+  .pop .ugc img{width:100%;border-radius:12px;display:block;max-height:220px;object-fit:cover}
+  .pop .ugc small{display:block;font-size:11px;color:var(--dim);margin-top:4px}
+  .pop .upl{display:grid;gap:8px;margin:0 0 10px}
+  .pop .upl img{max-width:100%;border-radius:10px;max-height:160px;object-fit:cover}
+  .pop .upl input[type=text]{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:13px}
+  .pop .upl label{font-size:12px;color:var(--dim);display:flex;gap:6px;align-items:flex-start}
   .pop .note{margin:0 0 10px}
   .pop .note textarea,.pop .frm input,.pop .frm textarea,.pop .frm select{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:13px;resize:vertical}
   .pop .note textarea{min-height:58px}
@@ -220,6 +229,7 @@
     </div>
     <div class="route" id="route" hidden></div>
     <div class="pop" id="pop" hidden></div>
+    <div class="tip" id="tip" hidden></div>
     <div class="legend" id="legend"></div>
     <div class="coords" id="coords"></div>
   </main>
@@ -237,6 +247,15 @@ if(!(lang in IDX)){ const n=(navigator.language||'es').toLowerCase(); lang=n.sta
 const L=s=>{ if(s==null) return ''; const p=String(s).split('|'); return p[IDX[lang]]??p[0]; };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICO={
+ vest:'<path d="M8 3l4 3 4-3 4 3v14H4V6z"/><path d="M12 6v14M8 11h2M14 11h2"/>',
+ coin:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>',
+ plug:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+ disc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
+ parking:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V8h3a2.5 2.5 0 010 5h-3"/>',
+ egg:'<path d="M12 3c-4 0-7 6-7 10a7 7 0 0014 0c0-4-3-10-7-10z"/>',
+ foot:'<path d="M9 21c-2 0-3-2-3-5 0-4 2-6 4-6s3 2 3 5-2 6-4 6zM14 7a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0zM17 10a1.3 1.3 0 102.6 0 1.3 1.3 0 00-2.6 0zM11 5a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0z"/>',
+ tattoo:'<path d="M14 4l6 6-9 9H5v-6zM12 6l6 6M4 20l2-2"/>',
 mine:'<path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',
  pin:'<path d="M12 21s-6-6.6-6-11a6 6 0 0112 0c0 4.4-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
@@ -344,7 +363,8 @@ const T={
 const t=(k,v)=>{ let s=L(T[k]); if(v) for(const a in v) s=s.replace('{'+a+'}',v[a]); return s; };
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??d}catch(e){return d}};
 const SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-let SET=Object.assign({found:'dim',group:0,names:'zoom',labels:1,resume:1},LS('es1000ton-map-set',{})), openCats=new Set();
+let SET=Object.assign({found:'dim',group:0,names:'off',labels:1,resume:1},LS('es1000ton-map-set',{})), openCats=new Set();
+let UGC={}; fetch('mapa/fotos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{UGC=j||{};}).catch(()=>{});
 let notes=LS('es1000ton-map-notes',{}), pins=LS('es1000ton-map-pins',[]);
 let found=new Set(LS('es1000ton-map-found',[])), favs=new Set(LS('es1000ton-map-fav',[])), closedG=new Set(LS('es1000ton-map-closed',null)||['act','style','food','serv','veh','place','park','ilegal','rob','race'])
 let hidden=null, q='', sel=null, onlyFav=false, hideFound=false, hover=null;
@@ -379,13 +399,13 @@ function layer(zi,keep){ const [rx0,ry0,rx1,ry1]=RANGE[zi]; const ts=256*Math.po
 function drawTiles(){ const zi=Math.max(0,Math.min(6,Math.ceil(z+Math.log2(DPR)-0.35))); const keep=new Set(); layer(Math.max(0,zi-3),keep); if(zi>=2) layer(zi-1,keep); if(zi>0) layer(zi,keep); for(const [k,im] of tiles) if(!keep.has(k)){ im.remove(); tiles.delete(k); } }
 /* iconos */
 const icoImg=[];
-function buildIcons(){ C.forEach((c,i)=>{ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32"><rect x="1.5" y="1.5" width="29" height="29" rx="10" fill="#fff"/><rect x="3.6" y="3.6" width="24.8" height="24.8" rx="8" fill="${c.c}"/><g transform="translate(6.4 6.4) scale(.8)" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">${ICO[c.i]||ICO.pin}</g></svg>`; const im=new Image(); im.onload=frame; im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); icoImg[i]=im; }); }
+function buildIcons(){ C.forEach((c,i)=>{ const g=ICO[c.i]||ICO.pin, svg=`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-1 -1 26 26"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#05080d" stroke-opacity=".9" stroke-width="6">${g}</g><g stroke="${c.c}" stroke-width="2.9">${g}</g></g></svg>`; const im=new Image(); im.onload=frame; im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); icoImg[i]=im; }); }
 const icoHtml=c=>`<span class="ic" style="background:${c.c}"><svg viewBox="0 0 24 24">${ICO[c.i]||ICO.pin}</svg></span>`;
 /* puntos: p = {c, x, y, id, n, d, a, r, f} */
 function visible(p){ if(hidden.has(C[p.c].id)) return false; if(onlyFav&&!favs.has(p.id)) return false; if((hideFound||SET.found==='hide')&&found.has(p.id)) return false; if(q&&!p.s.includes(q)) return false; return true; }
 let shown=[], clusters=[], clCache={key:'',list:[]};
 const iconZ=3.4;
-const iconSize=()=>z>=iconZ?Math.max(22,Math.min(30,22+(z-iconZ)*2.5)):Math.max(14,Math.min(22,12+z*3));
+const iconSize=()=>z>=iconZ?Math.max(26,Math.min(34,26+(z-iconZ)*2.5)):Math.max(16,Math.min(26,15+z*3.2));
 function drawMarkers(){
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
   const icons=z>=iconZ||!SET.group, S=icons?iconSize():0; shown=[];
@@ -432,7 +452,7 @@ function drawMarkers(){
   if(SET.labels&&z>2.6&&z<6.4){ ctx.font='600 12px Inter,system-ui,sans-serif'; ctx.globalAlpha=Math.min(1,(z-2.6)/.6,(6.4-z)/.6);
     AREAS.forEach(([n,x,y])=>{ const p=toS(x,y); ctx.lineWidth=4; ctx.strokeStyle='rgba(6,20,30,.8)'; ctx.strokeText(n.toUpperCase(),p.x,p.y); ctx.fillStyle='#e6f6ff'; ctx.fillText(n.toUpperCase(),p.x,p.y); }); ctx.globalAlpha=1; }
   if(icons&&SET.names!=='off'&&(SET.names==='on'?z>=4.4:z>=5.6)&&shown.length<(SET.names==='on'?900:500)){ ctx.font='600 12px Inter,system-ui,sans-serif'; ctx.textAlign='left';
-    for(const [p,x,y] of shown){ const n=p.n||L(C[p.c].n); ctx.lineWidth=3.5; ctx.strokeStyle='rgba(6,14,22,.9)'; ctx.strokeText(n,x+S/2+5,y); ctx.fillStyle='#fff'; ctx.fillText(n,x+S/2+5,y); } ctx.textAlign='center'; }
+    const occ=[]; for(const [p,x,y] of shown){ const n=p.n||L(C[p.c].n); const w=ctx.measureText(n).width, bx=x+S/2+5, r=[bx-2,y-8,bx+w+2,y+8]; if(occ.some(o=>r[0]<o[2]&&r[2]>o[0]&&r[1]<o[3]&&r[3]>o[1])) continue; occ.push(r); ctx.lineWidth=3.5; ctx.strokeStyle='rgba(6,14,22,.9)'; ctx.strokeText(n,x+S/2+5,y); ctx.fillStyle='#fff'; ctx.fillText(n,x+S/2+5,y); } ctx.textAlign='center'; }
   drawRoute();
   const hl=(id,col)=>{ const e=shown.find(a=>a[0].id===id); if(!e) return; const r=icons?S/2+5:9; ctx.lineWidth=2.5; ctx.strokeStyle=col; ctx.beginPath(); ctx.arc(e[1],e[2],r,0,7); ctx.stroke(); };
   if(hover&&hover!==sel) hl(hover,'rgba(255,255,255,.65)'); if(sel) hl(sel,'#fff');
@@ -497,7 +517,7 @@ function showPop(html,x,y){ const pop=$('#pop'); pop.innerHTML='<button class="x
 function select(id,push=true){ const p=P.find(p=>p.id===id); if(!p) return; sel=id; const c=C[p.c], fl=p.f||0;
   const bds=[c.ap?t('approx'):'',fl&2?t('enter'):'',fl&1?t('uncon'):'',fl&4?t('demol'):''].filter(Boolean).map(b=>`<span class="bd">${b}</span>`).join('');
   const setInfo=c.col&&ST?`<span class="bd">${ST.per[p.c]}/${ST.tot[p.c]} ${t('found')}</span>`:'';
-  showPop(`${fl&8?`<img class="ph" src="img/lugares/${esc(p.id)}.webp" alt="" loading="lazy">`:''}<div class="k" style="color:${c.c}">${icoHtml(c)}${esc(L(c.n))} · ${esc(L(G[c.g].n))}</div><h4>${esc(p.n||L(c.n))}</h4>${p.a?`<p>${esc(p.a)}</p>`:''}${p.d?`<p>${esc(L(p.d))}${lang!=='en'&&!p.d.includes('|')?' <span class="bd" title="Texto original en inglés">EN</span>':''}</p>`:''}${p.r?`<span class="real">${t('real')}: <b>${esc(p.r)}</b></span>`:''}${bds||setInfo?`<div class="bds">${setInfo}${bds}</div>`:''}${nearHtml(p)}<div class="note"${notes[id]?'':' hidden'}><textarea id="noteTa" maxlength="1000" placeholder="${L('Tu nota privada (solo la ves tú)…|Your private note (only you can see it)…|Votre note privée (vous seul la voyez)…')}">${esc(notes[id]||'')}</textarea><small>${L('Se guarda sola en este navegador.|Saved automatically in this browser.|Enregistrée automatiquement dans ce navigateur.')}</small></div><div class="xy">X ${Math.round(p.x)} · Y ${Math.round(p.y)}</div>${(()=>{ const ps=catPts(p.c); if(ps.length<2) return ''; const k=ps.indexOf(p); return `<div class="pnav" style="margin:0 0 10px"><button data-nav="${esc(ps[(k-1+ps.length)%ps.length].id)}" aria-label="‹">‹</button><span>${k+1} / ${ps.length}</span><button data-nav="${esc(ps[(k+1)%ps.length].id)}" aria-label="›">›</button></div>`; })()}<div class="acts">${c.id==='mine'?'':`<button class="main" data-a="found" aria-pressed="${found.has(id)}">${found.has(id)?'✓ '+t('isF'):'✓ '+t('markF')}</button><button data-a="fav" aria-pressed="${favs.has(id)}">♡ ${t('favB')}</button><button data-a="share">↗ ${t('share')}</button>`}${c.col&&ST&&ST.per[p.c]<ST.tot[p.c]?`<button data-a="route">${t('rBtn')}</button>`:''}${notes[id]?'':`<button data-a="note">📝 ${L('Nota|Note|Note')}</button>`}<button data-a="solo" title="${L('Ocultar todo lo demás|Hide everything else|Masquer tout le reste')}">◎ ${L('Solo esta categoría|Only this category|Seulement cette catégorie')}</button>${c.id==='mine'?`<button data-a="ren">✏️ ${L('Renombrar|Rename|Renommer')}</button><button data-a="del">🗑 ${L('Borrar|Delete|Supprimer')}</button>`:`<button data-a="report">⚑ ${L('Corregir|Report|Signaler')}</button>`}</div>`,p.x,p.y);
+  const ug=(UGC[id]||[])[0]; showPop(`${ug?`<div class="ugc"><img src="${esc(ug.u)}" alt="" loading="lazy"><small>📷 ${L('Foto aportada por|Photo by|Photo de')} <b>${esc(ug.by)}</b>${UGC[id].length>1?` · +${UGC[id].length-1}`:''}</small></div>`:fl&8?`<img class="ph" src="img/lugares/${esc(p.id)}.webp" alt="" loading="lazy">`:''}<div class="k" style="color:${c.c}">${icoHtml(c)}${esc(L(c.n))} · ${esc(L(G[c.g].n))}</div><h4>${esc(p.n||L(c.n))}</h4>${p.a?`<p>${esc(p.a)}</p>`:''}${p.d?`<p>${esc(L(p.d))}${lang!=='en'&&!p.d.includes('|')?' <span class="bd" title="Texto original en inglés">EN</span>':''}</p>`:''}${p.r?`<span class="real">${t('real')}: <b>${esc(p.r)}</b></span>`:''}${bds||setInfo?`<div class="bds">${setInfo}${bds}</div>`:''}${nearHtml(p)}<div class="note"${notes[id]?'':' hidden'}><textarea id="noteTa" maxlength="1000" placeholder="${L('Tu nota privada (solo la ves tú)…|Your private note (only you can see it)…|Votre note privée (vous seul la voyez)…')}">${esc(notes[id]||'')}</textarea><small>${L('Se guarda sola en este navegador.|Saved automatically in this browser.|Enregistrée automatiquement dans ce navigateur.')}</small></div><div class="xy">X ${Math.round(p.x)} · Y ${Math.round(p.y)}</div>${(()=>{ const ps=catPts(p.c); if(ps.length<2) return ''; const k=ps.indexOf(p); return `<div class="pnav" style="margin:0 0 10px"><button data-nav="${esc(ps[(k-1+ps.length)%ps.length].id)}" aria-label="‹">‹</button><span>${k+1} / ${ps.length}</span><button data-nav="${esc(ps[(k+1)%ps.length].id)}" aria-label="›">›</button></div>`; })()}<div class="acts">${c.id==='mine'?'':`<button class="main" data-a="found" aria-pressed="${found.has(id)}">${found.has(id)?'✓ '+t('isF'):'✓ '+t('markF')}</button><button data-a="fav" aria-pressed="${favs.has(id)}">♡ ${t('favB')}</button><button data-a="share">↗ ${t('share')}</button>`}${c.col&&ST&&ST.per[p.c]<ST.tot[p.c]?`<button data-a="route">${t('rBtn')}</button>`:''}${notes[id]?'':`<button data-a="note">📝 ${L('Nota|Note|Note')}</button>`}<button data-a="solo" title="${L('Ocultar todo lo demás|Hide everything else|Masquer tout le reste')}">◎ ${L('Solo esta categoría|Only this category|Seulement cette catégorie')}</button>${c.id==='mine'?`<button data-a="ren">✏️ ${L('Renombrar|Rename|Renommer')}</button><button data-a="del">🗑 ${L('Borrar|Delete|Supprimer')}</button>`:`<button data-a="photo">📷 ${L('Subir foto|Upload photo|Envoyer une photo')}</button><button data-a="report">⚑ ${L('Corregir|Report|Signaler')}</button>`}</div>`,p.x,p.y);
   const ta=$('#noteTa'); let nT=0; ta.oninput=()=>{ clearTimeout(nT); nT=setTimeout(()=>{ const v=ta.value.trim(); if(v) notes[id]=v; else delete notes[id]; SS('es1000ton-map-notes',notes); idx(p); frame(); },350); };
   $('#pop').querySelectorAll('[data-near]').forEach(b=>b.onclick=()=>focusPt(b.dataset.near));
   $('#pop').querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>focusPt(b.dataset.nav));
@@ -510,6 +530,7 @@ function select(id,push=true){ const p=P.find(p=>p.id===id); if(!p) return; sel=
     if(a==='ren'){ const v=prompt(L('Nombre del marcador|Marker name|Nom du marqueur'),p.nr); if(v&&v.trim()){ const m=pins.find(m=>m.id===id); m.n=v.trim().slice(0,80); savePins(); select(id,false); } return; }
     if(a==='del'){ if(confirm(L('¿Borrar este marcador?|Delete this marker?|Supprimer ce marqueur ?'))){ pins=pins.filter(m=>m.id!==id); delete notes[id]; SS('es1000ton-map-notes',notes); savePins(); closePop(); } return; }
     if(a==='report'){ proposeForm(p.x,p.y,p); return; }
+    if(a==='photo'){ photoForm(p); return; }
     if(a==='share'){ const u=location.origin+location.pathname+'#p='+encodeURIComponent(id); (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>prompt('URL',u)); } });
   if(push) history.replaceState(null,'','#p='+encodeURIComponent(id)); frame(); }
 /* lista numerada de una categoría */
@@ -521,7 +542,7 @@ function openSet(){ const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<
   $('#dlgBody').innerHTML=`<h2>⚙️ ${L('Ajustes del mapa|Map settings|Réglages de la carte')}</h2><p class="sub">${L('Se guardan en este navegador.|Saved in this browser.|Enregistrés dans ce navigateur.')}</p><div class="set">
   <div class="o"><b>${L('Lugares encontrados|Found places|Lieux trouvés')}</b>${seg('found',[['dim',L('Atenuar|Dim|Atténuer')],['hide',L('Ocultar|Hide|Masquer')],['show',L('Mostrar normal|Show normally|Afficher normalement')]])}</div>
   <div class="o"><b>${L('Agrupar iconos cercanos al alejar|Group nearby icons when zoomed out|Regrouper les icônes proches en vue large')}</b>${seg('group',[[1,L('Sí|Yes|Oui')],[0,L('No|No|Non')]])}</div>
-  <div class="o"><b>${L('Nombres de los puntos|Marker names|Noms des marqueurs')}</b>${seg('names',[['zoom',L('Al acercar mucho|When zoomed in|En zoomant')],['on',L('Antes|Earlier|Plus tôt')],['off',L('Nunca|Never|Jamais')]])}</div>
+  <div class="o"><b>${L('Nombres de los puntos|Marker names|Noms des marqueurs')}</b>${seg('names',[['off',L('Solo al pasar el ratón|Only on hover|Seulement au survol')],['zoom',L('Al acercar mucho|When zoomed in|En zoomant')],['on',L('Antes|Earlier|Plus tôt')]])}</div>
   <div class="o"><b>${L('Nombres de regiones y zonas|Region and area names|Noms des régions et zones')}</b>${seg('labels',[[1,L('Mostrar|Show|Afficher')],[0,L('Ocultar|Hide|Masquer')]])}</div>
   <div class="o"><b>${L('Abrir donde lo dejé|Reopen where I left off|Rouvrir là où je m’étais arrêté')}</b>${seg('resume',[[1,L('Sí|Yes|Oui')],[0,L('No|No|Non')]])}</div></div>`;
   $('#dlgBody').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k, v=b.dataset.v; SET[k]=/^\d$/.test(v)?+v:v; SS('es1000ton-map-set',SET); openSet(); frame(); });
@@ -551,6 +572,30 @@ function proposeForm(x,y,pt){ const opts=C.filter(o=>o.id!=='reg'&&o.id!=='mine'
     const subj=(pt?'[Mapa] Corrección: ':'[Mapa] Nueva ubicación: ')+(name||cat);
     const body=`${pt?'Punto: '+name+' ('+pt.id+')':'Nombre: '+name}\nCategoría: ${cat}\nCoordenadas: X ${Math.round(x)}, Y ${Math.round(y)}\n${pt?'Problema':'Detalles'}: ${txt}\n\n${link}`;
     location.href='mailto:contacto.es1000ton@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body); closePop(); toast('📨 '+L('¡Gracias!|Thank you!|Merci !')); }; }
+/* foto de la comunidad: se prepara en el navegador y se envía al equipo para revisarla */
+function photoForm(p){ const nick=LS('es1000ton-nick','');
+  showPop(`<div class="k" style="color:#7dd3fc">📷 ${L('Sube tu foto de este lugar|Upload your photo of this place|Envoyez votre photo de ce lieu')}</div><h4>${esc(p.n||L(C[p.c].n))}</h4><div class="upl">
+  <input type="text" id="uNick" maxlength="30" placeholder="${L('Tu nombre o nick (saldrá en los créditos)|Your name or nickname (shown in the credits)|Votre nom ou pseudo (affiché dans les crédits)')}" value="${esc(nick)}">
+  <input type="file" id="uFile" accept="image/*"><img id="uPrev" hidden alt="">
+  <label><input type="checkbox" id="uOk"> ${L('Es una captura mía del juego y acepto que se publique en ES-1000TON con mi nombre.|It is my own in-game screenshot and I agree to it being published on ES-1000TON with my name.|C’est ma propre capture du jeu et j’accepte qu’elle soit publiée sur ES-1000TON avec mon nom.')}</label>
+  <small style="color:var(--dim);font-size:11px">${L('La revisamos antes de publicarla. En el móvil se abre el menú para enviarla; en el ordenador se descarga y se abre tu correo para adjuntarla.|We review it before publishing. On mobile the share menu opens; on a computer it is downloaded and your email opens so you can attach it.|Nous la vérifions avant publication. Sur mobile, le menu de partage s’ouvre ; sur ordinateur, elle est téléchargée et votre messagerie s’ouvre pour la joindre.')}</small></div>
+  <div class="acts"><button class="main" id="uSend">📨 ${L('Enviar foto|Send photo|Envoyer la photo')}</button></div>`,p.x,p.y);
+  let blob=null;
+  $('#uFile').onchange=async()=>{ const f=$('#uFile').files[0]; if(!f) return; try{ const bmp=await createImageBitmap(f); const k=Math.min(1,1600/Math.max(bmp.width,bmp.height)); const cv=document.createElement('canvas'); cv.width=Math.round(bmp.width*k); cv.height=Math.round(bmp.height*k); cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height); blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86)); const im=$('#uPrev'); im.src=URL.createObjectURL(blob); im.hidden=false; placePop(); }catch(e){ toast(L('No se pudo leer la imagen|Could not read the image|Impossible de lire l’image')); } };
+  $('#uSend').onclick=async()=>{ const nk=$('#uNick').value.trim().slice(0,30);
+    if(!nk){ toast(L('Pon tu nombre o nick para el crédito|Add your name or nickname for the credit|Indiquez votre nom ou pseudo pour le crédit')); return; }
+    if(!blob){ toast(L('Elige una imagen|Choose an image|Choisissez une image')); return; }
+    if(!$('#uOk').checked){ toast(L('Marca la casilla de permiso|Tick the permission box|Cochez la case d’autorisation')); return; }
+    SS('es1000ton-nick',nk);
+    const fname=`es1000ton_${p.id.replace(/[^a-z0-9]+/gi,'-')}_${nk.replace(/[^a-z0-9]+/gi,'-')}.jpg`, file=new File([blob],fname,{type:'image/jpeg'});
+    const link=location.origin+location.pathname+'#p='+encodeURIComponent(p.id);
+    const body=`Foto para el mapa de ES-1000TON\nPunto: ${p.n||L(C[p.c].n)} (${p.id})\nCoordenadas: X ${Math.round(p.x)}, Y ${Math.round(p.y)}\nCrédito: ${nk}\nAcepto que se publique con mi nombre.\n\n${link}`;
+    const subj='[Mapa] Foto: '+(p.n||L(C[p.c].n))+' — '+nk;
+    if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:subj,text:'Para: contacto.es1000ton@gmail.com\n'+body}); toast('📷 '+L('¡Gracias! La revisaremos pronto.|Thanks! We will review it soon.|Merci ! Nous la vérifierons bientôt.')); closePop(); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>{ location.href='mailto:contacto.es1000ton@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body+'\n\n(Adjunta la imagen descargada: '+fname+')'); },400);
+    toast('📷 '+L('Imagen descargada: adjúntala al correo que se abre|Image downloaded: attach it to the email that opens|Image téléchargée : joignez-la au courriel qui s’ouvre')); closePop(); };
+}
 function showZone(i){ const [,x,y,n]=ZONES[i]; sel=null; flyTo(x,y,Math.max(z,3.4)); showPop(`<div class="k" style="color:#8b5cf6">${t('region')}</div><h4>${n}</h4><p>${L(ZD[i])}</p>`,x,y); }
 function focusPt(id){ const p=P.find(p=>p.id===id); if(!p) return; const c=C[p.c]; if(hidden.has(c.id)){ hidden.delete(c.id); saveHidden(); renderSide(); } const nz=Math.max(z,5.6); flyTo(p.x,p.y+H*.2/(Math.pow(2,nz)/32),nz); select(id); }
 let toastT=0; function toast(m){ const e=$('#toast'); e.textContent=m; e.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>e.classList.remove('on'),1800); }
@@ -611,8 +656,9 @@ stage.addEventListener('pointerdown',e=>{ if(e.target.closest(UI)) return; cance
   if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; const r=stage.getBoundingClientRect(); pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),mx:(a.clientX+b.clientX)/2-r.left,my:(a.clientY+b.clientY)/2-r.top}; zAnim=null; drag=null; clearTimeout(press); } else { drag={x:e.clientX,y:e.clientY,cx,cy};
     if(e.pointerType!=='mouse'){ clearTimeout(press); press=setTimeout(()=>{ if(moved||!drag) return; const r=stage.getBoundingClientRect(); const p=hit(e.clientX-r.left,e.clientY-r.top); if(p){ moved=true; const on=toggleFound(p.id); toast(on?'✓ '+t('isF'):'↺'); if(navigator.vibrate) navigator.vibrate(30); } else if(!(z<iconZ&&hitCluster(e.clientX-r.left,e.clientY-r.top))){ moved=true; const w=toW(e.clientX-r.left,e.clientY-r.top); if(navigator.vibrate) navigator.vibrate(20); mapMenu(w.x,w.y); } },520); } }
   stage.classList.add('drag'); });
+stage.addEventListener('pointerleave',()=>{ $('#tip').hidden=true; });
 stage.addEventListener('pointermove',e=>{ const r=stage.getBoundingClientRect(); const w=toW(e.clientX-r.left,e.clientY-r.top); $('#coords').textContent=`X ${Math.round(w.x)} · Y ${Math.round(w.y)}`;
-  if(!ptrs.has(e.pointerId)){ if(e.pointerType==='mouse'){ const p=hit(e.clientX-r.left,e.clientY-r.top); const zi=p?null:hitZone(e.clientX-r.left,e.clientY-r.top); stage.style.cursor=(p||zi!=null||(z<iconZ&&hitCluster(e.clientX-r.left,e.clientY-r.top)))?'pointer':''; const h=p?p.id:null; if(h!==hover){hover=h;frame();} } return; }
+  if(!ptrs.has(e.pointerId)){ if(e.pointerType==='mouse'){ const p=hit(e.clientX-r.left,e.clientY-r.top); const zi=p?null:hitZone(e.clientX-r.left,e.clientY-r.top); stage.style.cursor=(p||zi!=null||(z<iconZ&&hitCluster(e.clientX-r.left,e.clientY-r.top)))?'pointer':''; const h=p?p.id:null; if(h!==hover){hover=h;frame();} const tp=$('#tip'); if(p&&sel!==p.id){ tp.innerHTML=`${esc(p.n||L(C[p.c].n))}<small style="color:${C[p.c].c}">${esc(L(C[p.c].n))}</small>`; tp.hidden=false; const sx=e.clientX-r.left, sy=e.clientY-r.top; tp.style.left=Math.max(8,Math.min(W-tp.offsetWidth-8,sx+16))+'px'; tp.style.top=Math.max(8,sy-tp.offsetHeight-10)+'px'; } else tp.hidden=true; } else $('#tip').hidden=true; return; }
   ptrs.set(e.pointerId,e);
   if(pinch&&ptrs.size===2){ const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); const mx=(a.clientX+b.clientX)/2-r.left, my=(a.clientY+b.clientY)/2-r.top;
     const w=toW(pinch.mx,pinch.my); z=Math.min(MAXZ,Math.max(MINZ,z+Math.log2(d/pinch.d))); const s=sc(); cx=w.x-(mx-W/2)/s; cy=w.y+(my-H/2)/s; clampV(); frame(); pinch.d=d; pinch.mx=mx; pinch.my=my; moved=true; return; }
@@ -640,10 +686,12 @@ applyMode(true);
 resize(); new ResizeObserver(resize).observe(stage);
 fetch('mapa/datos.json').then(r=>r.json()).then(D=>{
   G=D.groups; STR=D.strs;
-  C=[{id:'reg',g:0,n:'Regiones de Leonida|Leonida regions|Régions de Leonida',i:'map',c:'#8b5cf6',col:0,on:1,cnt:6}].concat(D.cats.map(c=>({...c,cnt:0})));
+  const IOV={standout_vehicles:'car',ff_standout:'car',ff_weapon_u:'gun',ff_armor:'vest',ff_doubloon:'coin',native_region_electric_chargers:'plug',native_ahol_street_art:'trash',native_unique_playlists:'disc',ff_parking:'parking',ff_egg:'egg',native_skunk_ape_mystery:'foot',native_tattoos:'tattoo'};
+  C=[{id:'reg',g:0,n:'Regiones de Leonida|Leonida regions|Régions de Leonida',i:'map',c:'#8b5cf6',col:0,on:1,cnt:6}].concat(D.cats.map(c=>({...c,i:IOV[c.id]||c.i,cnt:0})));
   G=G.concat([MINE_G]); C.push({id:'mine',g:G.length-1,n:'Mis marcadores|My markers|Mes marqueurs',i:'mine',c:'#f5b301',col:0,on:1,cnt:0});
   P=D.pts.map(a=>{ const c=a[0]+1; C[c].cnt++; return idx({c,x:a[1],y:a[2],id:a[3],nr:a[4]>=0?STR[a[4]]:'',d:a[5]>=0?STR[a[5]]:'',a:a[6]>=0&&a[6]!=null?STR[a[6]]:'',r:a[7]>=0&&a[7]!=null?STR[a[7]]:'',f:a[8]||0}); });
   const saved=LS('es1000ton-map-hidden',null); hidden=new Set(saved||C.filter(c=>!c.on).map(c=>c.id));
+  if(saved&&LS('es1000ton-map-hv',0)<2){ ['ff_loot','ff_scoop','ff_event','ff_clothing','native_keypad_safes','native_vice_city_portal','native_luxury_watches','native_waink_landmarks','lm_land','ff_weapon','ff_weapon_u'].forEach(id=>hidden.delete(id)); SS('es1000ton-map-hidden',[...hidden]); } SS('es1000ton-map-hv',2);
   P=P.concat(pins.map(pinPt)); C[C.length-1].cnt=pins.length;
   buildIcons(); renderSide(); $('#loading').remove(); frame();
   const h=location.hash.match(/^#p=(.+)$/); if(h) setTimeout(()=>focusPt(decodeURIComponent(h[1])),200); else if(SET.resume){ const v=LS('es1000ton-map-view',null); if(v&&isFinite(v.cx)&&isFinite(v.z)){ cx=v.cx; cy=v.cy; z=Math.min(MAXZ,Math.max(MINZ,v.z)); clampV(); frame(); } }
