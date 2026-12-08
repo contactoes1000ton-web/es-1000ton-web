@@ -28,7 +28,7 @@
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .chips button{padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#dfe5ee;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
   .chips button[aria-pressed="true"]{background:linear-gradient(90deg,#ff3d8b,#ff9a3d);border-color:transparent;color:#1a0710}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
   .card{border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.03);overflow:hidden;display:flex;flex-direction:column}
   .card .ph{background:#f3f4f6;aspect-ratio:16/9;cursor:zoom-in;position:relative;overflow:hidden}
   .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;padding:8px}
@@ -47,7 +47,12 @@
   .st i b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b)}
   .st span:last-child{text-align:right;color:#8f98a6}
   .extra{font-size:12.5px;color:#9aa3b2}
-  .go{margin-top:auto;align-self:flex-start;text-decoration:none;font:700 13px Inter,system-ui,sans-serif;padding:8px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.16);color:#fff}
+  .go{align-self:flex-start;text-decoration:none;font:700 13px Inter,system-ui,sans-serif;padding:8px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.16);color:#fff}
+  .acts2{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .tog{font:700 13px Inter,system-ui,sans-serif;padding:8px 13px;border-radius:10px;border:0;background:linear-gradient(90deg,#ff3d8b,#ff9a3d);color:#1a0710;cursor:pointer}
+  .tog[aria-expanded="true"]{background:rgba(255,255,255,.1);color:#fff}
+  .more{display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08)}
+  .more[hidden]{display:none}
   .note{margin-top:30px;color:#8f98a6;font-size:13px}
   dialog{border:0;padding:0;background:#f3f4f6;border-radius:16px;max-width:min(1280px,96vw)}
   dialog img{display:block;width:100%;height:auto}
@@ -70,7 +75,7 @@ const L=s=>{ const a=s.split('|'); return a[{es:0,en:1,fr:2}[lang]]||a[0]; };
 const T={back:'← Volver a ES-1000TON|← Back to ES-1000TON|← Retour à ES-1000TON',
  h1:'Armas de <em>GTA VI</em>|<em>GTA VI</em> weapons|Armes de <em>GTA VI</em>',
  sub:'Ametralladoras, subfusiles, fusiles, armas cuerpo a cuerpo y explosivos de Leonida, con su imagen, unas estadísticas aproximadas y un enlace a dónde encontrarlas en nuestro mapa.|Machine guns, SMGs, rifles, melee weapons and explosives from Leonida, with their picture, approximate stats and a link to where to find them on our map.|Mitrailleuses, mitraillettes, fusils, armes de mêlée et explosifs de Leonida, avec leur image, des statistiques approximatives et un lien vers leur emplacement sur notre carte.',
- search:'Buscar arma…|Search weapon…|Rechercher une arme…', all:'Todas|All|Toutes', map:'🗺 Ver en el mapa|🗺 Show on the map|🗺 Voir sur la carte', unique:'Única|Unique|Unique',
+ search:'Buscar arma…|Search weapon…|Rechercher une arme…', all:'Todas|All|Toutes', map:'🗺 Ver en el mapa|🗺 Show on the map|🗺 Voir sur la carte', unique:'Única|Unique|Unique', stats:'Ver estadísticas|Show stats|Voir les statistiques', hide:'Ocultar estadísticas|Hide stats|Masquer les statistiques',
  note:'Las estadísticas son aproximadas, calculadas por ES-1000TON para comparar las armas entre sí (escala de 0 a 100). No son datos oficiales de Rockstar Games y pueden cambiar con las actualizaciones del juego. Imágenes: ES-1000TON.|Stats are approximate, worked out by ES-1000TON to compare weapons with each other (0–100 scale). They are not official Rockstar Games data and may change with game updates. Images: ES-1000TON.|Les statistiques sont approximatives, établies par ES-1000TON pour comparer les armes entre elles (échelle de 0 à 100). Ce ne sont pas des données officielles de Rockstar Games et elles peuvent changer avec les mises à jour. Images : ES-1000TON.',
  none:'No hay armas con ese nombre.|No weapons with that name.|Aucune arme avec ce nom.'};
 const CAT={lmg:'Ametralladoras|Machine guns|Mitrailleuses',smg:'Subfusiles|SMGs|Mitraillettes',rifle:'Fusiles|Rifles|Fusils',melee:'Cuerpo a cuerpo|Melee|Mêlée',throw:'Explosivos y otros|Explosives & other|Explosifs et autres'};
@@ -110,9 +115,10 @@ function render(){
   grid.innerHTML=list.length?list.map(w=>`<article class="card"><div class="ph" data-img="img/armas/${w.id}-v1.webp"><img src="img/armas/${w.id}-v1-sm.webp" alt="${esc(L(w.n))}" loading="lazy"></div><div class="vw">${VL[w.id].map((n,k)=>`<button data-w="${w.id}" data-k="${k+1}" aria-pressed="${k===0}" title="${esc(L(n))}"><img src="img/armas/${w.id}-v${k+1}-sm.webp" alt="${esc(L(n))}" loading="lazy"></button>`).join('')}</div><div class="in">
     <h2>${esc(L(w.n))}</h2><div class="tags"><span class="tag">${esc(L(CAT[w.c]))}</span>${w.u?`<span class="tag u">★ ${esc(L(T.unique))}</span>`:''}</div>
     <p>${esc(L(w.d))}</p>
-    <div class="st">${Object.entries(w.s).map(([k,v])=>`<span>${esc(L(S[k]))}</span><i><b style="width:${v}%"></b></i><span>${v}</span>`).join('')}${w.mag?`<span>${esc(L(S.mag))}</span><span style="grid-column:span 2;color:#eef0f4">≈ ${w.mag}</span>`:''}</div>
-    ${w.x?`<div class="extra">• ${esc(L(w.x))}</div>`:''}
-    ${w.q?`<a class="go" href="mapa.html?q=${encodeURIComponent(w.q)}">${esc(L(T.map))}</a>`:''}</div></article>`).join(''):`<p class="sub">${esc(L(T.none))}</p>`;
+    <div class="acts2"><button class="tog" aria-expanded="false">📊 ${esc(L(T.stats))}</button>${w.q?`<a class="go" href="mapa.html?q=${encodeURIComponent(w.q)}">${esc(L(T.map))}</a>`:''}</div>
+    <div class="more" hidden><div class="st">${Object.entries(w.s).map(([k,v])=>`<span>${esc(L(S[k]))}</span><i><b style="width:${v}%"></b></i><span>${v}</span>`).join('')}${w.mag?`<span>${esc(L(S.mag))}</span><span style="grid-column:span 2;color:#eef0f4">≈ ${w.mag}</span>`:''}</div>
+    ${w.x?`<div class="extra">• ${esc(L(w.x))}</div>`:''}</div></div></article>`).join(''):`<p class="sub">${esc(L(T.none))}</p>`;
+  grid.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{ const m=b.closest('.card').querySelector('.more'), o=m.hidden; m.hidden=!o; b.setAttribute('aria-expanded',o); b.textContent='📊 '+L(o?T.hide:T.stats); });
   grid.querySelectorAll('.ph').forEach(p=>p.onclick=()=>{ zoom.querySelector('img').src=p.dataset.img; zoom.showModal(); });
   grid.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{ const card=b.closest('.card'), ph=card.querySelector('.ph'), u=`img/armas/${b.dataset.w}-v${b.dataset.k}`; ph.querySelector('img').src=u+'-sm.webp'; ph.dataset.img=u+'.webp'; card.querySelectorAll('.vw button').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
 }
