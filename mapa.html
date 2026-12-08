@@ -705,6 +705,7 @@ fetch('mapa/datos.json?v=527716db').then(r=>r.json()).then(D=>{
   if(LS('es1000ton-map-hv',0)<4){ hidden=new Set(C.filter(c=>!c.on).map(c=>c.id)); SS('es1000ton-map-hidden',[...hidden]); } SS('es1000ton-map-hv',4);
   P=P.concat(pins.map(pinPt)); C[C.length-1].cnt=pins.length;
   buildIcons(); renderSide(); $('#loading').remove(); frame();
+  const sq=new URLSearchParams(location.search).get('q'); if(sq){ setTimeout(()=>{ $('#q').value=sq; $('#q').dispatchEvent(new Event('input')); },300); }
   const h=location.hash.match(/^#p=(.+)$/); if(h) setTimeout(()=>focusPt(decodeURIComponent(h[1])),200); else if(SET.resume){ const v=LS('es1000ton-map-view',null); if(v&&isFinite(v.cx)&&isFinite(v.z)){ cx=v.cx; cy=v.cy; z=Math.min(MAXZ,Math.max(MINZ,v.z)); clampV(); frame(); } }
 }).catch(()=>{ $('#loading').textContent='Error'; });
 })();
