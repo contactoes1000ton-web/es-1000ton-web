@@ -308,5 +308,6 @@ ESShots.init({L,loc,toast,name:id=>{ const s=SF.find(x=>sid(x)===id); return s?s
 render();
 if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed){ try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){S={}} render(); } else cloudUI(st); if(st==='ok'&&!ADMIN) checkAdmin(); if(st==='off'){ ADMIN=false; renderAudit(); } }); ES1000Sync.pull(); }
 </script>
+<script src="menu.js" data-bar></script>
 </body>
 </html>

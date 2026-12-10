@@ -288,6 +288,7 @@ function status(){
   const t=totals(), p=Math.round(t.game*10)/10;
   document.getElementById('ring').style.setProperty('--p',t.game);
   document.getElementById('pct').textContent=(p%1?p.toFixed(1):p)+'%';
+  try{ const sm=JSON.parse(localStorage.getItem('es1000ton-sum')||'{}')||{}; sm.g100=(p%1?p.toFixed(1):p); localStorage.setItem('es1000ton-sum',JSON.stringify(sm)); }catch(e){}
   document.getElementById('pctl').textContent=L(T.pctl);
   document.getElementById('sline').innerHTML=`<span>${esc(L(T.reqs))}: <strong>${t.n} / ${R.length}</strong></span><span>${esc(L(T.partial))}: <strong>${t.real.toFixed(1)}%</strong></span><span>${esc(L(T.left))}: <strong>${R.length-t.n}</strong></span>`;
   document.getElementById('gbars').innerHTML=Object.keys(G).map(k=>{ const x=t.g[k]; return `<span>${esc(L(G[k].n))} <small style="color:#8f98a6">(${x[2]}/${x[3]})</small></span><i><b style="width:${(x[1]/G[k].w*100).toFixed(1)}%"></b></i><span>${x[0]}/${G[k].w}%</span>`; }).join('');
@@ -400,5 +401,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>mini.classList.toggle('on',!
 io.observe(document.querySelector('.status'));
 render();
 </script>
+<script src="menu.js" data-bar></script>
 </body>
 </html>

@@ -69,6 +69,11 @@
   .nav-right{display:flex;gap:6px;align-items:center}
   .nav-map{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--grad);color:#1a0710;white-space:nowrap;box-shadow:0 6px 24px -6px rgba(255,61,139,.7)}
   .nav-hot{display:none!important}
+  .esm-slot{display:none}
+  @media (max-width:1020px){.esm-slot{display:inline-flex}}
+  .esm-slot .esm-btn{padding:8px 12px}
+  .esm-home{margin-top:6px}
+  .nav-links .esm-dd>button{color:var(--muted)}
   .hero-map{display:inline-flex;flex-direction:column;gap:2px;margin-top:22px;padding:16px 26px;border-radius:20px;background:var(--grad);color:#1a0710;font-weight:800;font-size:17px;box-shadow:0 18px 50px -12px rgba(255,61,139,.75);transition:transform .25s var(--ease)}
   .hero-map small{font-weight:600;font-size:12px;opacity:.75}
   .hero-map:hover{transform:translateY(-3px) scale(1.02)}
@@ -612,22 +617,9 @@
 
 <nav class="top" aria-label="Principal">
   <a class="brand" href="#inicio"><img class="logo-img" data-logo alt="" width="34" height="34"><span>ES-1000TON</span></a>
-  <div class="nav-links">
-    <a href="#lanzamiento" data-i18n="nav.launch">Lanzamiento</a>
-    <a href="#trailers" data-i18n="nav.tr">Tráilers</a>
-    <a href="#guias" data-i18n="nav.guides">Guías</a>
-    <a href="#galeria" data-i18n="nav.gallery">Galería</a>
-    <a href="#leonida" data-i18n="nav.leonida">Leonida</a>
-    <a href="mapa.html" class="nav-hot" data-i18n="nav.map">🗺 Mapa</a>
-    <a href="armas.html" data-i18n="nav.weapons">Armas</a>
-    <a href="guia-100.html" data-i18n="nav.g100">Guía 100%</a>
-    <a href="extranos.html" data-i18n="nav.sf">Extraños y locos</a>
-    <a href="propiedades.html" data-i18n="nav.pr">Propiedades</a>
-    <a href="trofeos.html" data-i18n="nav.tro">Trofeos</a>
-    <a href="#faq" data-i18n="nav.faq">Preguntas</a>
-    <a href="#comunidad" data-i18n="nav.comm">Comunidad</a>
-  </div>
+  <div class="nav-links" id="esmNav"></div>
   <div class="nav-right">
+    <span id="esmBtn" class="esm-slot"></span>
     <a class="nav-map" href="mapa.html" data-i18n="nav.map">🗺 Mapa</a>
     <button class="spoil" id="spoilBtn" aria-pressed="false"><span class="sw"></span><span class="lbl" data-i18n="spoil.label">Spoilers</span></button>
     <div class="lang" role="group" aria-label="Idioma / Language / Langue">
@@ -653,7 +645,8 @@
     <a class="hero-map rise" style="animation-delay:.2s" href="mapa.html"><span data-i18n="hero.map">🗺 Abrir el mapa interactivo</span><small data-i18n="hero.mapS">8.267 ubicaciones · guarda tu progreso</small></a>
   </div>
 
-  <div class="bento">
+  <div id="esmHub" class="esm-home"></div>
+  <div class="bento" hidden>
     <!-- Cuenta atrás -->
     <article class="tile t-cd rise" style="animation-delay:.2s" aria-live="polite">
       <div>
@@ -726,45 +719,6 @@
   <span>Vice City</span><span>Leonida Keys</span><span>Grassrivers</span><span>Port Gellhorn</span><span>Ambrosia</span><span>Mount Kalaga</span>
 </div></div>
 
-<!-- ===================== LANZAMIENTO: OLA + CHECKLIST ===================== -->
-<section class="block wrap" id="lanzamiento" style="content-visibility:visible">
-  <div class="sec-head reveal">
-    <div><div class="kicker" data-i18n="w.kicker">Lanzamiento en directo</div><h2 data-i18n-html="w.title">La ola de <em>medianoche</em></h2></div>
-    <p data-i18n="w.lede">GTA VI se desbloquea a las 00:00 en cada país. Sigue la ola de este a oeste, con la hora traducida a la tuya.</p>
-  </div>
-  <div class="news" id="news">
-    <article class="nw reveal clickable" data-win="news1" tabindex="0" role="button"><div class="k" data-i18n="nw.1k">19 nov · Oficial</div><h3 data-i18n="nw.1h">Ya disponible en todo el mundo</h3><p data-i18n="nw.1p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
-    <article class="nw reveal clickable" data-win="news2" tabindex="0" role="button"><div class="k" data-i18n="nw.2k">Crítica</div><h3 data-i18n="nw.2h">99 en Metacritic</h3><p data-i18n="nw.2p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
-    <article class="nw reveal clickable" data-win="news3" tabindex="0" role="button"><div class="k" data-i18n="nw.3k">Ventas</div><h3 data-i18n="nw.3h"></h3><p data-i18n="nw.3p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
-    <article class="nw reveal clickable" data-win="news4" tabindex="0" role="button"><div class="k" data-i18n="nw.4k">20 nov</div><h3 data-i18n="nw.4h">GTA VI: The Album</h3><p data-i18n="nw.4p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
-    <article class="nw reveal clickable" data-win="news5" tabindex="0" role="button"><div class="k" data-i18n="nw.5k"></div><h3 data-i18n="nw.5h"></h3><p data-i18n="nw.5p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
-    <article class="nw reveal clickable" data-win="news6" tabindex="0" role="button"><div class="k" data-i18n="nw.6k"></div><h3 data-i18n="nw.6h"></h3><p data-i18n="nw.6p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
-  </div>
-  <div class="night">
-    <div class="panel reveal">
-      <h3 data-i18n="n.title">Checklist de la noche</h3>
-      <p class="sub" id="nSub"></p>
-      <div class="bar"><i id="nBar"></i></div>
-      <div id="nList"></div>
-    </div>
-    <div class="panel reveal" style="display:flex;flex-direction:column;justify-content:space-between">
-      <div>
-        <h3 data-i18n="n.plan">Tu plan para esta noche</h3>
-        <p class="sub" data-i18n="n.planSub">Todo lo que pasa en tu zona horaria, ya calculado.</p>
-        <div id="nPlan"></div>
-      </div>
-      <a class="cta" href="https://discord.gg/wuSJuvWuUK" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:18px" data-i18n="n.discord">Vívelo en el Discord de ES-1000TON</a>
-    </div>
-  </div>
-</section>
-<section class="block wrap" id="trailers">
-  <div class="sec-head reveal in">
-    <div><div class="kicker" data-i18n="tr.k">Vídeos oficiales de Rockstar Games</div><h2 data-i18n-html="tr.h">Tráilers <em>oficiales</em></h2></div>
-    <p data-i18n="tr.p">Todos los vídeos de GTA VI publicados por Rockstar Games en su canal oficial, del primero al último.</p>
-  </div>
-  <div class="trgrid"><article class="trv big"><button class="trv-play" data-yt="rz1B4B2yBZY" aria-label="Reproducir Launch Trailer"><img src="https://i.ytimg.com/vi/rz1B4B2yBZY/maxresdefault.jpg" alt="Grand Theft Auto VI · Launch Trailer" loading="lazy" width="1280" height="720"><span class="trv-btn">▶</span><span class="trv-len">1:30</span></button><div class="trv-meta"><b>Launch Trailer</b><small><span data-i18n="tr.v4"></span> · 15/10/2026</small><a href="https://www.youtube.com/watch?v=rz1B4B2yBZY" target="_blank" rel="noopener">YouTube ↗</a></div></article><article class="trv"><button class="trv-play" data-yt="tJbzMqJGH4k" aria-label="Reproducir An Extended Look"><img src="https://i.ytimg.com/vi/tJbzMqJGH4k/maxresdefault.jpg" alt="Grand Theft Auto VI · An Extended Look" loading="lazy" width="1280" height="720"><span class="trv-btn">▶</span><span class="trv-len">26:48</span></button><div class="trv-meta"><b>An Extended Look</b><small><span data-i18n="tr.v3"></span> · 27/08/2026</small><a href="https://www.youtube.com/watch?v=tJbzMqJGH4k" target="_blank" rel="noopener">YouTube ↗</a></div></article><article class="trv"><button class="trv-play" data-yt="VQRLujxTm3c" aria-label="Reproducir Trailer 2"><img src="https://i.ytimg.com/vi/VQRLujxTm3c/hqdefault.jpg" alt="Grand Theft Auto VI · Trailer 2" loading="lazy" width="1280" height="720"><span class="trv-btn">▶</span><span class="trv-len">2:47</span></button><div class="trv-meta"><b>Trailer 2</b><small><span data-i18n="tr.v2"></span> · 06/05/2025</small><a href="https://www.youtube.com/watch?v=VQRLujxTm3c" target="_blank" rel="noopener">YouTube ↗</a></div></article><article class="trv"><button class="trv-play" data-yt="QdBZY2fkU-0" aria-label="Reproducir Trailer 1"><img src="https://i.ytimg.com/vi/QdBZY2fkU-0/hqdefault.jpg" alt="Grand Theft Auto VI · Trailer 1" loading="lazy" width="1280" height="720"><span class="trv-btn">▶</span><span class="trv-len">1:30</span></button><div class="trv-meta"><b>Trailer 1</b><small><span data-i18n="tr.v1"></span> · 04/12/2023</small><a href="https://www.youtube.com/watch?v=QdBZY2fkU-0" target="_blank" rel="noopener">YouTube ↗</a></div></article></div>
-  <p class="trsrc"><a href="https://www.youtube.com/@RockstarGames" target="_blank" rel="noopener" data-i18n="tr.ch">Canal oficial de Rockstar Games en YouTube ↗</a> · <a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener">rockstargames.com/VI ↗</a></p>
-</section>
 
 <!-- ===================== GUÍAS ===================== -->
 <section class="block wrap" id="guias">
@@ -821,6 +775,47 @@
   </a>
 </section>
 
+
+<section class="block wrap" id="trailers">
+  <div class="sec-head reveal in">
+    <div><div class="kicker" data-i18n="tr.k">Vídeos oficiales de Rockstar Games</div><h2 data-i18n-html="tr.h">Tráilers <em>oficiales</em></h2></div>
+    <p data-i18n="tr.p">Todos los vídeos de GTA VI publicados por Rockstar Games en su canal oficial, del primero al último.</p>
+  </div>
+  <div class="trgrid"><article class="trv big"><button class="trv-play" data-yt="rz1B4B2yBZY" aria-label="Reproducir Launch Trailer"><img src="https://i.ytimg.com/vi/rz1B4B2yBZY/maxresdefault.jpg" alt="Grand Theft Auto VI · Launch Trailer" loading="lazy" width="1280" height="720"><span class="trv-btn">▶</span><span class="trv-len">1:30</span></button><div class="trv-meta"><b>Launch Trailer</b><small><span data-i18n="tr.v4"></span> · 15/10/2026</small><a href="https://www.youtube.com/watch?v=rz1B4B2yBZY" target="_blank" rel="noopener">YouTube ↗</a></div></article><article class="trv"><button class="trv-play" data-yt="tJbzMqJGH4k" aria-label="Reproducir An Extended Look"><img src="https://i.ytimg.com/vi/tJbzMqJGH4k/maxresdefault.jpg" alt="Grand Theft Auto VI · An Extended Look" loading="lazy" width="1280" height="720"><span class="trv-btn">▶</span><span class="trv-len">26:48</span></button><div class="trv-meta"><b>An Extended Look</b><small><span data-i18n="tr.v3"></span> · 27/08/2026</small><a href="https://www.youtube.com/watch?v=tJbzMqJGH4k" target="_blank" rel="noopener">YouTube ↗</a></div></article><article class="trv"><button class="trv-play" data-yt="VQRLujxTm3c" aria-label="Reproducir Trailer 2"><img src="https://i.ytimg.com/vi/VQRLujxTm3c/hqdefault.jpg" alt="Grand Theft Auto VI · Trailer 2" loading="lazy" width="1280" height="720"><span class="trv-btn">▶</span><span class="trv-len">2:47</span></button><div class="trv-meta"><b>Trailer 2</b><small><span data-i18n="tr.v2"></span> · 06/05/2025</small><a href="https://www.youtube.com/watch?v=VQRLujxTm3c" target="_blank" rel="noopener">YouTube ↗</a></div></article><article class="trv"><button class="trv-play" data-yt="QdBZY2fkU-0" aria-label="Reproducir Trailer 1"><img src="https://i.ytimg.com/vi/QdBZY2fkU-0/hqdefault.jpg" alt="Grand Theft Auto VI · Trailer 1" loading="lazy" width="1280" height="720"><span class="trv-btn">▶</span><span class="trv-len">1:30</span></button><div class="trv-meta"><b>Trailer 1</b><small><span data-i18n="tr.v1"></span> · 04/12/2023</small><a href="https://www.youtube.com/watch?v=QdBZY2fkU-0" target="_blank" rel="noopener">YouTube ↗</a></div></article></div>
+  <p class="trsrc"><a href="https://www.youtube.com/@RockstarGames" target="_blank" rel="noopener" data-i18n="tr.ch">Canal oficial de Rockstar Games en YouTube ↗</a> · <a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener">rockstargames.com/VI ↗</a></p>
+</section>
+
+<!-- ===================== LANZAMIENTO: OLA + CHECKLIST ===================== -->
+<section class="block wrap" id="lanzamiento" style="content-visibility:visible">
+  <div class="sec-head reveal">
+    <div><div class="kicker" data-i18n="w.kicker">Lanzamiento en directo</div><h2 data-i18n-html="w.title">La ola de <em>medianoche</em></h2></div>
+    <p data-i18n="w.lede">GTA VI se desbloquea a las 00:00 en cada país. Sigue la ola de este a oeste, con la hora traducida a la tuya.</p>
+  </div>
+  <div class="news" id="news">
+    <article class="nw reveal clickable" data-win="news1" tabindex="0" role="button"><div class="k" data-i18n="nw.1k">19 nov · Oficial</div><h3 data-i18n="nw.1h">Ya disponible en todo el mundo</h3><p data-i18n="nw.1p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
+    <article class="nw reveal clickable" data-win="news2" tabindex="0" role="button"><div class="k" data-i18n="nw.2k">Crítica</div><h3 data-i18n="nw.2h">99 en Metacritic</h3><p data-i18n="nw.2p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
+    <article class="nw reveal clickable" data-win="news3" tabindex="0" role="button"><div class="k" data-i18n="nw.3k">Ventas</div><h3 data-i18n="nw.3h"></h3><p data-i18n="nw.3p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
+    <article class="nw reveal clickable" data-win="news4" tabindex="0" role="button"><div class="k" data-i18n="nw.4k">20 nov</div><h3 data-i18n="nw.4h">GTA VI: The Album</h3><p data-i18n="nw.4p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
+    <article class="nw reveal clickable" data-win="news5" tabindex="0" role="button"><div class="k" data-i18n="nw.5k"></div><h3 data-i18n="nw.5h"></h3><p data-i18n="nw.5p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
+    <article class="nw reveal clickable" data-win="news6" tabindex="0" role="button"><div class="k" data-i18n="nw.6k"></div><h3 data-i18n="nw.6h"></h3><p data-i18n="nw.6p"></p><span class="more" data-i18n="nw.more">Leer más →</span></article>
+  </div>
+  <div class="night">
+    <div class="panel reveal">
+      <h3 data-i18n="n.title">Checklist de la noche</h3>
+      <p class="sub" id="nSub"></p>
+      <div class="bar"><i id="nBar"></i></div>
+      <div id="nList"></div>
+    </div>
+    <div class="panel reveal" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <h3 data-i18n="n.plan">Tu plan para esta noche</h3>
+        <p class="sub" data-i18n="n.planSub">Todo lo que pasa en tu zona horaria, ya calculado.</p>
+        <div id="nPlan"></div>
+      </div>
+      <a class="cta" href="https://discord.gg/wuSJuvWuUK" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:18px" data-i18n="n.discord">Vívelo en el Discord de ES-1000TON</a>
+    </div>
+  </div>
+</section>
 
 <section class="block wrap" id="test">
   <div class="sec-head reveal">
@@ -2052,6 +2047,16 @@ document.addEventListener('click',e=>{
     if(k && GW[k]){ if(g.querySelector('.spoiler') && !g.querySelector('.spoiler.revealed')) return; openWin(GW[k]()); GW[k].after&&setTimeout(GW[k].after); } }
 });
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ') && e.target.matches('[data-win]')){ e.preventDefault(); e.target.click(); } });
+/* accesos directos del menú: #gal-armas, #g-cheats, #w-radio… */
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1)); if(!h) return; let m;
+  if((m=h.match(/^gal-(\w+)$/))){ cat=m[1]; renderGallery(); document.getElementById('galeria').scrollIntoView({behavior:'smooth'}); }
+  else if((m=h.match(/^g-(\w+)$/)) && GW[m[1]]){ openWin(GW[m[1]]()); GW[m[1]].after&&setTimeout(GW[m[1]].after); }
+  else if(h==='w-radio'){ openWin(winRadio()); }
+  else return;
+  history.replaceState(null,'',location.pathname+location.search);
+}
+addEventListener('hashchange',route); setTimeout(route,60);
 })();
 </script>
 
@@ -2065,5 +2070,11 @@ document.querySelectorAll('.trv-play').forEach(b=>b.addEventListener('click',()=
 </script>
 
 
+<script src="menu.js"></script>
+<script>
+ESMenu.nav(document.getElementById('esmNav'));
+ESMenu.hub(document.getElementById('esmHub'));
+ESMenu.button(document.getElementById('esmBtn'));
+</script>
 </body>
 </html>

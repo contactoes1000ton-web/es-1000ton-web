@@ -1,0 +1,169 @@
+/* ES-1000TON · menú común: todo lo de la web a un clic.
+   - data-bar en la etiqueta <script> → barra superior en las páginas internas.
+   - ESMenu.nav(el) → menús desplegables (portada).
+   - ESMenu.hub(el) → tarjetas de acceso con tu progreso (portada).
+   - ESMenu.button(el) → solo el botón ☰ (mapa).
+   - ESMenu.open() → abre el panel con todo. */
+(function(){
+const ME=document.currentScript;
+const lg=()=>{ const l=(document.documentElement.lang||'es').slice(0,2); return ['es','en','fr'].includes(l)?l:'es'; };
+const L=s=>{ const a=String(s).split('|'); return a[{es:0,en:1,fr:2}[lg()]]||a[0]; };
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const J=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
+const page=(location.pathname.split('/').pop()||'index.html');
+const onIndex=page===''||page==='index.html';
+const H=h=>h.startsWith('#')?(onIndex?h:'index.html'+h):h;
+
+/* progreso guardado por cada herramienta */
+const P={
+ map:()=>{ const f=J('es1000ton-map-found'); return f&&f.length?L(`${f.length.toLocaleString('es-ES')} encontrados|${f.length.toLocaleString('en-US')} found|${f.length.toLocaleString('fr-FR')} trouvés`):''; },
+ g100:()=>{ const s=J('es1000ton-sum'); return s&&s.g100!=null?s.g100+'%':''; },
+ sf:()=>{ const o=J('es1000ton-sf')||{}; const n=Object.keys(o).filter(k=>/:\d+$/.test(k)&&o[k]).length; return n?`${n}/77 `+L('misiones|missions|missions'):''; },
+ pr:()=>{ const o=J('es1000ton-props')||{}; const n=Object.keys(o.g||{}).length; return n?`${n}/21 `+L('garajes|garages|garages'):''; },
+ tr:()=>{ const o=J('es1000ton-trophies')||{}; let n=Object.keys(o.t||{}).length; if(n>=54) n=55; return n?`${n}/55 🏆`:''; }
+};
+
+const GROUPS=[
+ {k:'play', ico:'🎮', n:'Para jugar|To play|Pour jouer', d:'Herramientas que guardan tu progreso|Tools that save your progress|Des outils qui enregistrent votre progression', items:[
+  {id:'map', ico:'🗺', n:'Mapa interactivo|Interactive map|Carte interactive', d:'8.267 ubicaciones de Leonida|8,267 locations in Leonida|8 267 lieux de Leonida', href:'mapa.html', hot:1},
+  {id:'g100', ico:'💯', n:'Guía 100%|100% guide|Guide 100 %', d:'Los 35 requisitos del 100%|The 35 requirements for 100%|Les 35 conditions du 100 %', href:'guia-100.html'},
+  {id:'tr', ico:'🏆', n:'Trofeos y logros|Trophies & achievements|Trophées et succès', d:'Los 55 y la ruta al platino|All 55 and the road to Platinum|Les 55 et la route du platine', href:'trofeos.html'},
+  {id:'sf', ico:'🎭', n:'Extraños y locos|Strangers & Freaks|Étrangers et fêlés', d:'31 tramas y misiones secundarias|31 strands and side missions|31 séries et missions secondaires', href:'extranos.html'},
+  {id:'pr', ico:'🏠', n:'Propiedades y garajes|Properties & garages|Propriétés et garages', d:'21 garajes y 5 casas seguras|21 garages and 5 safehouses|21 garages et 5 planques', href:'propiedades.html'}
+ ]},
+ {k:'guides', ico:'📖', n:'Guías|Guides|Guides', d:'Para entender el juego|To understand the game|Pour comprendre le jeu', items:[
+  {id:'g-missions', ico:'🚩', n:'Misiones|Missions|Missions', d:'Estructura de la historia sin spoilers|Story structure, no spoilers|Structure de l\'histoire sans spoilers', href:'#g-missions'},
+  {id:'g-collect', ico:'⭐', n:'Coleccionables|Collectibles|Objets à collectionner', d:'Qué hay y cuántos son|What there is and how many|Quoi et combien', href:'#g-collect'},
+  {id:'g-cheats', ico:'⌨️', n:'Trucos|Cheats|Codes de triche', d:'Cómo meterlos en PS5 y Xbox|How to enter them on PS5 and Xbox|Comment les saisir sur PS5 et Xbox', href:'#g-cheats'},
+  {id:'g-map', ico:'🧭', n:'Regiones de Leonida|Leonida\'s regions|Régions de Leonida', d:'Las 6 zonas, de sur a norte|The 6 regions, south to north|Les 6 zones, du sud au nord', href:'#g-map'},
+  {id:'g-story', ico:'📕', n:'Historia y final|Story and ending|Histoire et fin', d:'⚠ Con spoilers|⚠ Spoilers|⚠ Spoilers', href:'#guias'}
+ ]},
+ {k:'db', ico:'🗂', n:'Base de datos|Database|Base de données', d:'Fichas con imágenes|Cards with pictures|Fiches illustrées', items:[
+  {id:'arm', ico:'🔫', n:'Armas|Weapons|Armes', d:'211 armas con estadísticas|211 weapons with stats|211 armes avec statistiques', href:'armas.html'},
+  {id:'gal-vehiculos', ico:'🚗', n:'Vehículos|Vehicles|Véhicules', d:'Coches, motos, barcos y aviones|Cars, bikes, boats and aircraft|Voitures, motos, bateaux, avions', href:'#gal-vehiculos'},
+  {id:'gal-personajes', ico:'🧑', n:'Personajes|Characters|Personnages', d:'Jason, Lucia y compañía|Jason, Lucia and co.|Jason, Lucia et cie', href:'#gal-personajes'},
+  {id:'gal-animales', ico:'🐊', n:'Animales|Wildlife|Animaux', d:'La fauna de Leonida|Leonida\'s wildlife|La faune de Leonida', href:'#gal-animales'},
+  {id:'w-radio', ico:'📻', n:'Radio|Radio|Radio', d:'Emisoras y lista de Spotify|Stations and Spotify playlist|Stations et playlist Spotify', href:'#w-radio'}
+ ]},
+ {k:'leo', ico:'🌴', n:'Leonida y comunidad|Leonida & community|Leonida et communauté', d:'Noticias, vídeos y más|News, videos and more|Actus, vidéos et plus', items:[
+  {id:'news', ico:'📰', n:'Novedades|News|Actualités', d:'Lo último de GTA VI|The latest on GTA VI|Les dernières infos', href:'#lanzamiento'},
+  {id:'trailers', ico:'🎬', n:'Tráilers|Trailers|Bandes-annonces', d:'Los vídeos oficiales|The official videos|Les vidéos officielles', href:'#trailers'},
+  {id:'leonida', ico:'🏙', n:'Viaje por Leonida|Leonida tour|Voyage à Leonida', d:'De Vice City a Mount Kalaga|From Vice City to Mount Kalaga|De Vice City au mont Kalaga', href:'#leonida'},
+  {id:'test', ico:'🎲', n:'¿Qué personaje eres?|Which character are you?|Quel personnage êtes-vous ?', d:'Test de 1 minuto|1-minute quiz|Quiz d\'une minute', href:'#test'},
+  {id:'faq', ico:'❓', n:'Preguntas frecuentes|FAQ|Questions fréquentes', d:'Precio, tamaño, PC, online…|Price, size, PC, online…|Prix, taille, PC, en ligne…', href:'#faq'},
+  {id:'comm', ico:'💬', n:'Comunidad|Community|Communauté', d:'Discord, redes y quién soy|Discord, socials and about me|Discord, réseaux et qui suis-je', href:'#comunidad'}
+ ]}
+];
+const T={menu:'Todo ES-1000TON|All of ES-1000TON|Tout ES-1000TON', close:'Cerrar|Close|Fermer', home:'Inicio|Home|Accueil', map:'🗺 Mapa|🗺 Map|🗺 Carte', search:'Buscar en la web…|Search the site…|Rechercher sur le site…', none:'Nada con ese nombre.|Nothing by that name.|Rien à ce nom.'};
+const cur=it=>!it.href.startsWith('#')&&it.href===page;
+
+/* estilos */
+const css=`
+.esm-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:10px max(14px,calc((100% - 1100px)/2));background:rgba(5,5,7,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);font-family:Inter,system-ui,sans-serif}
+.esm-brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:14px;margin-right:auto}
+.esm-brand img{width:28px;height:28px;border-radius:8px}
+.esm-quick{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:60vw}.esm-quick::-webkit-scrollbar{display:none}
+.esm-quick a{white-space:nowrap;color:#aab3c0;text-decoration:none;font-size:13px;padding:7px 11px;border-radius:999px}
+.esm-quick a:hover{color:#fff;background:rgba(255,255,255,.07)}.esm-quick a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
+.esm-btn{display:inline-flex;align-items:center;gap:7px;font:700 13px Inter,system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;white-space:nowrap}
+.esm-btn:hover{background:rgba(255,255,255,.1)}
+.esm-map{background:linear-gradient(90deg,#ff3d8b,#ff9a3d);border:0;color:#1a0710;text-decoration:none}
+body .mini{top:var(--esm-h,0px)}
+@media (max-width:760px){.esm-quick{display:none}.esm-brand span{display:none}}
+.esm-ov{position:fixed;inset:0;z-index:1000;background:rgba(3,3,6,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;overflow-y:auto;font-family:Inter,system-ui,sans-serif;color:#fff}
+.esm-ov.on{display:block}
+.esm-pan{max-width:1160px;margin:0 auto;padding:22px 18px 40px}
+.esm-hd{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.esm-hd b{font-size:20px;margin-right:auto}
+.esm-q{width:100%;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:15px Inter,system-ui,sans-serif;margin-bottom:18px}
+.esm-gs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:1000px){.esm-gs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.esm-gs{grid-template-columns:1fr}}
+.esm-g{border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:14px;background:rgba(255,255,255,.025)}
+.esm-g h3{margin:2px 4px 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#ff9ac4}
+.esm-i{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;color:#fff;text-decoration:none}
+.esm-i:hover,.esm-i:focus-visible{background:rgba(255,255,255,.07);outline:none}
+.esm-i[aria-current]{background:rgba(255,61,139,.12)}
+.esm-i .e{font-size:19px;line-height:1.2;width:24px;text-align:center;flex:none}
+.esm-i b{display:block;font-size:14.5px;font-weight:650}
+.esm-i small{display:block;color:#98a1ae;font-size:12.5px;margin-top:1px}
+.esm-i em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;color:#86efac;background:rgba(74,222,128,.12);border-radius:999px;padding:1px 8px;margin-top:4px}
+.esm-hub{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:1000px){.esm-hub{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.esm-hub{grid-template-columns:1fr}}
+.esm-hub .esm-g{background:rgba(10,8,14,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.esm-hub .esm-g p{margin:-6px 4px 8px;color:#98a1ae;font-size:12.5px}
+.esm-hub .hot{background:linear-gradient(90deg,rgba(255,61,139,.18),rgba(255,154,61,.12));border:1px solid rgba(255,154,61,.3)}
+.esm-dd{position:relative}
+.esm-dd>button{font:inherit;font-size:13px;color:var(--muted,#aab3c0);background:none;border:0;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.esm-dd>button:hover,.esm-dd.on>button{color:#fff;background:rgba(255,255,255,.08)}
+.esm-dd .esm-g{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:320px;display:none;background:rgba(12,10,16,.97);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);z-index:50}
+.esm-dd.on .esm-g{display:block}
+`;
+const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+
+const item=it=>{ const p=P[it.id]?P[it.id]():''; return `<a class="esm-i${it.hot?' hot':''}" href="${H(it.href)}"${cur(it)?' aria-current="page"':''} data-esm="${it.id}" data-s="${esc((it.n+'|'+it.d).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''))}"><span class="e">${it.ico}</span><span><b>${esc(L(it.n))}</b><small>${esc(L(it.d))}</small>${p?`<em>${esc(p)}</em>`:''}</span></a>`; };
+const group=(g,desc)=>`<section class="esm-g"><h3>${g.ico} ${esc(L(g.n))}</h3>${desc?`<p>${esc(L(g.d))}</p>`:''}${g.items.map(item).join('')}</section>`;
+
+/* panel */
+let ov;
+function build(){
+  ov=document.createElement('div'); ov.className='esm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+  ov.addEventListener('click',e=>{ if(e.target===ov||e.target.closest('[data-esm-close]')) close(); else if(e.target.closest('.esm-i')) close(); });
+  document.body.appendChild(ov);
+}
+function fill(){
+  ov.innerHTML=`<div class="esm-pan"><div class="esm-hd"><b>${esc(L(T.menu))}</b><button class="esm-btn" data-esm-close>✕ ${esc(L(T.close))}</button></div><input class="esm-q" type="search" placeholder="${esc(L(T.search))}" aria-label="${esc(L(T.search))}"><div class="esm-gs">${GROUPS.map(g=>group(g)).join('')}</div></div>`;
+  const q=ov.querySelector('.esm-q');
+  q.oninput=()=>{ const v=q.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    ov.querySelectorAll('.esm-i').forEach(a=>{ a.style.display=!v||a.dataset.s.includes(v)?'':'none'; });
+    ov.querySelectorAll('.esm-g').forEach(s=>{ s.style.display=[...s.querySelectorAll('.esm-i')].some(a=>a.style.display!=='none')?'':'none'; }); };
+}
+function open(){ if(!ov) build(); fill(); ov.classList.add('on'); document.documentElement.style.overflow='hidden'; setTimeout(()=>{ const q=ov.querySelector('.esm-q'); if(q&&matchMedia('(pointer:fine)').matches) q.focus(); },30); }
+function close(){ if(!ov) return; ov.classList.remove('on'); document.documentElement.style.overflow=''; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ close(); document.querySelectorAll('.esm-dd.on').forEach(d=>d.classList.remove('on')); } });
+
+const btnHTML=()=>`<button class="esm-btn" data-esm-open aria-label="${esc(L(T.menu))}">☰ <span>${esc(L(T.menu))}</span></button>`;
+document.addEventListener('click',e=>{ if(e.target.closest('[data-esm-open]')){ e.preventDefault(); open(); } });
+
+/* barra para páginas internas */
+let bar;
+function renderBar(){
+  if(!bar) return;
+  const quick=GROUPS[0].items.concat([GROUPS[2].items[0]]);
+  bar.innerHTML=`<a class="esm-brand" href="index.html"><img src="img/logo.webp" alt=""><span>ES-1000TON</span></a><nav class="esm-quick" aria-label="${esc(L(T.menu))}">${quick.filter(i=>i.id!=='map').map(i=>`<a href="${i.href}"${cur(i)?' aria-current="page"':''}>${i.ico} ${esc(L(i.n))}</a>`).join('')}</nav>${btnHTML()}<a class="esm-btn esm-map" href="mapa.html">${esc(L(T.map))}</a>`;
+}
+if(ME&&ME.hasAttribute('data-bar')){
+  bar=document.createElement('header'); bar.className='esm-bar';
+  const add=()=>{ document.body.insertBefore(bar,document.body.firstChild); renderBar(); const fix=()=>document.documentElement.style.setProperty('--esm-h',bar.offsetHeight+'px'); fix(); addEventListener('resize',fix); };
+  document.body?add():document.addEventListener('DOMContentLoaded',add);
+}
+
+/* menús desplegables (portada) */
+let navEl;
+function renderNav(){
+  if(!navEl) return;
+  navEl.innerHTML=GROUPS.map(g=>`<div class="esm-dd" data-g="${g.k}"><button aria-expanded="false">${esc(L(g.n).replace(/ y comunidad| & community| et communauté/,''))} ▾</button>${group(g)}</div>`).join('');
+  navEl.querySelectorAll('.esm-dd').forEach(d=>{
+    const b=d.querySelector('button');
+    b.onclick=e=>{ e.stopPropagation(); const on=matchMedia('(hover:hover)').matches?true:!d.classList.contains('on'); navEl.querySelectorAll('.esm-dd').forEach(x=>{ x.classList.remove('on'); x.querySelector('button').setAttribute('aria-expanded','false'); }); if(on){ d.classList.add('on'); b.setAttribute('aria-expanded','true'); } };
+    if(matchMedia('(hover:hover)').matches){ d.onmouseenter=()=>{ navEl.querySelectorAll('.esm-dd').forEach(x=>x.classList.toggle('on',x===d)); }; d.onmouseleave=()=>d.classList.remove('on'); }
+  });
+}
+document.addEventListener('click',e=>{ if(navEl&&!e.target.closest('.esm-dd')) navEl.querySelectorAll('.esm-dd.on').forEach(d=>d.classList.remove('on')); if(e.target.closest('.esm-dd .esm-i')) navEl.querySelectorAll('.esm-dd.on').forEach(d=>d.classList.remove('on')); });
+
+/* tarjetas de acceso (portada) */
+let hubEl;
+function renderHub(){ if(hubEl) hubEl.innerHTML=`<div class="esm-hub">${GROUPS.map(g=>group(g,true)).join('')}</div>`; }
+
+function rerender(){ renderBar(); renderNav(); renderHub(); if(ov&&ov.classList.contains('on')) fill(); }
+new MutationObserver(rerender).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+window.addEventListener('storage',e=>{ if(/^es1000ton-/.test(e.key||'')) rerender(); });
+window.addEventListener('pageshow',rerender);
+
+window.ESMenu={GROUPS,open,close,
+  nav(el){ navEl=el; renderNav(); },
+  hub(el){ hubEl=el; renderHub(); },
+  button(el,label){ const s=document.createElement('span'); s.innerHTML=`<button class="esm-btn" data-esm-open aria-label="${esc(L(T.menu))}" title="${esc(L(T.menu))}">☰${label?' <span>'+esc(L(T.menu))+'</span>':''}</button>`; el.appendChild(s.firstChild); },
+  refresh:rerender};
+})();
