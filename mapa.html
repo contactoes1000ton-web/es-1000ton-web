@@ -260,7 +260,7 @@
 <div class="toast" id="toast"></div>
 <dialog id="dlg"><button class="dx" id="dx" aria-label="Cerrar">✕</button><div id="dlgBody"></div></dialog>
 
-<script src="sync.js?v=20261210k"></script>
+<script src="sync.js?v=20261210l"></script>
 <script>
 (function(){
 'use strict';
@@ -621,6 +621,7 @@ function photoForm(p){ if(!sess){ accAfter=()=>photoForm(p); closePop(); accDlg(
     }catch(e){ toast(e.message); btn.disabled=false; btn.textContent='⬆ '+L('Subir foto|Upload photo|Envoyer la photo'); } };
 }
 function showZone(i){ const [,x,y,n]=ZONES[i]; sel=null; flyTo(x,y,Math.max(z,3.4)); showPop(`<div class="k" style="color:#8b5cf6">${t('region')}</div><h4>${n}</h4><p>${L(ZD[i])}</p>`,x,y); }
+window.ESMapDemo=()=>{ if(!$('#pop').hidden&&$('#pop [data-a="photo"]')) return; const p=P.find(p=>!hidden.has(p.c)&&C[p.c]&&C[p.c].col)||P.find(p=>!hidden.has(p.c)); if(p) focusPt(p.id); };
 function focusPt(id){ const p=P.find(p=>p.id===id); if(!p) return; const c=C[p.c]; if(hidden.has(c.id)){ hidden.delete(c.id); saveHidden(); renderSide(); } const nz=Math.max(z,5.6); flyTo(p.x,p.y+H*.2/(Math.pow(2,nz)/32),nz); select(id); }
 let toastT=0; function toast(m){ const e=$('#toast'); e.textContent=m; e.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>e.classList.remove('on'),1800); }
 /* ruta inteligente: vecino más cercano + 2-opt */
@@ -728,7 +729,7 @@ fetch('mapa/datos.json?v=0907e02e').then(r=>r.json()).then(D=>{
 }).catch(()=>{ $('#loading').textContent='Error'; });
 })();
 </script>
-<script src="menu.js?v=20261210k"></script>
+<script src="menu.js?v=20261210l"></script>
 <script>(function(){ const top=document.querySelector('#side .top'), lang=top&&top.querySelector('.lang'); if(top&&window.ESMenu){ const s=document.createElement('span'); s.style.cssText='display:contents'; top.insertBefore(s,lang); ESMenu.button(s); const b=s.querySelector('button'); if(b){ b.style.padding='7px 10px'; } } })();</script>
 </body>
 </html>
