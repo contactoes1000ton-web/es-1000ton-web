@@ -218,7 +218,7 @@ const loc=()=>({es:'es-ES',en:'en-US',fr:'fr-FR'}[lang]);
 const grp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,lang==='en'?',':lang==='fr'?' ':'.');
 const others=()=>TR.filter(t=>t.id!=='plat');
 const has=t=>t.id==='plat'?others().every(o=>S.t[o.id]):!!S.t[t.id];
-const TIMG=new Set(["100", "andy", "arcade", "bank", "billy", "bowling", "boxes", "ch1", "ch2", "ch3", "chall", "choices", "dwn", "explore", "fish", "gun", "hijack", "hot", "jet", "kenton", "master", "med", "paradise", "payday", "pest", "plat", "randy", "retail", "scooter", "sf", "shoot", "sneak", "snow", "spend", "strength", "stunts", "truck", "ufo", "vaults", "waink"]);
+const TIMG=new Set(["100", "andy", "arcade", "bank", "billy", "bowling", "boxes", "bret", "cards", "ch1", "ch2", "ch3", "ch4", "chall", "choices", "dwn", "explore", "family", "final", "fish", "gun", "hijack", "hot", "jet", "kenton", "launder", "martini", "master", "med", "paradise", "payday", "pest", "plat", "races", "randy", "retail", "scooter", "sf", "shoot", "showroom", "sneak", "snow", "spend", "strength", "stunts", "tank", "tenpin", "topfun", "truck", "trust", "tyrone", "ufo", "vaults", "veh", "waink"]);
 const shown=t=>!t.h||S.spo||S.rv[t.id]||has(t);
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(window.ES1000Sync) ES1000Sync.touch(); }
 let tt; function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),2200); }
