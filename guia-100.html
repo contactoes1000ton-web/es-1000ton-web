@@ -81,7 +81,7 @@
   .shots button{width:86px;height:54px;border-radius:9px;border:1px solid rgba(255,255,255,.16);padding:0;overflow:hidden;background:#15151b;cursor:zoom-in;position:relative}
   .shots img{width:100%;height:100%;object-fit:cover;display:block}
   .shots .cl{position:absolute;right:3px;bottom:3px;font-size:10px;background:rgba(0,0,0,.65);border-radius:5px;padding:0 3px}
-  .shotb{border-color:rgba(255,255,255,.16)!important;background:transparent!important;color:#fff!important}
+  .shotb{border-color:rgba(255,255,255,.16)!important;background:transparent!important;color:#fff!important;font-size:15px!important;line-height:1;padding:4px 9px!important}
   .cover{margin:10px 0 2px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);max-width:380px;cursor:zoom-in;background:#111}
   .cover img{display:block;width:100%;height:auto;max-height:220px;object-fit:cover}
   .cover figcaption{font-size:12px;color:#9aa3b2;padding:6px 10px}
@@ -331,7 +331,7 @@ function itemHTML(r){
   const step=r.k==='$'?10000:1, hasSub=r.k==='ch'||r.cards||r.L;
   const ctr=(r.k==='b'||r.k==='ch')?(r.k==='ch'?`<div class="ctr"><span>${c} / ${CH.length} ${esc(L(T.chap)).toLowerCase()}</span></div>`:''):`<div class="ctr"><button data-a="-" aria-label="−">−</button><input type="number" inputmode="numeric" min="0" ${max?`max="${max}"`:''} step="${step}" value="${c}" aria-label="${esc(L(r.n))}"><button data-a="+" aria-label="+">+</button><span>/ ${esc(fmt(r.t,r))}${r.tot&&r.tot!==r.t?` <small>(${esc(L(T.of))} ${r.tot})</small>`:''}</span></div>`;
   const open=OPEN.has(r.id);
-  const links=(hasSub?`<button class="exp" aria-expanded="${open}">${open?'▴':'▾'} ${esc(L(r.k==='ch'?T.chap:T.list))}</button>`:'')+(r.m?`<a href="mapa.html?cats=${encodeURIComponent(r.m.join(','))}">${esc(L(T.map))}</a>`:'')+(r.arms?`<a href="armas.html">${esc(L(T.weap))}</a>`:'')+`<button class="exp shotb" data-shot>📷 ${esc(L(T.shotAdd))}</button>`;
+  const links=(hasSub?`<button class="exp" aria-expanded="${open}">${open?'▴':'▾'} ${esc(L(r.k==='ch'?T.chap:T.list))}</button>`:'')+(r.m?`<a href="mapa.html?cats=${encodeURIComponent(r.m.join(','))}">${esc(L(T.map))}</a>`:'')+(r.arms?`<a href="armas.html">${esc(L(T.weap))}</a>`:'')+`<button class="exp shotb" data-shot title="${esc(L(T.shotAdd))}" aria-label="${esc(L(T.shotAdd))}">📷</button>`;
   return `<div class="it${d?' done':''}" data-id="${r.id}"><button class="chk" aria-pressed="${d}" aria-label="${esc(L(r.n))}">${d?'✓':''}</button>
    <div><h4>${esc(L(r.n))} <span class="w">${r.w}%</span></h4>${r.d?`<p>${esc(L(r.d))}</p>`:''}${r.warn?`<div class="warn">⚠ ${esc(L(r.warn))}</div>`:''}${COV[r.id]?`<figure class="cover" data-cov="${r.id}"><img alt="${esc(L(r.n))}"><figcaption>📷 ${esc(L(T.by))} ${esc(COV[r.id].nick)}</figcaption></figure>`:''}${r.k==='b'?'':`<span class="pb"><b style="width:${(frac(r)*100).toFixed(1)}%"></b></span>`}${links?`<div class="links">${links}</div>`:''}<div class="shots" data-r="${r.id}"></div></div>${ctr}${hasSub?`<div class="subx"${open?'':' hidden'}>${open?subHTML(r):''}</div>`:''}</div>`;
 }
