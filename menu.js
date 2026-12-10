@@ -21,6 +21,7 @@ const P={
  sf:()=>{ const o=J('es1000ton-sf')||{}; const n=Object.keys(o).filter(k=>/:\d+$/.test(k)&&o[k]).length; return n?`${n}/77 `+L('misiones|missions|missions'):''; },
  pr:()=>{ const o=J('es1000ton-props')||{}; const n=Object.keys(o.g||{}).length; return n?`${n}/21 `+L('garajes|garages|garages'):''; },
  ms:()=>{ const o=J('es1000ton-missions')||{}; const n=Object.keys(o.m||{}).length; return n?`${n}/93 `+L('misiones|missions|missions'):''; },
+ act:()=>{ const o=J('es1000ton-100')||{}; const ks=['races','rchal','drones','stunts','range','hoops','pool','mgolf','vgames','bret','medit']; const n=ks.filter(k=>+o[k]>0).length; return n?`${n}/11 `+L('empezadas|started|commencées'):''; },
  tr:()=>{ const o=J('es1000ton-trophies')||{}; let n=Object.keys(o.t||{}).length; if(n>=54) n=55; return n?`${n}/55 🏆`:''; }
 };
 
@@ -30,6 +31,7 @@ const GROUPS=[
   {id:'g100', ico:'💯', n:'Guía 100%|100% guide|Guide 100 %', d:'Los 35 requisitos del 100%|The 35 requirements for 100%|Les 35 conditions du 100 %', href:'guia-100.html'},
   {id:'tr', ico:'🏆', n:'Trofeos y logros|Trophies & achievements|Trophées et succès', d:'Los 55 y la ruta al platino|All 55 and the road to Platinum|Les 55 et la route du platine', href:'trofeos.html'},
   {id:'sf', ico:'🎭', n:'Extraños y locos|Strangers & Freaks|Étrangers et fêlés', d:'31 tramas y misiones secundarias|31 strands and side missions|31 séries et missions secondaires', href:'extranos.html'},
+  {id:'act', ico:'🏁', n:'Actividades|Activities|Activités', d:'Carreras, tiro, drones, caza y más|Races, shooting, drones, hunting and more|Courses, tir, drones, chasse et plus', href:'actividades.html'},
   {id:'pr', ico:'🏠', n:'Propiedades y garajes|Properties & garages|Propriétés et garages', d:'21 garajes y 5 casas seguras|21 garages and 5 safehouses|21 garages et 5 planques', href:'propiedades.html'}
  ]},
  {k:'guides', ico:'📖', n:'Guías|Guides|Guides', d:'Para entender el juego|To understand the game|Pour comprendre le jeu', items:[
