@@ -64,6 +64,7 @@ const cur=it=>!it.href.startsWith('#')&&(it.href===page||(it.href.includes('?s='
 /* estilos */
 const css=`
 .esm-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;padding:10px max(14px,calc((100% - 1100px)/2));background:rgba(5,5,7,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);font-family:Inter,system-ui,sans-serif}
+.esm-brand span{line-height:1.1}.esm-brand small{display:block;font-size:8.5px;letter-spacing:.26em;color:#ff7ab0;font-weight:700;margin-top:2px}
 .esm-brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:14px;margin-right:auto}
 .esm-brand img{width:28px;height:28px;border-radius:8px}
 .esm-quick{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:60vw}.esm-quick::-webkit-scrollbar{display:none}
@@ -141,7 +142,7 @@ const accHTML=()=>{ const S=window.ES1000Sync, ttl=esc(L('Mi cuenta y progreso|M
   if(S&&S.signedIn){ const p=S.progress?Math.round(S.progress().total):0, ini=esc(((S.email||'?')[0]||'?').toUpperCase());
     return `<button class="esm-av" data-esm-acc title="${ttl} · ${esc(S.email)}" aria-label="${ttl}"><span class="esm-ini" style="--p:${p}"><b>${ini}</b></span><span class="esm-pc">${p}%</span></button>`; }
   return `<span class="esm-auth"><button class="esm-login" data-esm-acc="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg><span>${esc(L('Iniciar sesión|Sign in|Connexion'))}</span></button><button class="esm-signup" data-esm-acc="up">${esc(L('Registrarse|Sign up|S\'inscrire'))}</button></span>`; };
-document.addEventListener('click',e=>{ const ab=e.target.closest('[data-esm-acc]'); if(ab){ e.preventDefault(); close(); const md=ab.dataset.esmAcc||undefined; const go=()=>window.ES1000Sync&&ES1000Sync.openAccount&&ES1000Sync.openAccount(md); if(window.ES1000Sync&&ES1000Sync.openAccount) go(); else { const s=document.createElement('script'); s.src='sync.js?v=20261210h'; s.onload=go; document.head.appendChild(s); } } });
+document.addEventListener('click',e=>{ const ab=e.target.closest('[data-esm-acc]'); if(ab){ e.preventDefault(); close(); const md=ab.dataset.esmAcc||undefined; const go=()=>window.ES1000Sync&&ES1000Sync.openAccount&&ES1000Sync.openAccount(md); if(window.ES1000Sync&&ES1000Sync.openAccount) go(); else { const s=document.createElement('script'); s.src='sync.js?v=20261210i'; s.onload=go; document.head.appendChild(s); } } });
 const btnHTML=()=>`<button class="esm-btn" data-esm-open aria-label="${esc(L(T.menu))}">☰ <span>${esc(L(T.menu))}</span></button>`;
 document.addEventListener('click',e=>{ if(e.target.closest('[data-esm-open]')){ e.preventDefault(); open(); } });
 
@@ -150,7 +151,7 @@ let bar;
 function renderBar(){
   if(!bar) return;
   const quick=GROUPS[0].items.concat([GROUPS[1].items[0],GROUPS[2].items[0]]);
-  bar.innerHTML=`<a class="esm-brand" href="./"><img src="img/logo.webp" alt=""><span>ES-1000TON</span></a><nav class="esm-quick" aria-label="${esc(L(T.menu))}">${quick.filter(i=>i.id!=='map').map(i=>`<a href="${i.href}"${cur(i)?' aria-current="page"':''}>${i.ico} ${esc(L(i.n))}</a>`).join('')}</nav>${btnHTML()}<a class="esm-btn esm-map" href="mapa.html">${esc(L(T.map))}</a>${accHTML()}`;
+  bar.innerHTML=`<a class="esm-brand" href="./"><img src="img/logo.webp" alt=""><span>ES-1000TON<small>GTAESTON</small></span></a><nav class="esm-quick" aria-label="${esc(L(T.menu))}">${quick.filter(i=>i.id!=='map').map(i=>`<a href="${i.href}"${cur(i)?' aria-current="page"':''}>${i.ico} ${esc(L(i.n))}</a>`).join('')}</nav>${btnHTML()}<a class="esm-btn esm-map" href="mapa.html">${esc(L(T.map))}</a>${accHTML()}`;
 }
 if(ME&&ME.hasAttribute('data-bar')){
   bar=document.createElement('header'); bar.className='esm-bar';
