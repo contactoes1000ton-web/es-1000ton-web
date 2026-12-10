@@ -259,6 +259,7 @@
 <div class="toast" id="toast"></div>
 <dialog id="dlg"><button class="dx" id="dx" aria-label="Cerrar">✕</button><div id="dlgBody"></div></dialog>
 
+<script src="sync.js"></script>
 <script>
 (function(){
 'use strict';
@@ -412,7 +413,7 @@ let raf=0, viewT=0; function frame(){ if(raf) return; clearTimeout(viewT); viewT
 function resize(){ const r=stage.getBoundingClientRect(); const first=!W; W=r.width; H=r.height; DPR=Math.min(2,window.devicePixelRatio||1); cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; if(first&&W) fit(); frame(); }
 /* progreso */
 let savedT=0;
-function saveFound(){ const ok=SS('es1000ton-map-found',[...found]); const e=$('#saved'); e.textContent=t('saved'); e.classList.add('on'); clearTimeout(savedT); savedT=setTimeout(()=>e.classList.remove('on'),1600); return ok; }
+function saveFound(){ const ok=SS('es1000ton-map-found',[...found]); if(window.ES1000Sync) ES1000Sync.touch(); const e=$('#saved'); e.textContent=t('saved'); e.classList.add('on'); clearTimeout(savedT); savedT=setTimeout(()=>e.classList.remove('on'),1600); return ok; }
 const progCats=()=>C.map((c,i)=>i).filter(i=>C[i].col);
 function stats(){ const per=new Array(C.length).fill(0), tot=new Array(C.length).fill(0); for(const p of P){ tot[p.c]++; if(found.has(p.id)) per[p.c]++; } return {per,tot}; }
 let ST=null;
@@ -525,7 +526,7 @@ function proposeForm(x,y,pt){ const opts=C.filter(o=>o.id!=='reg'&&o.id!=='mine'
 const SB_URL='https://lbttnbwmrqpxrblrtgqi.supabase.co', SB_KEY='sb_publishable_cTGfoscy1S60_sVzXqww3Q_T9MQCTpR';
 const sbPub=path=>SB_URL+'/storage/v1/object/public/fotos/'+path.split('/').map(encodeURIComponent).join('/');
 let sess=LS('es1000ton-sb',null), isAdm=false;
-function sbSave(s){ const ch=(!!s)!==(!!sess)||(s&&sess&&s.uid!==sess.uid); sess=s; if(s) SS('es1000ton-sb',s); else localStorage.removeItem('es1000ton-sb'); accBtn(); if(ch&&typeof loadMyVer==='function') loadMyVer(); }
+function sbSave(s){ const ch=(!!s)!==(!!sess)||(s&&sess&&s.uid!==sess.uid); sess=s; if(s) SS('es1000ton-sb',s); else localStorage.removeItem('es1000ton-sb'); accBtn(); if(ch&&typeof loadMyVer==='function') loadMyVer(); if(ch&&s&&window.ES1000Sync) setTimeout(()=>ES1000Sync.pull(),300); }
 function sbErr(j){ const m=(j&&(j.msg||j.message||j.error_description||j.error))||''; return /Invalid login/i.test(m)?L('Correo o contraseña incorrectos|Wrong email or password|E-mail ou mot de passe incorrect'):/already registered|already exists/i.test(m)?L('Ese correo ya tiene cuenta: pulsa Entrar|That email already has an account: press Sign in|Cet e-mail a déjà un compte : appuyez sur Se connecter'):/Password should|weak/i.test(m)?L('La contraseña debe tener al menos 8 caracteres|Password must be at least 8 characters|Le mot de passe doit faire au moins 8 caractères'):/rate limit|too many/i.test(m)?L('Demasiados intentos, espera unos minutos|Too many attempts, wait a few minutes|Trop de tentatives, patientez quelques minutes'):/20 fotos/i.test(m)?L('Has llegado al máximo de 20 fotos al día|You reached the limit of 20 photos a day|Vous avez atteint la limite de 20 photos par jour'):(m||L('Algo ha fallado, inténtalo otra vez|Something went wrong, try again|Un problème est survenu, réessayez')); }
 async function sbAuth(path,body){ const r=await fetch(SB_URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}); const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(sbErr(j)); return j; }
 function sbKeep(j){ if(!j.access_token) return null; const s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,uid:j.user&&j.user.id,email:j.user&&j.user.email}; sbSave(s); return s; }
@@ -686,6 +687,7 @@ stage.addEventListener('dblclick',e=>{ if(e.pointerType&&e.pointerType!=='mouse'
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closePop(); $('#app').classList.remove('open'); } if(document.activeElement!==$('#q')&&(e.key==='+'||e.key==='=')) smoothZoom(zTarget()+1,W/2,H/2); if(document.activeElement!==$('#q')&&(e.key==='-'||e.key==='_')) smoothZoom(zTarget()-1,W/2,H/2);
   if(e.key==='/'&&document.activeElement!==$('#q')){ e.preventDefault(); $('#q').focus(); } });
 window.addEventListener('storage',e=>{ if(e.key==='es1000ton-map-found'){ found=new Set(LS('es1000ton-map-found',[])); updProg(); frame(); } });
+if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed&&typeof P!=='undefined'&&P){ found=new Set(LS('es1000ton-map-found',[])); updProg(); renderSide(); frame(); } }); }
 /* modo día / noche / automático */
 let mode=LS('es1000ton-map-mode','auto'), night=false;
 function applyMode(silent){ const h=new Date().getHours(); night=mode==='night'||(mode==='auto'&&(h>=20||h<7)); stage.classList.toggle('night',night);
@@ -704,7 +706,7 @@ fetch('mapa/datos.json?v=527716db').then(r=>r.json()).then(D=>{
   const saved=LS('es1000ton-map-hidden',null); hidden=new Set(saved||C.filter(c=>!c.on).map(c=>c.id));
   if(LS('es1000ton-map-hv',0)<4){ hidden=new Set(C.filter(c=>!c.on).map(c=>c.id)); SS('es1000ton-map-hidden',[...hidden]); } SS('es1000ton-map-hv',4);
   P=P.concat(pins.map(pinPt)); C[C.length-1].cnt=pins.length;
-  buildIcons(); renderSide(); $('#loading').remove(); frame();
+  buildIcons(); renderSide(); $('#loading').remove(); frame(); if(window.ES1000Sync) ES1000Sync.pull();
   const sc=new URLSearchParams(location.search).get('cats'); if(sc){ const want=new Set(sc.split(',')); if(C.some(c=>want.has(c.id))){ hidden=new Set(C.filter(c=>!want.has(c.id)).map(c=>c.id)); renderSide(); frame(); } }
   const sq=new URLSearchParams(location.search).get('q'); if(sq){ setTimeout(()=>{ $('#q').value=sq; $('#q').dispatchEvent(new Event('input')); },300); }
   const h=location.hash.match(/^#p=(.+)$/); if(h) setTimeout(()=>focusPt(decodeURIComponent(h[1])),200); else if(SET.resume){ const v=LS('es1000ton-map-view',null); if(v&&isFinite(v.cx)&&isFinite(v.z)){ cx=v.cx; cy=v.cy; z=Math.min(MAXZ,Math.max(MINZ,v.z)); clampV(); frame(); } }

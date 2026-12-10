@@ -59,6 +59,36 @@
   .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
   .links a{font:700 12.5px Inter,system-ui,sans-serif;text-decoration:none;padding:5px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);color:#fff}
   .warn{color:#ffd36b;font-size:13px;margin-top:4px}
+  .exp{font:700 12.5px Inter,system-ui,sans-serif;padding:5px 10px;border-radius:9px;border:1px solid rgba(255,122,176,.45);background:rgba(255,61,139,.08);color:#ffb3d0;cursor:pointer}
+  .subx{grid-column:1/-1;margin-top:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+  .subx[hidden]{display:none}
+  .subh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#9aa3b2;font-size:12.5px;margin:4px 0 8px}
+  .subh label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .subh h5{margin:6px 0 0;font-size:13px;color:#dfe5ee;flex-basis:100%}
+  .sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 10px}
+  .sl .si{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:9px;background:rgba(255,255,255,.025);font-size:13px;color:#c9d3df;min-width:0}
+  .sl .si.f{color:#7d8695;text-decoration:line-through;background:rgba(255,211,107,.04)}
+  .sl .si input{accent-color:#ff9a3d;width:16px;height:16px;flex:none;margin:0;cursor:pointer}
+  .sl .si span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sl .si a{text-decoration:none;flex:none;font-size:13px}
+  .hidef .si.f{display:none}
+  .cs{display:grid;grid-template-columns:1fr auto auto;gap:6px 10px;align-items:center;font-size:13px;color:#c9d3df}
+  .cs .pb{grid-column:1/-1;margin:0 0 6px}
+  .cs button{font:700 12px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#fff;cursor:pointer}
+  .cs a{font-size:12.5px;text-decoration:none}
+  .src{font-size:12px;color:#7d8695;margin-top:6px}
+  .cloud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px;color:#9aa3b2}
+  .cloud .btn{padding:6px 12px}
+  .cloud .dot{width:8px;height:8px;border-radius:50%;background:#6b7280;display:inline-block}
+  .cloud .dot.ok{background:#4ade80}.cloud .dot.busy{background:#fbbf24}.cloud .dot.err{background:#f87171}
+  dialog input[type=email],dialog input[type=password]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;font:inherit;margin:6px 0}
+  .tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  .tips div{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);color:#c9d3df;font-size:14px}
+  .tips b{display:block;color:#fff;margin-bottom:4px}
+  .time{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .time div{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)}
+  .time b{display:block;font-size:1.5rem;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .time span{color:#9aa3b2;font-size:13.5px}
   ol.route{padding-left:22px;color:#c9d3df}
   ol.route li{margin-bottom:8px}
   .faq details{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 16px;margin-bottom:8px;background:rgba(255,255,255,.02)}
@@ -97,6 +127,7 @@
   <div>
     <div class="sline" id="sline"></div>
     <div class="gb" id="gbars"></div>
+    <div class="cloud" id="cloud"></div>
   </div>
 </section>
 
@@ -107,6 +138,13 @@
 
 <div id="list"></div>
 
+<h2 id="hTips"></h2>
+<div class="tips" id="tips"></div>
+
+<h2 id="hTime"></h2>
+<div class="time" id="time"></div>
+<p class="src" id="timeSrc"></p>
+
 <h2 id="hRoute"></h2>
 <ol class="route" id="route"></ol>
 
@@ -116,9 +154,11 @@
 <p class="note" id="note"></p>
 </main>
 
+<dialog id="lgn"><h3 id="lT" style="margin-top:0"></h3><p id="lX" style="color:#aab3c0;font-size:14px"></p><form id="lF"><input type="email" id="lE" autocomplete="email" required><input type="password" id="lP" autocomplete="current-password" required><p id="lErr" style="color:#f87171;font-size:13px;margin:4px 0" hidden></p><div class="acts" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><a id="lNew" href="mapa.html" style="margin-right:auto;font-size:13px;align-self:center"></a><button type="button" class="btn" id="lC"></button><button class="btn pri" id="lGo"></button></div></form></dialog>
 <dialog id="dlg"><h3 id="dTitle" style="margin-top:0"></h3><p id="dText" style="color:#aab3c0;font-size:14px"></p><textarea id="dArea" spellcheck="false"></textarea><div class="acts" id="dActs"></div></dialog>
 <div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
 <div class="toast" id="toast"></div>
+<script src="sync.js"></script>
 
 <script>
 let lang='es'; try{lang=localStorage.getItem('leonida-lang')||''}catch(e){} if(!['es','en','fr'].includes(lang)) lang=(navigator.language||'es').slice(0,2); if(!['es','en','fr'].includes(lang)) lang='es';
@@ -138,6 +178,10 @@ const T={
  copy:'Copiar|Copy|Copier', close:'Cerrar|Close|Fermer', load:'Restaurar|Restore|Restaurer', yes:'Sí, reiniciar|Yes, reset|Oui, réinitialiser', cancel:'Cancelar|Cancel|Annuler',
  copied:'✓ Copiado|✓ Copied|✓ Copié', loaded:'✓ Progreso restaurado|✓ Progress restored|✓ Progression restaurée', bad:'Código no válido|Invalid code|Code invalide', reset:'↺ Progreso reiniciado|↺ Progress reset|↺ Progression réinitialisée', saved:'✓ Guardado|✓ Saved|✓ Enregistré', full:'🏆 ¡100%! Trofeo «A Long Road» desbloqueado|🏆 100%! “A Long Road” trophy unlocked|🏆 100 % ! Trophée « A Long Road » débloqué',
  map:'🗺 Ver en el mapa|🗺 Show on the map|🗺 Voir sur la carte', weap:'🔫 Armas|🔫 Weapons|🔫 Armes', of:'de|of|sur',
+ list:'Ver lista|Show list|Voir la liste', hideF:'Ocultar los marcados|Hide ticked|Masquer les cochés', markAll:'Marcar todos|Tick all|Tout cocher', unmarkAll:'Desmarcar|Untick|Décocher', inMap:'en el mapa|on the map|sur la carte', synced:'La lista está conectada con el mapa: lo que marques aquí aparece como encontrado en el mapa, y al revés.|This list is linked to the map: what you tick here shows as found on the map, and vice versa.|Cette liste est liée à la carte : ce que vous cochez ici apparaît comme trouvé sur la carte, et inversement.', mapPart:'El mapa tiene {n} de los {t} que hay en el juego.|The map has {n} of the {t} in the game.|La carte en a {n} sur les {t} du jeu.', setCards:'cartas|cards|cartes', chap:'Capítulos|Chapters|Chapitres', missions:'misiones|missions|missions', storyNote:'Sin nombres de misiones para no destripar la historia. Recuento de misiones según las wikis de la comunidad.|No mission names, to avoid spoilers. Mission counts from community wikis.|Pas de noms de missions pour éviter les spoilers. Nombre de missions d\'après les wikis de la communauté.',
+ cOff:'Guarda tu progreso en tu cuenta y úsalo en el móvil y en el ordenador.|Save your progress to your account and use it on phone and computer.|Enregistrez votre progression sur votre compte, sur mobile et ordinateur.', cIn:'☁ Sincronizar|☁ Sync|☁ Synchroniser', cOk:'Sincronizado|Synced|Synchronisé', cBusy:'Sincronizando…|Syncing…|Synchronisation…', cErr:'No se pudo sincronizar. Se guarda en este navegador.|Could not sync. Saved in this browser.|Synchronisation impossible. Enregistré dans ce navigateur.', cNoTable:'La sincronización aún no está activada en el servidor. Tu progreso se guarda en este navegador.|Sync is not enabled on the server yet. Your progress is saved in this browser.|La synchronisation n\'est pas encore activée. Votre progression est enregistrée dans ce navigateur.', cOut:'Salir|Sign out|Déconnexion',
+ lT:'Entra con tu cuenta|Sign in|Connexion', lX:'Es la misma cuenta del mapa interactivo. Tu progreso de la guía y del mapa se guardará en ella.|It is the same account as the interactive map. Your guide and map progress will be saved to it.|C\'est le même compte que la carte interactive. Votre progression y sera enregistrée.', lE:'Correo|Email|E-mail', lP:'Contraseña|Password|Mot de passe', lGo:'Entrar|Sign in|Se connecter', lNew:'¿No tienes cuenta? Créala en el mapa (👤)|No account? Create one on the map (👤)|Pas de compte ? Créez-le sur la carte (👤)', lBad:'Correo o contraseña incorrectos|Wrong email or password|E-mail ou mot de passe incorrect', welcome:'☁ Progreso sincronizado|☁ Progress synced|☁ Progression synchronisée',
+ hTips:'Consejos para ir más rápido|Tips to go faster|Conseils pour aller plus vite', hTime:'¿Cuánto se tarda?|How long does it take?|Combien de temps ?', timeSrc:'Cifras aproximadas: varían mucho según cuánto explores. Basadas en estimaciones publicadas por guías de la comunidad.|Rough figures: they vary a lot with how much you explore. Based on estimates published by community guides.|Chiffres approximatifs : ils varient selon votre exploration. D\'après les estimations de guides de la communauté.',
  hRoute:'Ruta recomendada|Recommended route|Itinéraire conseillé', hFaq:'Preguntas frecuentes|FAQ|Questions fréquentes',
  note:'Guía de fans no oficial. Rockstar Games no publica la lista del 100% fuera del juego: los requisitos y sus pesos salen del menú del propio juego (Mapa › Progreso › Estadísticas › 100%) y los hemos contrastado con varias guías de la comunidad. Si una actualización del juego cambia alguna cifra, la corregiremos. Grand Theft Auto VI es una marca de Take-Two Interactive.|Unofficial fan guide. Rockstar Games does not publish the 100% list outside the game: the requirements and weights come from the in-game menu (Map › Progress › Stats › 100% Completion) and were cross-checked against several community guides. If a game update changes a number, we will fix it. Grand Theft Auto VI is a trademark of Take-Two Interactive.|Guide de fans non officiel. Rockstar Games ne publie pas la liste du 100 % hors du jeu : les conditions et leurs poids viennent du menu du jeu (Carte › Progression › Statistiques › 100 %) et ont été recoupés avec plusieurs guides de la communauté. Si une mise à jour change un chiffre, nous le corrigerons. Grand Theft Auto VI est une marque de Take-Two Interactive.'
 };
@@ -148,26 +192,26 @@ const G={
 };
 /* id, grupo, peso %, objetivo, total, tipo ('b' = sí/no, '$' = dinero), nombre, consejo, categorías del mapa, aviso */
 const R=[
- {id:'story',g:'s',w:50,t:1,k:'b',n:'Terminar la historia principal|Finish the main story|Terminer l\'histoire principale',d:'Vale la mitad del 100%. La lista completa del 100% no aparece en el menú hasta que ves los créditos, pero todo lo que hagas antes ya cuenta.|Worth half of the 100%. The full checklist only shows up in the menu after the credits, but everything you do before already counts.|Vaut la moitié du 100 %. La liste complète n\'apparaît qu\'après le générique, mais tout ce que vous faites avant compte déjà.'},
+ {id:'story',g:'s',w:50,t:6,k:'ch',n:'Terminar la historia principal|Finish the main story|Terminer l\'histoire principale',d:'Vale la mitad del 100%. La lista completa del 100% no aparece en el menú hasta que ves los créditos, pero todo lo que hagas antes ya cuenta.|Worth half of the 100%. The full checklist only shows up in the menu after the credits, but everything you do before already counts.|Vaut la moitié du 100 %. La liste complète n\'apparaît qu\'après le générique, mais tout ce que vous faites avant compte déjà.'},
  {id:'tasks',g:'s',w:6,t:100,n:'Tareas opcionales|Optional tasks|Tâches optionnelles',d:'Misiones secundarias y encargos marcados en el mapa. Si te saltas alguna durante la historia, hay de sobra para compensarla.|Side missions and jobs marked on the map. If you miss one during the story there are plenty more to make up for it.|Missions secondaires et contrats indiqués sur la carte. Si vous en ratez une pendant l\'histoire, il y en a assez pour compenser.',warn:'Algunas solo están disponibles durante ciertos capítulos.|Some are only available during certain chapters.|Certaines ne sont disponibles que pendant certains chapitres.'},
  {id:'gangs',g:'s',w:3,t:39,tot:39,n:'Operaciones de bandas|Gang Operations|Opérations de gangs',d:'Hay que limpiar las 39 y llevarse todos los objetos de valor clave de cada zona.|All 39 must be cleared, taking every key valuable from each site.|Les 39 doivent être nettoyées en prenant tous les objets de valeur clés de chaque site.',m:['illegal_ops','ff_kitty']},
- {id:'banks',g:'s',w:2,t:22,tot:22,n:'Golpes a bancos|Bank Jobs|Braquages de banques',d:'Se desbloquean en el capítulo 3. Hay que completar los 22.|They unlock in chapter 3. All 22 are needed.|Débloqués au chapitre 3. Il faut les 22.',m:['native_region_banks']},
- {id:'payday',g:'s',w:2,t:7,tot:7,n:'Préstamos rápidos|Payday Loan jobs|Prêts sur salaire',d:'Se desbloquean en el capítulo 3. Hay que hacer los 7.|They unlock in chapter 3. All 7 are needed.|Débloqués au chapitre 3. Il faut les 7.',m:['native_region_payday_loans']},
- {id:'smash',g:'s',w:2,t:34,tot:35,n:'Smash \'n\' Grab',d:'Atracos rápidos a tiendas. Te puedes saltar uno.|Quick store raids. You can skip one.|Pillages éclair de boutiques. Vous pouvez en sauter un.',m:['ff_smash']},
+ {id:'banks',L:'banks',g:'s',w:2,t:22,tot:22,n:'Golpes a bancos|Bank Jobs|Braquages de banques',d:'Se desbloquean en el capítulo 3. Hay que completar los 22.|They unlock in chapter 3. All 22 are needed.|Débloqués au chapitre 3. Il faut les 22.',m:['native_region_banks']},
+ {id:'payday',L:'payday',g:'s',w:2,t:7,tot:7,n:'Préstamos rápidos|Payday Loan jobs|Prêts sur salaire',d:'Se desbloquean en el capítulo 3. Hay que hacer los 7.|They unlock in chapter 3. All 7 are needed.|Débloqués au chapitre 3. Il faut les 7.',m:['native_region_payday_loans']},
+ {id:'smash',L:'smash',g:'s',w:2,t:34,tot:35,n:'Smash \'n\' Grab',d:'Atracos rápidos a tiendas. Te puedes saltar uno.|Quick store raids. You can skip one.|Pillages éclair de boutiques. Vous pouvez en sauter un.',m:['ff_smash']},
  {id:'stick',g:'s',w:2,t:50,tot:91,n:'Atracos a tiendas (Stick Ups)|Stick Ups|Braquages de magasins (Stick Ups)',d:'Cada atraco tiene que ser en una tienda distinta.|Each one has to be at a different store.|Chaque braquage doit viser un magasin différent.',m:['native_region_convenience_stores','native_region_liquor_stores']},
- {id:'vaults',g:'s',w:2,t:8,tot:8,n:'Cámaras acorazadas|Vaults|Chambres fortes',d:'Se abren tras la misión opcional del capítulo 4 «That\'s Where The Money Is...». Hacen falta las 8.|They open after the chapter 4 optional mission “That\'s Where The Money Is...”. All 8 are needed.|Elles s\'ouvrent après la mission optionnelle du chapitre 4 « That\'s Where The Money Is... ». Il faut les 8.',m:['big_banks']},
+ {id:'vaults',L:'vaults',g:'s',w:2,t:8,tot:8,n:'Cámaras acorazadas|Vaults|Chambres fortes',d:'Se abren tras la misión opcional del capítulo 4 «That\'s Where The Money Is...». Hacen falta las 8.|They open after the chapter 4 optional mission “That\'s Where The Money Is...”. All 8 are needed.|Elles s\'ouvrent après la mission optionnelle du chapitre 4 « That\'s Where The Money Is... ». Il faut les 8.',m:['big_banks']},
  {id:'fveh',g:'s',w:2,t:200000,k:'$',n:'Vender vehículos al perista|Fence vehicles|Revendre des véhicules',d:'Vende coches robados por valor de 200.000 $. Se desbloquea en el capítulo 2.|Fence $200,000 worth of stolen cars. It unlocks in chapter 2.|Revendez pour 200 000 $ de voitures volées. Débloqué au chapitre 2.',m:['ff_fence','ff_vreq']},
  {id:'fnar',g:'s',w:2,t:100000,k:'$',n:'Vender narcóticos|Fence narcotics|Revendre des stupéfiants',d:'Vende droga por valor de 100.000 $.|Fence $100,000 worth of narcotics.|Revendez pour 100 000 $ de stupéfiants.',m:['ff_fence','ff_drugs']},
  {id:'fjew',g:'s',w:2,t:100000,k:'$',n:'Vender joyas|Fence jewelry|Revendre des bijoux',d:'Vende joyas por valor de 100.000 $.|Fence $100,000 worth of jewelry.|Revendez pour 100 000 $ de bijoux.',m:['ff_fence','native_region_pawn_shops']},
  {id:'fbill',g:'s',w:2,t:250000,k:'$',n:'Vender billetes marcados|Fence marked bills|Revendre des billets marqués',d:'Vende billetes marcados por valor de 250.000 $. Salen sobre todo de bancos y cámaras.|Fence $250,000 worth of marked bills. They mostly come from banks and vaults.|Revendez pour 250 000 $ de billets marqués, surtout issus des banques et chambres fortes.',m:['ff_fence']},
 
  {id:'kenton',g:'e',w:1,t:5,tot:7,n:'Colecciones de Kenton|Kenton sets|Collections de Kenton',d:'Los encargos de Kenton siguen disponibles después de la historia.|Kenton\'s quests stay available after the story.|Les quêtes de Kenton restent disponibles après l\'histoire.',m:['native_kentons_treasures','ff_doubloon']},
- {id:'cards',g:'e',w:1,t:15,tot:18,n:'Colecciones de cartas completas|Collectible card sets|Collections de cartes complètes',d:'Cuentan las colecciones completas, no las cartas sueltas.|Complete sets count, not single cards.|Ce sont les collections complètes qui comptent, pas les cartes isolées.',m:['native_cards_hooker','native_cards_bywrestling','native_cards_delights','native_cards_eduni','native_cards_jack_of_hearts','native_cards_penetrators','native_cards_swingers','native_cards_wrath','native_cards_corkers','native_cards_panic','native_cards_pounders','native_cards_nine1nine','native_cards_amhero','native_cards_ratface','native_cards_clubfutbol','native_cards_flamingos','native_cards_manatees','native_cards_narcos']},
+ {id:'cards',cards:1,g:'e',w:1,t:15,tot:18,n:'Colecciones de cartas completas|Collectible card sets|Collections de cartes complètes',d:'Cuentan las colecciones completas, no las cartas sueltas.|Complete sets count, not single cards.|Ce sont les collections complètes qui comptent, pas les cartes isolées.',m:['native_cards_hooker','native_cards_bywrestling','native_cards_delights','native_cards_eduni','native_cards_jack_of_hearts','native_cards_penetrators','native_cards_swingers','native_cards_wrath','native_cards_corkers','native_cards_panic','native_cards_pounders','native_cards_nine1nine','native_cards_amhero','native_cards_ratface','native_cards_clubfutbol','native_cards_flamingos','native_cards_manatees','native_cards_narcos']},
  {id:'waink',g:'e',w:1,t:100,n:'Escaneos de WAiNK|WAiNK scans|Scans WAiNK',d:'Solo cuentan lugares emblemáticos, curiosidades, esculturas, vallas de Peewees y pintadas No Flusher.|Only landmarks, curiosities, sculptures, Peewees billboards and No Flusher tags count.|Seuls comptent les lieux emblématiques, curiosités, sculptures, panneaux Peewees et tags No Flusher.',m:['native_waink_curiosities','native_waink_sculptures','native_waink_landmarks','native_waink_no_flusher_tags','native_waink_peewees_billboards']},
- {id:'under',g:'e',w:1,t:33,tot:33,n:'Hallazgos submarinos|Underwater discoveries|Découvertes sous-marines',d:'Basta con llegar a cada pecio; no hace falta reunir los tesoros.|Reaching each wreck is enough; treasure sets are not needed.|Atteindre chaque épave suffit ; inutile de réunir les trésors.',m:['native_underwater_discoveries','ff_shipwreck']},
+ {id:'under',L:'under',g:'e',w:1,t:33,tot:33,n:'Hallazgos submarinos|Underwater discoveries|Découvertes sous-marines',d:'Basta con llegar a cada pecio; no hace falta reunir los tesoros.|Reaching each wreck is enough; treasure sets are not needed.|Atteindre chaque épave suffit ; inutile de réunir les trésors.',m:['native_underwater_discoveries','ff_shipwreck']},
  {id:'read',g:'e',w:1,t:30,tot:34,n:'Revistas, libros y cómics|Magazines, books & comics|Magazines, livres et BD',d:'Solo cuentan los títulos distintos; incluye los 7 intercambios de libros.|Only different titles count; includes the 7 book swaps.|Seuls les titres différents comptent ; inclut les 7 boîtes à livres.',m:['native_reading_collectibles','native_book_swaps','native_style_magazines','native_tattoo_magazines']},
  {id:'medit',g:'e',w:1,t:15,tot:18,n:'Sesiones de meditación|Meditation sessions|Séances de méditation',d:'Jason y Lucia cuentan por separado en cada sitio. La primera solo está en el capítulo 1, pero perderla no bloquea el requisito.|Jason and Lucia count separately at each spot. The first is chapter 1 only, but missing it does not block this line.|Jason et Lucia comptent séparément à chaque endroit. La première n\'existe qu\'au chapitre 1, mais la rater ne bloque pas la ligne.',m:['native_meditations']},
- {id:'flam',g:'e',w:1,t:100,tot:125,n:'Flamencos con cocaína|Cocaine flamingos|Flamants à la cocaïne',d:'Destruye 100 de los 125.|Destroy 100 of the 125.|Détruisez-en 100 sur 125.',m:['ff_flamingo']},
+ {id:'flam',L:'flam',g:'e',w:1,t:100,tot:125,n:'Flamencos con cocaína|Cocaine flamingos|Flamants à la cocaïne',d:'Destruye 100 de los 125.|Destroy 100 of the 125.|Détruisez-en 100 sur 125.',m:['ff_flamingo']},
  {id:'play',g:'e',w:1,t:2,tot:2,n:'Listas de música únicas|Unique playlists|Playlists uniques',d:'Hay que completar las dos.|Both must be completed.|Il faut terminer les deux.',m:['native_unique_playlists']},
  {id:'styles',g:'e',w:1,t:70,tot:79,n:'Estilos descubiertos|Discovered styles|Styles découverts',d:'Ropa, peinados y tatuajes que vas probando en tiendas.|Clothes, hairstyles and tattoos you try in shops.|Vêtements, coiffures et tatouages essayés en boutique.',m:['native_classified_casual_street','native_hair_beauty','native_tattoos','native_region_thrift']},
  {id:'races',g:'e',w:1,t:30,tot:40,n:'Carreras únicas ganadas|Unique races won|Courses uniques gagnées',d:'Las de Gellhorn se abren tras una carrera de introducción.|Gellhorn races open after an introduction race.|Les courses de Gellhorn s\'ouvrent après une course d\'initiation.',m:['racing_introductions','native_racing_venue_gellhorn_raceway','native_racing_venue_ambrosia_raceway','native_racing_venue_hamlet_boone_speedway','native_racing_venue_thrillbilly_mud_club']},
@@ -175,10 +219,10 @@ const R=[
  {id:'range',g:'e',w:1,t:42,tot:42,n:'Oros en el campo de tiro|Shooting Range golds|Médailles d\'or au stand de tir',d:'Oro en los 42 desafíos. Mejora antes tu arma y tus accesorios.|Gold in all 42 challenges. Upgrade your gun and attachments first.|L\'or aux 42 défis. Améliorez d\'abord votre arme et ses accessoires.',m:['native_region_shooting_ranges']},
  {id:'vgames',g:'e',w:1,t:4,tot:4,n:'Videojuegos jugados|Video games played|Jeux vidéo joués',d:'Basta con empezar una partida de cada uno. La consola de casa no se puede usar durante parte del capítulo 2.|Starting each game once is enough. The home console is unavailable for part of chapter 2.|Lancer chaque jeu une fois suffit. La console de la maison est indisponible pendant une partie du chapitre 2.',m:['native_world_arcade_machines']},
  {id:'pool',g:'e',w:1,t:5,tot:7,n:'Rivales de billar vencidos|Pool opponents beaten|Adversaires au billard battus',m:['native_world_pool_tables']},
- {id:'mgolf',g:'e',w:1,t:2,tot:3,n:'Minigolf (sitios jugados)|Mini golf locations played|Minigolf (sites joués)',d:'Solo hay que jugar una ronda en cada sitio.|You only need to play one round at each place.|Il suffit de jouer une partie par site.',m:['native_minigolf_venues']},
- {id:'hoops',g:'e',w:1,t:90,tot:100,n:'Canastas de baloncesto|Basketball hoops|Paniers de basket',d:'Encesta en 90 canastas distintas.|Score on 90 different hoops.|Marquez dans 90 paniers différents.',m:['native_world_basketball_hoops']},
+ {id:'mgolf',L:'mgolf',g:'e',w:1,t:2,tot:3,n:'Minigolf (sitios jugados)|Mini golf locations played|Minigolf (sites joués)',d:'Solo hay que jugar una ronda en cada sitio.|You only need to play one round at each place.|Il suffit de jouer une partie par site.',m:['native_minigolf_venues']},
+ {id:'hoops',L:'hoops',g:'e',w:1,t:90,tot:100,n:'Canastas de baloncesto|Basketball hoops|Paniers de basket',d:'Encesta en 90 canastas distintas.|Score on 90 different hoops.|Marquez dans 90 paniers différents.',m:['native_world_basketball_hoops']},
  {id:'drones',g:'e',w:1,t:42,tot:42,n:'Contrarreloj de drones Top Fun|Top Fun drone time trials|Contre-la-montre de drones Top Fun',d:'Hay que completar las 42.|All 42 are needed.|Il faut les 42.',m:['top_fun_drones']},
- {id:'stunts',g:'e',w:1,t:300,tot:397,n:'Acrobacias|Stunts|Cascades',d:'Suman saltos acrobáticos (130), pasar bajo puentes (202), vuelos a cuchillo (40) y saltos BASE (25).|Stunt jumps (130), under the bridges (202), knife flights (40) and BASE jumps (25) all add up.|Cascades (130), passages sous les ponts (202), vols en lame de couteau (40) et sauts BASE (25) s\'additionnent.',m:['native_stunt_jumps','native_under_bridges','native_knife_flights','native_base_jumps']},
+ {id:'stunts',L:'stunts',g:'e',w:1,t:300,tot:397,n:'Acrobacias|Stunts|Cascades',d:'Suman saltos acrobáticos (130), pasar bajo puentes (202), vuelos a cuchillo (40) y saltos BASE (25).|Stunt jumps (130), under the bridges (202), knife flights (40) and BASE jumps (25) all add up.|Cascades (130), passages sous les ponts (202), vols en lame de couteau (40) et sauts BASE (25) s\'additionnent.',m:['native_stunt_jumps','native_under_bridges','native_knife_flights','native_base_jumps']},
  {id:'chal',g:'e',w:1,t:70,tot:80,n:'Desafíos|Challenges|Défis',d:'Consulta los que te faltan en Progreso › Desafíos.|Check the missing ones in Progress › Challenges.|Consultez ceux qui manquent dans Progression › Défis.'},
  {id:'bret',g:'e',w:1,t:15,tot:15,n:'Mazos de objetivos de Bret|Bret\'s Target Decks|Paquets de cibles de Bret',d:'Los mensajes de Bret solo le llegan a Jason.|Bret\'s texts only reach Jason.|Les messages de Bret n\'arrivent qu\'à Jason.',m:['ff_hunt']},
 
@@ -198,14 +242,35 @@ const FAQ=[
  ['¿Cómo se calcula el porcentaje de esta página?|How is this page\'s percentage worked out?|Comment est calculé le pourcentage de cette page ?','El número grande suma el peso de cada requisito que has completado, igual que el juego. El «avance real» cuenta también lo que llevas a medias.|The big number adds up the weight of each finished requirement, like the game does. “Real progress” also counts what you have half done.|Le grand chiffre additionne le poids de chaque condition remplie, comme le jeu. La « progression réelle » compte aussi ce qui est à moitié fait.']
 ];
 
+const CH=[['Prólogo|Prologue|Prologue',1],['Capítulo 1: Just Like Paradise|Chapter 1: Just Like Paradise|Chapitre 1 : Just Like Paradise',22],['Capítulo 2: Paradise Lost|Chapter 2: Paradise Lost|Chapitre 2 : Paradise Lost',11],['Capítulo 3: Tits Ass Drug Money|Chapter 3: Tits Ass Drug Money|Chapitre 3 : Tits Ass Drug Money',26],['Capítulo 4: Vice City, Baby|Chapter 4: Vice City, Baby|Chapitre 4 : Vice City, Baby',25],['Capítulo 5: Top of the World, Ma|Chapter 5: Top of the World, Ma|Chapitre 5 : Top of the World, Ma',7]];
+const TIPS=[['Escanea desde el principio|Scan from day one|Scannez dès le début','Usa WAiNK con cada coche, arma y animal nuevo que veas: el Descubrimiento se llena solo mientras juegas la historia.|Use WAiNK on every new car, gun and animal you see: Discovery fills itself while you play the story.|Utilisez WAiNK sur chaque nouvelle voiture, arme et animal : la Découverte se remplit pendant l\'histoire.'],
+ ['Haz las opcionales al aparecer|Do side jobs as they appear|Faites les annexes dès qu\'elles apparaissent','Las tareas opcionales y los atracos se acumulan en el mapa. Hacerlas sobre la marcha evita una larga lista al final.|Optional tasks and robberies pile up on the map. Doing them as you go avoids a long list at the end.|Les tâches optionnelles et braquages s\'accumulent. Les faire au fil de l\'eau évite une longue liste à la fin.'],
+ ['Vende todo al perista|Fence everything|Revendez tout','Los 650.000 $ en ventas salen solos si llevas cada coche, droga, joya y billete marcado al perista.|The $650,000 in sales comes naturally if you take every car, drug, jewel and marked bill to the fence.|Les 650 000 $ de ventes viennent seuls si vous revendez chaque voiture, drogue, bijou et billet marqué.'],
+ ['Barre el mapa por zonas|Sweep the map by area|Ratissez la carte par zone','Abre el mapa con «Ocultar encontrados» y recoge flamencos, cartas, canastas y acrobacias de una zona antes de pasar a otra.|Open the map with “Hide found” and clear flamingos, cards, hoops and stunts in one area before moving on.|Ouvrez la carte avec « Masquer trouvés » et videz une zone (flamants, cartes, paniers, cascades) avant de passer à la suivante.'],
+ ['Mira el menú Progreso|Check the Progress menu|Consultez le menu Progression','Antes de terminar la historia ya puedes ver cada categoría en su tarjeta del menú Progreso del juego.|Before finishing the story you can already see each category on its card in the in-game Progress menu.|Avant la fin de l\'histoire, chaque catégorie a déjà sa carte dans le menu Progression du jeu.'],
+ ['Deja el oro para el final|Leave golds for last|Gardez l\'or pour la fin','Campo de tiro y desafíos de carreras piden oro: es más fácil con armas mejoradas y coches rápidos.|Shooting range and race challenges need gold: easier with upgraded guns and fast cars.|Stand de tir et défis de course exigent l\'or : plus simple avec des armes améliorées et des voitures rapides.']];
+const TIME=[['60–80 h','Historia principal|Main story|Histoire principale'],['+40–100 h','Lo que falta para el 100%|The rest of the 100%|Le reste du 100 %'],['100–180 h','En total, según tu ritmo|In total, depending on your pace|Au total, selon votre rythme']];
 let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+let F=new Set(); const loadF=()=>{ try{ F=new Set(JSON.parse(localStorage.getItem('es1000ton-map-found')||'[]')); }catch(e){ F=new Set(); } }; loadF();
+let DATA=null; const OPEN=new Set(); let HIDEF=false;
+fetch('guia-100-datos.json').then(r=>r.json()).then(d=>{ DATA=d; status(); renderList(); }).catch(()=>{});
 let filt='all';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=(n,r)=>r.k==='$'?new Intl.NumberFormat({es:'es-ES',en:'en-US',fr:'fr-FR'}[lang],{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n):new Intl.NumberFormat({es:'es-ES',en:'en-US',fr:'fr-FR'}[lang]).format(n);
-const cur=r=>Math.max(0,Math.min(+S[r.id]||0, r.k==='b'?1:(r.tot||1e9)));
+const loc=()=>({es:'es-ES',en:'en-US',fr:'fr-FR'}[lang]);
+const fmt=(n,r)=>r&&r.k==='$'?new Intl.NumberFormat(loc(),{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n):new Intl.NumberFormat(loc()).format(n);
+const lists=r=>DATA&&r.L?DATA.lists[r.L]:null;
+const listIds=r=>{ const l=lists(r); return l?l.flatMap(x=>x.it.map(i=>i[0])):[]; };
+function auto(r){
+  if(r.k==='ch') return CH.reduce((a,_,i)=>a+(S['ch'+i]?1:0),0);
+  if(r.cards&&DATA) return DATA.cards.filter(c=>c.ids.length&&c.ids.every(id=>F.has(id))).length;
+  if(r.L&&DATA) return listIds(r).filter(id=>F.has(id)).length;
+  return 0;
+}
+const cur=r=>{ const m=r.k==='ch'?0:Math.max(0,+S[r.id]||0); return Math.min(Math.max(m,auto(r)), r.k==='b'?1:r.k==='ch'?CH.length:(r.tot||1e9)); };
 const isDone=r=>cur(r)>=r.t;
 const frac=r=>Math.min(1,cur(r)/r.t);
-function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(window.ES1000Sync) ES1000Sync.touch(); }
+function saveF(){ try{localStorage.setItem('es1000ton-map-found',JSON.stringify([...F]))}catch(e){} if(window.ES1000Sync) ES1000Sync.touch(); }
 let tt; function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),1800); }
 function totals(){
   let game=0, real=0, n=0; const g={s:[0,0,0,0],e:[0,0,0,0],d:[0,0,0,0]};
@@ -222,35 +287,77 @@ function status(){
   mPct.textContent=document.getElementById('pct').textContent; mBar.style.width=t.game+'%'; mTxt.textContent=`${t.n}/${R.length}`;
   return t;
 }
+function itemName(it,l){ const base=it[1]||l.base||l.n; return L(base)+(it[2]?' '+it[2]:''); }
+function subHTML(r){
+  if(r.k==='ch') return `<div class="subh">${esc(L(T.storyNote))}</div><div class="sl">${CH.map(([n,c],i)=>`<label class="si${S['ch'+i]?' f':''}"><input type="checkbox" data-ch="${i}" ${S['ch'+i]?'checked':''}><span>${esc(L(n))}</span><small style="color:#8f98a6">${c} ${esc(L(T.missions))}</small></label>`).join('')}</div>`;
+  if(!DATA) return '<div class="subh">…</div>';
+  if(r.cards) return `<div class="subh">${esc(L(T.synced))}</div><div class="cs">${DATA.cards.map((c,i)=>{ const f=c.ids.filter(id=>F.has(id)).length, all=f===c.ids.length; return `<span>${all?'✓ ':''}${esc(L(c.n))}</span><span style="color:#8f98a6">${f}/${c.ids.length} ${esc(L(T.setCards))}</span><span><button data-set="${i}">${esc(L(all?T.unmarkAll:T.markAll))}</button> <a href="mapa.html?cats=${encodeURIComponent(c.cat)}" title="${esc(L(T.inMap))}">🗺</a></span><span class="pb"><b style="width:${(f/c.ids.length*100).toFixed(1)}%"></b></span>`; }).join('')}</div>`;
+  const ls=lists(r); const have=ls.reduce((a,l)=>a+l.it.length,0);
+  return `<div class="subh">${esc(L(T.synced))}${r.tot&&have<r.tot?' '+esc(L(T.mapPart).replace('{n}',have).replace('{t}',r.tot)):''}<label><input type="checkbox" class="hf" ${HIDEF?'checked':''}> ${esc(L(T.hideF))}</label></div>`+
+   ls.map(l=>`${ls.length>1?`<div class="subh"><h5>${esc(L(l.n))} · ${l.it.filter(i=>F.has(i[0])).length}/${l.it.length}</h5></div>`:''}<div class="sl${HIDEF?' hidef':''}">${l.it.map(it=>{ const f=F.has(it[0]); return `<label class="si${f?' f':''}"><input type="checkbox" data-p="${esc(it[0])}" ${f?'checked':''}><span title="${esc(itemName(it,l))}">${esc(itemName(it,l))}</span><a href="mapa.html#p=${encodeURIComponent(it[0])}" title="${esc(L(T.inMap))}" onclick="event.stopPropagation()">📍</a></label>`; }).join('')}</div>`).join('');
+}
 function itemHTML(r){
   const c=cur(r), d=isDone(r), max=r.k==='b'?1:(r.tot||'');
-  const step=r.k==='$'?10000:1;
-  const ctr=r.k==='b'?'':`<div class="ctr"><button data-a="-" aria-label="−">−</button><input type="number" inputmode="numeric" min="0" ${max?`max="${max}"`:''} step="${step}" value="${c}" aria-label="${esc(L(r.n))}"><button data-a="+" aria-label="+">+</button><span>/ ${esc(fmt(r.t,r))}${r.tot&&r.tot!==r.t?` <small>(${esc(L(T.of))} ${r.tot})</small>`:''}</span></div>`;
-  const links=(r.m?`<a href="mapa.html?cats=${encodeURIComponent(r.m.join(','))}">${esc(L(T.map))}</a>`:'')+(r.arms?`<a href="armas.html">${esc(L(T.weap))}</a>`:'');
+  const step=r.k==='$'?10000:1, hasSub=r.k==='ch'||r.cards||r.L;
+  const ctr=(r.k==='b'||r.k==='ch')?(r.k==='ch'?`<div class="ctr"><span>${c} / ${CH.length} ${esc(L(T.chap)).toLowerCase()}</span></div>`:''):`<div class="ctr"><button data-a="-" aria-label="−">−</button><input type="number" inputmode="numeric" min="0" ${max?`max="${max}"`:''} step="${step}" value="${c}" aria-label="${esc(L(r.n))}"><button data-a="+" aria-label="+">+</button><span>/ ${esc(fmt(r.t,r))}${r.tot&&r.tot!==r.t?` <small>(${esc(L(T.of))} ${r.tot})</small>`:''}</span></div>`;
+  const open=OPEN.has(r.id);
+  const links=(hasSub?`<button class="exp" aria-expanded="${open}">${open?'▴':'▾'} ${esc(L(r.k==='ch'?T.chap:T.list))}</button>`:'')+(r.m?`<a href="mapa.html?cats=${encodeURIComponent(r.m.join(','))}">${esc(L(T.map))}</a>`:'')+(r.arms?`<a href="armas.html">${esc(L(T.weap))}</a>`:'');
   return `<div class="it${d?' done':''}" data-id="${r.id}"><button class="chk" aria-pressed="${d}" aria-label="${esc(L(r.n))}">${d?'✓':''}</button>
-   <div><h4>${esc(L(r.n))} <span class="w">${r.w}%</span></h4>${r.d?`<p>${esc(L(r.d))}</p>`:''}${r.warn?`<div class="warn">⚠ ${esc(L(r.warn))}</div>`:''}${r.k==='b'?'':`<span class="pb"><b style="width:${(frac(r)*100).toFixed(1)}%"></b></span>`}${links?`<div class="links">${links}</div>`:''}</div>${ctr}</div>`;
+   <div><h4>${esc(L(r.n))} <span class="w">${r.w}%</span></h4>${r.d?`<p>${esc(L(r.d))}</p>`:''}${r.warn?`<div class="warn">⚠ ${esc(L(r.warn))}</div>`:''}${r.k==='b'?'':`<span class="pb"><b style="width:${(frac(r)*100).toFixed(1)}%"></b></span>`}${links?`<div class="links">${links}</div>`:''}</div>${ctr}${hasSub?`<div class="subx"${open?'':' hidden'}>${open?subHTML(r):''}</div>`:''}</div>`;
 }
+function refresh(r,keep){
+  const el=document.querySelector(`.it[data-id="${r.id}"]`);
+  if(filt!=='all' && keep!==isDone(r)){ renderList(); } else if(el){ const y=window.scrollY; el.outerHTML=itemHTML(r); bind(document.querySelector(`.it[data-id="${r.id}"]`)); window.scrollTo(0,y); }
+}
+function after(r,was,before){ const t=status(); groupHeads(t); if(t.game>=100 && before<100) toast(L(T.full)); else if(!was&&isDone(r)) toast('✓ '+L(r.n)); }
 function setVal(r,v){
   const was=isDone(r), before=totals().game;
   const max=r.k==='b'?1:(r.tot||1e9); v=Math.max(0,Math.min(max,Math.round(+v||0)));
-  if(v) S[r.id]=v; else delete S[r.id]; save();
-  const el=document.querySelector(`.it[data-id="${r.id}"]`);
-  if(filt!=='all' && was!==isDone(r)){ renderList(); } else if(el){ el.outerHTML=itemHTML(r); bind(document.querySelector(`.it[data-id="${r.id}"]`)); }
-  const t=status(); groupHeads(t);
-  if(t.game>=100 && before<100) toast(L(T.full)); else if(!was&&isDone(r)) toast('✓ '+L(r.n));
+  if(v) S[r.id]=v; else delete S[r.id]; save(); refresh(r,was); after(r,was,before);
 }
 function bind(el){
   const r=R.find(x=>x.id===el.dataset.id);
-  el.querySelector('.chk').onclick=()=>setVal(r,isDone(r)?0:(r.k==='b'?1:r.t));
-  const inp=el.querySelector('input');
+  el.querySelector('.chk').onclick=()=>{
+    if(r.k==='ch'){ const was=isDone(r), before=totals().game; CH.forEach((_,i)=>{ if(was) delete S['ch'+i]; else S['ch'+i]=1; }); save(); refresh(r,was); after(r,was,before); return; }
+    setVal(r,isDone(r)?0:(r.k==='b'?1:r.t));
+  };
+  const inp=el.querySelector('.ctr input');
   if(inp){ inp.onchange=()=>setVal(r,inp.value); inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur(); };
     el.querySelectorAll('.ctr button').forEach(b=>b.onclick=()=>setVal(r,cur(r)+(b.dataset.a==='+'?1:-1)*(r.k==='$'?10000:1))); }
+  const ex=el.querySelector('.exp');
+  if(ex) ex.onclick=()=>{ OPEN.has(r.id)?OPEN.delete(r.id):OPEN.add(r.id); refresh(r,isDone(r)); };
+  const sub=el.querySelector('.subx'); if(!sub||sub.hidden) return;
+  sub.querySelectorAll('input[data-ch]').forEach(c=>c.onchange=()=>{ const was=isDone(r), before=totals().game; if(c.checked) S['ch'+c.dataset.ch]=1; else delete S['ch'+c.dataset.ch]; save(); refresh(r,was); after(r,was,before); });
+  sub.querySelectorAll('input[data-p]').forEach(c=>c.onchange=()=>{ const was=isDone(r), before=totals().game; c.checked?F.add(c.dataset.p):F.delete(c.dataset.p); saveF(); c.closest('.si').classList.toggle('f',c.checked); updRow(r,el); after(r,was,before); });
+  sub.querySelectorAll('button[data-set]').forEach(b=>b.onclick=()=>{ const was=isDone(r), before=totals().game; const c=DATA.cards[+b.dataset.set], all=c.ids.every(id=>F.has(id)); c.ids.forEach(id=>all?F.delete(id):F.add(id)); saveF(); refresh(r,was); after(r,was,before); });
+  const hf=sub.querySelector('.hf'); if(hf) hf.onchange=()=>{ HIDEF=hf.checked; document.querySelectorAll('.subx .sl').forEach(x=>{ if(!x.querySelector('input[data-ch]')) x.classList.toggle('hidef',HIDEF); }); document.querySelectorAll('.subx .hf').forEach(x=>x.checked=HIDEF); };
+}
+function updRow(r,el){
+  const d=isDone(r); el.classList.toggle('done',d); const ck=el.querySelector('.chk'); ck.textContent=d?'✓':''; ck.setAttribute('aria-pressed',d);
+  const b=el.querySelector('.pb b'); if(b) b.style.width=(frac(r)*100).toFixed(1)+'%';
+  const inp=el.querySelector('.ctr input'); if(inp) inp.value=cur(r);
+  el.querySelectorAll('.subx h5').forEach((h,i)=>{ const l=lists(r)[i]; h.textContent=`${L(l.n)} · ${l.it.filter(x=>F.has(x[0])).length}/${l.it.length}`; });
 }
 function groupHeads(t){ Object.keys(G).forEach(k=>{ const h=document.querySelector(`.grp[data-g="${k}"] h3 span`); if(h){ const x=t.g[k]; h.textContent=`${x[2]}/${x[3]} · ${x[0]}/${G[k].w}%`; } }); }
 function renderList(){
   const list=document.getElementById('list');
   list.innerHTML=Object.keys(G).map(k=>{ const items=R.filter(r=>r.g===k&&(filt==='all'||(filt==='done')===isDone(r))); return items.length?`<section class="grp" data-g="${k}"><h3>${esc(L(G[k].n))} <span></span></h3>${items.map(itemHTML).join('')}</section>`:''; }).join('')||`<p class="sub">✓</p>`;
   list.querySelectorAll('.it').forEach(bind); groupHeads(totals());
+}
+function cloudUI(st){
+  const box=document.getElementById('cloud'); if(!box||!window.ES1000Sync) return;
+  const sy=ES1000Sync;
+  if(!sy.signedIn){ box.innerHTML=`<button class="btn pri" id="cIn">${esc(L(T.cIn))}</button><span>${esc(L(T.cOff))}</span>`; document.getElementById('cIn').onclick=openLogin; return; }
+  const cls=st==='ok'?'ok':st==='busy'?'busy':(st==='err'||st==='notable')?'err':'';
+  const msg=st==='ok'?L(T.cOk):st==='busy'?L(T.cBusy):st==='notable'?L(T.cNoTable):st==='err'?L(T.cErr):'';
+  box.innerHTML=`<span class="dot ${cls}"></span><span>${esc(msg)} · ${esc(sy.email)}</span><button class="btn" id="cOut">${esc(L(T.cOut))}</button>`;
+  document.getElementById('cOut').onclick=()=>{ sy.logout(); };
+}
+function openLogin(){
+  const d=document.getElementById('lgn'); lT.textContent=L(T.lT); lX.textContent=L(T.lX); lE.placeholder=L(T.lE); lP.placeholder=L(T.lP); lGo.textContent=L(T.lGo); lC.textContent=L(T.cancel); lNew.textContent=L(T.lNew); lErr.hidden=true; lP.value='';
+  lC.onclick=()=>d.close();
+  lF.onsubmit=async e=>{ e.preventDefault(); lGo.disabled=true; try{ await ES1000Sync.login(lE.value.trim(),lP.value); lP.value=''; d.close(); toast(L(T.welcome)); }catch(err){ lErr.textContent=L(T.lBad); lErr.hidden=false; } lGo.disabled=false; };
+  d.showModal(); setTimeout(()=>lE.focus(),50);
 }
 function dialog(title,text,area,acts){
   const d=document.getElementById('dlg'); dTitle.textContent=title; dText.textContent=text;
@@ -266,15 +373,20 @@ function render(){
   bExp.textContent=L(T.exp); bImp.textContent=L(T.imp); bRst.textContent=L(T.rst);
   fchips.innerHTML=[['all',T.all],['pend',T.pend],['done',T.done]].map(([k,n])=>`<button data-f="${k}" aria-pressed="${filt===k}">${esc(L(n))}</button>`).join('');
   fchips.querySelectorAll('button').forEach(b=>b.onclick=()=>{ filt=b.dataset.f; render(); });
+  hTips.textContent=L(T.hTips); hTime.textContent=L(T.hTime); timeSrc.textContent=L(T.timeSrc);
+  tips.innerHTML=TIPS.map(([h,x])=>`<div><b>${esc(L(h))}</b>${esc(L(x))}</div>`).join('');
+  time.innerHTML=TIME.map(([n,x])=>`<div><b>${esc(n)}</b><span>${esc(L(x))}</span></div>`).join('');
+  cloudUI(window.ES1000Sync?ES1000Sync.state:'off');
   route.innerHTML=ROUTE.map(s=>`<li>${esc(L(s))}</li>`).join('');
   faq.innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(L(q))}</summary><p>${esc(L(a))}</p></details>`).join('');
   status(); renderList();
 }
-bExp.onclick=()=>{ const code=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,s:S})))); dialog(L(T.expT),L(T.expX),code,[[L(T.copy),v=>{ navigator.clipboard&&navigator.clipboard.writeText(v).then(()=>toast(L(T.copied))).catch(()=>{}); },1],[L(T.close)]]); };
-bImp.onclick=()=>dialog(L(T.impT),L(T.impX),'',[[L(T.load),v=>{ try{ const o=JSON.parse(decodeURIComponent(escape(atob(v.trim())))); if(!o||typeof o.s!=='object') throw 0; const n={}; R.forEach(r=>{ if(o.s[r.id]!=null&&isFinite(+o.s[r.id])) n[r.id]=+o.s[r.id]; }); S=n; save(); render(); toast(L(T.loaded)); }catch(e){ toast(L(T.bad)); return false; } },1],[L(T.cancel)]]);
+bExp.onclick=()=>{ const code=btoa(unescape(encodeURIComponent(JSON.stringify({v:2,s:S,f:[...F]})))); dialog(L(T.expT),L(T.expX),code,[[L(T.copy),v=>{ navigator.clipboard&&navigator.clipboard.writeText(v).then(()=>toast(L(T.copied))).catch(()=>{}); },1],[L(T.close)]]); };
+bImp.onclick=()=>dialog(L(T.impT),L(T.impX),'',[[L(T.load),v=>{ try{ const o=JSON.parse(decodeURIComponent(escape(atob(v.trim())))); if(!o||typeof o.s!=='object') throw 0; const n={}; R.forEach(r=>{ if(o.s[r.id]!=null&&isFinite(+o.s[r.id])) n[r.id]=+o.s[r.id]; }); CH.forEach((_,i)=>{ if(o.s['ch'+i]) n['ch'+i]=1; }); if(Array.isArray(o.f)){ F=new Set(o.f); saveF(); } S=n; save(); render(); toast(L(T.loaded)); }catch(e){ toast(L(T.bad)); return false; } },1],[L(T.cancel)]]);
 bRst.onclick=()=>dialog(L(T.rstT),L(T.rstX),null,[[L(T.yes),()=>{ S={}; save(); render(); toast(L(T.reset)); },1],[L(T.cancel)]]);
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('leonida-lang',lang)}catch(e){} render(); });
-window.addEventListener('storage',e=>{ if(e.key===KEY){ try{S=JSON.parse(e.newValue||'{}')||{}}catch(_){S={}} render(); } });
+window.addEventListener('storage',e=>{ if(e.key===KEY){ try{S=JSON.parse(e.newValue||'{}')||{}}catch(_){S={}} render(); } if(e.key==='es1000ton-map-found'){ loadF(); render(); } });
+if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed){ try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){S={}} loadF(); render(); } else cloudUI(st); }); ES1000Sync.pull(); }
 const io=new IntersectionObserver(es=>es.forEach(e=>mini.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)));
 io.observe(document.querySelector('.status'));
 render();
