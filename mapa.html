@@ -587,11 +587,9 @@ function admList(){ const nameOf=id=>{ const p=P.find(q=>q.id===id); return p?(p
 let VR={}, MYV={};
 async function loadVer(){ try{ const r=await sbReq('/rest/v1/verif_resumen?select=point_id,si,no&limit=20000'); const m={}; (r||[]).forEach(v=>m[v.point_id]={si:v.si,no:v.no}); VR=m; }catch(e){} }
 async function loadMyVer(){ MYV={}; if(!sess) return; try{ (await sbReq('/rest/v1/verificaciones?select=point_id,ok&user_id=eq.'+sess.uid+'&limit=20000')||[]).forEach(v=>MYV[v.point_id]=v.ok); }catch(e){} }
-loadVer(); loadMyVer();
-function verHtml(p){ const fl=p.f||0, v=VR[p.id]||{si:0,no:0}, my=MYV[p.id];
+function verHtml(p){ const fl=p.f||0;
   const src=fl&32?['ok',L('✓ Comprobado en 3 fuentes|✓ Checked in 3 sources|✓ Vérifié dans 3 sources')]:fl&16?['ok',L('✓ Comprobado en 2 fuentes|✓ Checked in 2 sources|✓ Vérifié dans 2 sources')]:fl&64?['one',L('Fuente única: datos del juego|Single source: game data|Source unique : données du jeu')]:['one',L('Fuente única: comunidad|Single source: community|Source unique : communauté')];
-  const warn=v.no>=2&&v.no>v.si;
-  return `<div class="ver"><span class="vs ${src[0]}">${src[1]}</span>${v.si||v.no?`<span class="vc${warn?' bad':''}">${warn?'⚠ ':''}👍 ${v.si} · 👎 ${v.no}</span>`:''}<div class="vq">${L('¿Lo has encontrado aquí?|Did you find it here?|L’avez-vous trouvé ici ?')} <button data-vote="1" aria-pressed="${my===true}">👍 ${L('Sí, está|Yes, it is|Oui')}</button><button data-vote="0" aria-pressed="${my===false}">👎 ${L('No está|Not there|Non')}</button></div></div>`; }
+  return `<div class="ver"><span class="vs ${src[0]}">${src[1]}</span></div>`; }
 async function vote(p,ok){ if(!sess){ accAfter=()=>{ select(p.id,false); }; closePop(); accDlg(); toast(L('Entra o crea tu cuenta para confirmar ubicaciones|Sign in or create an account to confirm locations|Connectez-vous pour confirmer des emplacements')); return; }
   const prev=MYV[p.id], v=VR[p.id]||(VR[p.id]={si:0,no:0});
   try{ await sbReq('/rest/v1/verificaciones?on_conflict=point_id,user_id',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({point_id:p.id,ok})});
