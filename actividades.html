@@ -36,7 +36,7 @@
   .gb{display:grid;grid-template-columns:minmax(120px,210px) 1fr 62px;gap:6px 12px;align-items:center;font-size:13.5px;color:#c9d3df}
   .gb i,.pb{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
   .gb i b,.pb b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b);transition:width .3s}
-  .gb span:last-child{text-align:right;color:#8f98a6}
+  .gb>span:nth-child(3n){text-align:right;color:#8f98a6;white-space:nowrap}
   .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 14px}
   .bar input[type=search]{flex:1;min-width:200px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;font:inherit}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -47,7 +47,8 @@
   .grp h3 span{color:#8f98a6;font-size:13px;font-weight:600}
   .card{border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(255,255,255,.025);padding:16px;margin-bottom:10px}
   .card.done{border-color:rgba(255,211,107,.35);background:rgba(255,211,107,.05)}
-  .card h4{margin:0;font-size:1.08rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .card h4{margin:0;font-size:1.08rem;display:flex;gap:8px;align-items:center}
+  .card h4 .ico{flex:none}
   .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#c9d3df;white-space:nowrap}
   .tag.y{background:rgba(74,222,128,.14);color:#86efac}.tag.n{background:rgba(255,255,255,.06);color:#8f98a6}.tag.q{background:rgba(251,191,36,.12);color:#fcd34d}
   .tag.tr{background:rgba(255,211,107,.12);color:#ffd36b}.tag.miss{background:rgba(248,113,113,.12);color:#fca5a5}.tag.map{background:rgba(248,113,113,.12);color:#fca5a5}
@@ -79,7 +80,7 @@
   .cloud .dot.ok{background:#4ade80}.cloud .dot.busy{background:#fbbf24}.cloud .dot.err{background:#f87171}
   .mini{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px max(16px,calc(50% - 520px));background:rgba(10,10,14,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;transform:translateY(-110%);transition:transform .25s}
   .mini.on{transform:none}
-  .mini b{font-size:1.05rem;min-width:52px}
+  .mini>b{font-size:1.05rem;min-width:52px}
   .mini i{flex:1;display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
   .mini i b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b)}
   .mini span{color:#9aa3b2;white-space:nowrap}
