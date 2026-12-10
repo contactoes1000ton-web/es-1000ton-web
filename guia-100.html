@@ -76,28 +76,6 @@
   .cs .pb{grid-column:1/-1;margin:0 0 6px}
   .cs button{font:700 12px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#fff;cursor:pointer}
   .cs a{font-size:12.5px;text-decoration:none}
-  .shots{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-  .shots:empty{display:none}
-  .shots button{width:86px;height:54px;border-radius:9px;border:1px solid rgba(255,255,255,.16);padding:0;overflow:hidden;background:#15151b;cursor:zoom-in;position:relative}
-  .shots img{width:100%;height:100%;object-fit:cover;display:block}
-  .shots .cl{position:absolute;right:3px;bottom:3px;font-size:10px;background:rgba(0,0,0,.65);border-radius:5px;padding:0 3px}
-  .shotb{border-color:rgba(255,255,255,.16)!important;background:transparent!important;color:#fff!important;font-size:15px!important;line-height:1;padding:4px 9px!important}
-  .cover{margin:10px 0 2px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);max-width:380px;cursor:zoom-in;background:#111}
-  .cover img{display:block;width:100%;height:auto;max-height:220px;object-fit:cover}
-  .cover figcaption{font-size:12px;color:#9aa3b2;padding:6px 10px}
-  .shots .of{position:absolute;left:3px;top:3px;font-size:10px;background:rgba(0,0,0,.65);border-radius:5px;padding:0 3px}
-  #upDlg img{display:block;max-width:100%;max-height:46vh;margin:0 auto 12px;border-radius:10px}
-  #upDlg label{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#c9d3df;margin:8px 0}
-  #upDlg input[type=text]{width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;font:inherit}
-  .adm{margin-top:40px}
-  .adm .row{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:8px;background:rgba(255,255,255,.02)}
-  .adm .row img{width:150px;height:90px;object-fit:cover;border-radius:8px;cursor:zoom-in;background:#111}
-  .adm .row .b{display:flex;gap:6px;flex-wrap:wrap}
-  .adm .st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08)}
-  .adm .st.approved{background:rgba(74,222,128,.15);color:#86efac}.adm .st.rejected{background:rgba(248,113,113,.15);color:#fca5a5}
-  @media (max-width:640px){ .adm .row{grid-template-columns:1fr} .adm .row img{width:100%;height:auto} }
-  #shotDlg{max-width:min(1100px,96vw)}
-  #shotDlg img{display:block;max-width:100%;max-height:72vh;margin:0 auto;border-radius:10px}
   .src{font-size:12px;color:#7d8695;margin-top:6px}
   .cloud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px;color:#9aa3b2}
   .cloud .btn{padding:6px 12px}
@@ -179,13 +157,11 @@
 </main>
 
 <dialog id="lgn"><h3 id="lT" style="margin-top:0"></h3><p id="lX" style="color:#aab3c0;font-size:14px"></p><form id="lF"><input type="email" id="lE" autocomplete="email" required><input type="password" id="lP" autocomplete="current-password" required><p id="lErr" style="color:#f87171;font-size:13px;margin:4px 0" hidden></p><div class="acts" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><a id="lNew" href="mapa.html" style="margin-right:auto;font-size:13px;align-self:center"></a><button type="button" class="btn" id="lC"></button><button class="btn pri" id="lGo"></button></div></form></dialog>
-<dialog id="upDlg"><h3 id="upT" style="margin-top:0"></h3><img id="upImg" alt=""><label><input type="checkbox" id="upOffer"> <span id="upOfferL"></span></label><input type="text" id="upNick" maxlength="30"><p id="upHint" style="color:#9aa3b2;font-size:12.5px;margin:6px 0 0"></p><div class="acts" style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn" id="upC"></button><button class="btn pri" id="upGo"></button></div></dialog>
-<dialog id="shotDlg"><img id="shotImg" alt=""><p id="shotInfo" style="color:#9aa3b2;font-size:13px;margin:10px 0 0"></p><div class="acts" style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn" id="shotDel"></button><button class="btn pri" id="shotClose"></button></div></dialog>
-<input type="file" id="shotIn" accept="image/*" hidden>
 <dialog id="dlg"><h3 id="dTitle" style="margin-top:0"></h3><p id="dText" style="color:#aab3c0;font-size:14px"></p><textarea id="dArea" spellcheck="false"></textarea><div class="acts" id="dActs"></div></dialog>
 <div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
 <div class="toast" id="toast"></div>
 <script src="sync.js"></script>
+<script src="capturas.js"></script>
 
 <script>
 let lang='es'; try{lang=localStorage.getItem('leonida-lang')||''}catch(e){} if(!['es','en','fr'].includes(lang)) lang=(navigator.language||'es').slice(0,2); if(!['es','en','fr'].includes(lang)) lang='es';
@@ -211,6 +187,7 @@ const T={
  shotAdd:'Añadir captura|Add screenshot|Ajouter une capture', shotMax:'Máximo 4 capturas por requisito|Up to 4 screenshots per requirement|4 captures maximum par condition', shotOk:'📷 Captura guardada|📷 Screenshot saved|📷 Capture enregistrée', shotCloud:'☁ subida a tu cuenta|☁ uploaded to your account|☁ envoyée sur votre compte', shotLocal:'Guardada en este navegador|Saved in this browser|Enregistrée dans ce navigateur', shotBad:'No se pudo leer la imagen|Could not read the image|Image illisible', shotDel:'Borrar|Delete|Supprimer', shotDelQ:'¿Borrar esta captura?|Delete this screenshot?|Supprimer cette capture ?', shotGone:'Esta captura está en tu cuenta: entra para verla.|This screenshot is in your account: sign in to see it.|Cette capture est sur votre compte : connectez-vous pour la voir.', shotPriv:'📷 Puedes adjuntar capturas de tu progreso en cada requisito. Son privadas: solo las ves tú. Sin cuenta se guardan en este navegador; con cuenta, en tu cuenta y en todos tus dispositivos.|📷 You can attach screenshots of your progress to each requirement. They are private: only you can see them. Without an account they stay in this browser; with one, in your account on all your devices.|📷 Vous pouvez joindre des captures de votre progression à chaque condition. Elles sont privées : vous seul les voyez. Sans compte, elles restent dans ce navigateur ; avec un compte, sur tous vos appareils.',
  upT:'Guardar captura|Save screenshot|Enregistrer la capture', upOffer:'Ofrecer esta captura a ES-1000TON para ilustrar esta sección de la guía. Si la elegimos, se mostrará con tu firma.|Offer this screenshot to ES-1000TON to illustrate this section of the guide. If we pick it, it will be shown with your name.|Proposer cette capture à ES-1000TON pour illustrer cette section du guide. Si nous la choisissons, elle sera affichée avec votre signature.', upNick:'Tu firma (apodo)|Your name (nickname)|Votre signature (pseudo)', upNeed:'Para ofrecerla tienes que entrar con tu cuenta (☁ Sincronizar).|To offer it you need to sign in (☁ Sync).|Pour la proposer, connectez-vous (☁ Synchroniser).', upPriv:'Si no la ofreces, es privada: solo la ves tú.|If you do not offer it, it is private: only you can see it.|Si vous ne la proposez pas, elle reste privée : vous seul la voyez.', save:'Guardar|Save|Enregistrer', offered:'⭐ Ofrecida a ES-1000TON|⭐ Offered to ES-1000TON|⭐ Proposée à ES-1000TON', offerOk:'⭐ ¡Gracias! La revisaremos para la guía|⭐ Thanks! We will review it for the guide|⭐ Merci ! Nous l\'examinerons pour le guide', offerErr:'No se pudo enviar a ES-1000TON; queda guardada para ti.|Could not send to ES-1000TON; it is saved for you.|Envoi à ES-1000TON impossible ; elle reste enregistrée pour vous.', by:'Captura de|Screenshot by|Capture de',
  admH:'🛡 Capturas ofrecidas por los usuarios|🛡 Screenshots offered by users|🛡 Captures proposées par les utilisateurs', admX:'Aprueba una para que aparezca en su sección de la guía. Se muestra la aprobada más reciente de cada requisito.|Approve one to show it in its guide section. The latest approved one per requirement is shown.|Approuvez-en une pour l\'afficher dans sa section. La plus récente approuvée par condition est affichée.', admNone:'No hay capturas ofrecidas todavía.|No screenshots offered yet.|Aucune capture proposée pour l\'instant.', approve:'✓ Usar en la guía|✓ Use in guide|✓ Utiliser dans le guide', reject:'✕ Rechazar|✕ Reject|✕ Refuser', pending:'Pendiente|Pending|En attente', approved:'Aprobada|Approved|Approuvée', rejected:'Rechazada|Rejected|Refusée', dl:'⤓ Descargar|⤓ Download|⤓ Télécharger',
+ sfLink:'Extraños y locos|Strangers & Freaks|Étrangers et fêlés',
  hTips:'Consejos para ir más rápido|Tips to go faster|Conseils pour aller plus vite', hTime:'¿Cuánto se tarda?|How long does it take?|Combien de temps ?', timeSrc:'Cifras aproximadas: varían mucho según cuánto explores. Basadas en estimaciones publicadas por guías de la comunidad.|Rough figures: they vary a lot with how much you explore. Based on estimates published by community guides.|Chiffres approximatifs : ils varient selon votre exploration. D\'après les estimations de guides de la communauté.',
  hRoute:'Ruta recomendada|Recommended route|Itinéraire conseillé', hFaq:'Preguntas frecuentes|FAQ|Questions fréquentes',
  note:'Guía de fans no oficial. Rockstar Games no publica la lista del 100% fuera del juego: los requisitos y sus pesos salen del menú del propio juego (Mapa › Progreso › Estadísticas › 100%) y los hemos contrastado con varias guías de la comunidad. Si una actualización del juego cambia alguna cifra, la corregiremos. Grand Theft Auto VI es una marca de Take-Two Interactive.|Unofficial fan guide. Rockstar Games does not publish the 100% list outside the game: the requirements and weights come from the in-game menu (Map › Progress › Stats › 100% Completion) and were cross-checked against several community guides. If a game update changes a number, we will fix it. Grand Theft Auto VI is a trademark of Take-Two Interactive.|Guide de fans non officiel. Rockstar Games ne publie pas la liste du 100 % hors du jeu : les conditions et leurs poids viennent du menu du jeu (Carte › Progression › Statistiques › 100 %) et ont été recoupés avec plusieurs guides de la communauté. Si une mise à jour change un chiffre, nous le corrigerons. Grand Theft Auto VI est une marque de Take-Two Interactive.'
@@ -223,7 +200,7 @@ const G={
 /* id, grupo, peso %, objetivo, total, tipo ('b' = sí/no, '$' = dinero), nombre, consejo, categorías del mapa, aviso */
 const R=[
  {id:'story',g:'s',w:50,t:6,k:'ch',n:'Terminar la historia principal|Finish the main story|Terminer l\'histoire principale',d:'Vale la mitad del 100%. La lista completa del 100% no aparece en el menú hasta que ves los créditos, pero todo lo que hagas antes ya cuenta.|Worth half of the 100%. The full checklist only shows up in the menu after the credits, but everything you do before already counts.|Vaut la moitié du 100 %. La liste complète n\'apparaît qu\'après le générique, mais tout ce que vous faites avant compte déjà.'},
- {id:'tasks',g:'s',w:6,t:100,n:'Tareas opcionales|Optional tasks|Tâches optionnelles',d:'Misiones secundarias y encargos marcados en el mapa. Si te saltas alguna durante la historia, hay de sobra para compensarla.|Side missions and jobs marked on the map. If you miss one during the story there are plenty more to make up for it.|Missions secondaires et contrats indiqués sur la carte. Si vous en ratez une pendant l\'histoire, il y en a assez pour compenser.',warn:'Algunas solo están disponibles durante ciertos capítulos.|Some are only available during certain chapters.|Certaines ne sont disponibles que pendant certains chapitres.'},
+ {id:'tasks',g:'s',w:6,t:100,sf:1,n:'Tareas opcionales|Optional tasks|Tâches optionnelles',d:'Misiones secundarias y encargos marcados en el mapa. Si te saltas alguna durante la historia, hay de sobra para compensarla.|Side missions and jobs marked on the map. If you miss one during the story there are plenty more to make up for it.|Missions secondaires et contrats indiqués sur la carte. Si vous en ratez une pendant l\'histoire, il y en a assez pour compenser.',warn:'Algunas solo están disponibles durante ciertos capítulos.|Some are only available during certain chapters.|Certaines ne sont disponibles que pendant certains chapitres.'},
  {id:'gangs',g:'s',w:3,t:39,tot:39,n:'Operaciones de bandas|Gang Operations|Opérations de gangs',d:'Hay que limpiar las 39 y llevarse todos los objetos de valor clave de cada zona.|All 39 must be cleared, taking every key valuable from each site.|Les 39 doivent être nettoyées en prenant tous les objets de valeur clés de chaque site.',m:['illegal_ops','ff_kitty']},
  {id:'banks',L:'banks',g:'s',w:2,t:22,tot:22,n:'Golpes a bancos|Bank Jobs|Braquages de banques',d:'Se desbloquean en el capítulo 3. Hay que completar los 22.|They unlock in chapter 3. All 22 are needed.|Débloqués au chapitre 3. Il faut les 22.',m:['native_region_banks']},
  {id:'payday',L:'payday',g:'s',w:2,t:7,tot:7,n:'Préstamos rápidos|Payday Loan jobs|Prêts sur salaire',d:'Se desbloquean en el capítulo 3. Hay que hacer los 7.|They unlock in chapter 3. All 7 are needed.|Débloqués au chapitre 3. Il faut les 7.',m:['native_region_payday_loans']},
@@ -331,9 +308,9 @@ function itemHTML(r){
   const step=r.k==='$'?10000:1, hasSub=r.k==='ch'||r.cards||r.L;
   const ctr=(r.k==='b'||r.k==='ch')?(r.k==='ch'?`<div class="ctr"><span>${c} / ${CH.length} ${esc(L(T.chap)).toLowerCase()}</span></div>`:''):`<div class="ctr"><button data-a="-" aria-label="−">−</button><input type="number" inputmode="numeric" min="0" ${max?`max="${max}"`:''} step="${step}" value="${c}" aria-label="${esc(L(r.n))}"><button data-a="+" aria-label="+">+</button><span>/ ${esc(fmt(r.t,r))}${r.tot&&r.tot!==r.t?` <small>(${esc(L(T.of))} ${r.tot})</small>`:''}</span></div>`;
   const open=OPEN.has(r.id);
-  const links=(hasSub?`<button class="exp" aria-expanded="${open}">${open?'▴':'▾'} ${esc(L(r.k==='ch'?T.chap:T.list))}</button>`:'')+(r.m?`<a href="mapa.html?cats=${encodeURIComponent(r.m.join(','))}">${esc(L(T.map))}</a>`:'')+(r.arms?`<a href="armas.html">${esc(L(T.weap))}</a>`:'')+`<button class="exp shotb" data-shot title="${esc(L(T.shotAdd))}" aria-label="${esc(L(T.shotAdd))}">📷</button>`;
+  const links=(hasSub?`<button class="exp" aria-expanded="${open}">${open?'▴':'▾'} ${esc(L(r.k==='ch'?T.chap:T.list))}</button>`:'')+(r.m?`<a href="mapa.html?cats=${encodeURIComponent(r.m.join(','))}">${esc(L(T.map))}</a>`:'')+(r.arms?`<a href="armas.html">${esc(L(T.weap))}</a>`:'')+(r.sf?`<a href="extranos.html">🎭 ${esc(L(T.sfLink))}</a>`:'')+ESShots.button(r.id);
   return `<div class="it${d?' done':''}" data-id="${r.id}"><button class="chk" aria-pressed="${d}" aria-label="${esc(L(r.n))}">${d?'✓':''}</button>
-   <div><h4>${esc(L(r.n))} <span class="w">${r.w}%</span></h4>${r.d?`<p>${esc(L(r.d))}</p>`:''}${r.warn?`<div class="warn">⚠ ${esc(L(r.warn))}</div>`:''}${COV[r.id]?`<figure class="cover" data-cov="${r.id}"><img alt="${esc(L(r.n))}"><figcaption>📷 ${esc(L(T.by))} ${esc(COV[r.id].nick)}</figcaption></figure>`:''}${r.k==='b'?'':`<span class="pb"><b style="width:${(frac(r)*100).toFixed(1)}%"></b></span>`}${links?`<div class="links">${links}</div>`:''}<div class="shots" data-r="${r.id}"></div></div>${ctr}${hasSub?`<div class="subx"${open?'':' hidden'}>${open?subHTML(r):''}</div>`:''}</div>`;
+   <div><h4>${esc(L(r.n))} <span class="w">${r.w}%</span></h4>${r.d?`<p>${esc(L(r.d))}</p>`:''}${r.warn?`<div class="warn">⚠ ${esc(L(r.warn))}</div>`:''}${ESShots.cover(r.id,L(r.n))}${r.k==='b'?'':`<span class="pb"><b style="width:${(frac(r)*100).toFixed(1)}%"></b></span>`}${links?`<div class="links">${links}</div>`:''}${ESShots.thumbs(r.id)}</div>${ctr}${hasSub?`<div class="subx"${open?'':' hidden'}>${open?subHTML(r):''}</div>`:''}</div>`;
 }
 function refresh(r,keep){
   const el=document.querySelector(`.it[data-id="${r.id}"]`);
@@ -354,8 +331,8 @@ function bind(el){
   const inp=el.querySelector('.ctr input');
   if(inp){ inp.onchange=()=>setVal(r,inp.value); inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur(); };
     el.querySelectorAll('.ctr button').forEach(b=>b.onclick=()=>setVal(r,cur(r)+(b.dataset.a==='+'?1:-1)*(r.k==='$'?10000:1))); }
-  el.querySelector('[data-shot]').onclick=()=>pickShot(r); fillShots(r.id); fillCover(r.id);
-  const ex=el.querySelector('.exp:not(.shotb)');
+  ESShots.bind(el);
+  const ex=el.querySelector('.exp');
   if(ex) ex.onclick=()=>{ OPEN.has(r.id)?OPEN.delete(r.id):OPEN.add(r.id); refresh(r,isDone(r)); };
   const sub=el.querySelector('.subx'); if(!sub||sub.hidden) return;
   sub.querySelectorAll('input[data-ch]').forEach(c=>c.onchange=()=>{ const was=isDone(r), before=totals().game; if(c.checked) S['ch'+c.dataset.ch]=1; else delete S['ch'+c.dataset.ch]; save(); refresh(r,was); after(r,was,before); });
@@ -384,89 +361,6 @@ function cloudUI(st){
   box.innerHTML=`<span class="dot ${cls}"></span><span>${esc(msg)} · ${esc(sy.email)}</span><button class="btn" id="cOut">${esc(L(T.cOut))}</button>`;
   document.getElementById('cOut').onclick=()=>{ sy.logout(); };
 }
-/* ---------- capturas privadas ---------- */
-const SHK='es1000ton-shots', MAXSH=4; let SH=[]; const loadSH=()=>{ try{ SH=JSON.parse(localStorage.getItem(SHK)||'[]')||[]; }catch(e){ SH=[]; } }; loadSH();
-const saveSH=()=>{ try{ localStorage.setItem(SHK,JSON.stringify(SH)); }catch(e){} if(window.ES1000Sync) ES1000Sync.touch(); };
-let dbp=null; const db=()=>dbp||(dbp=new Promise((ok,ko)=>{ const q=indexedDB.open('es1000ton-shots',1); q.onupgradeneeded=()=>q.result.createObjectStore('img'); q.onsuccess=()=>ok(q.result); q.onerror=()=>ko(q.error); }));
-const idb=(mode,fn)=>db().then(d=>new Promise((ok,ko)=>{ const tx=d.transaction('img',mode); const q=fn(tx.objectStore('img')); tx.oncomplete=()=>ok(q&&q.result); tx.onerror=()=>ko(tx.error); }));
-const idbPut=(id,b)=>idb('readwrite',st=>st.put(b,id)), idbGet=id=>idb('readonly',st=>st.get(id)), idbDel=id=>idb('readwrite',st=>st.delete(id));
-const URLS=new Map();
-async function shotURL(x){
-  if(URLS.has(x.id)) return URLS.get(x.id);
-  let b=await idbGet(x.id).catch(()=>null);
-  if(!b&&x.c&&window.ES1000Sync&&ES1000Sync.signedIn){ b=await ES1000Sync.stGet(x.c).catch(()=>null); if(b) idbPut(x.id,b).catch(()=>{}); }
-  if(!b) return null; const u=URL.createObjectURL(b); URLS.set(x.id,u); return u;
-}
-async function fillShots(rid){
-  const box=document.querySelector(`.shots[data-r="${rid}"]`); if(!box) return;
-  const list=SH.filter(x=>x.r===rid); box.innerHTML=list.map(x=>`<button data-sid="${esc(x.id)}" aria-label="📷"><img alt="">${x.c?'<span class="cl">☁</span>':''}${x.w?'<span class="of">⭐</span>':''}</button>`).join('');
-  for(const x of list){ const btn=box.querySelector(`[data-sid="${x.id}"]`); if(!btn) continue; btn.onclick=()=>viewShot(x); const u=await shotURL(x); if(u) btn.querySelector('img').src=u; else btn.querySelector('img').alt='☁'; }
-}
-function compress(file){ return new Promise((ok,ko)=>{ const img=new Image(), u=URL.createObjectURL(file); img.onload=()=>{ const k=Math.min(1,1920/Math.max(img.naturalWidth,img.naturalHeight)); const c=document.createElement('canvas'); c.width=Math.round(img.naturalWidth*k); c.height=Math.round(img.naturalHeight*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u); const tryQ=q=>c.toBlob(b=>{ if(!b) return ko(new Error('blob')); if(b.size>2.8e6&&q>0.5) return tryQ(q-0.15); ok(b); },'image/webp',q); tryQ(0.82); }; img.onerror=()=>{ URL.revokeObjectURL(u); ko(new Error('img')); }; img.src=u; }); }
-let shotFor=null;
-function pickShot(r){ if(SH.filter(x=>x.r===r.id).length>=MAXSH) return toast(L(T.shotMax)); shotFor=r; const i=document.getElementById('shotIn'); i.value=''; i.click(); }
-document.getElementById('shotIn').onchange=async e=>{
-  const f=e.target.files&&e.target.files[0], r=shotFor; if(!f||!r) return;
-  let b; try{ b=await compress(f); }catch(err){ return toast(L(T.shotBad)); }
-  const d=document.getElementById('upDlg'), si=window.ES1000Sync&&ES1000Sync.signedIn, pu=URL.createObjectURL(b);
-  upT.textContent=L(T.upT)+' · '+L(r.n); upImg.src=pu; upOfferL.textContent=L(T.upOffer); upOffer.checked=false; upOffer.disabled=!si;
-  let nk=''; try{ nk=localStorage.getItem('es1000ton-nick')||''; nk=nk.replace(/^"|"$/g,''); }catch(_){}
-  upNick.value=nk; upNick.placeholder=L(T.upNick); upNick.hidden=true; upHint.textContent=si?L(T.upPriv):L(T.upNeed)+' '+L(T.upPriv);
-  upOffer.onchange=()=>{ upNick.hidden=!upOffer.checked; if(upOffer.checked) upNick.focus(); };
-  upC.textContent=L(T.cancel); upGo.textContent=L(T.save);
-  upC.onclick=()=>{ URL.revokeObjectURL(pu); d.close(); };
-  upGo.onclick=async()=>{
-    const offer=upOffer.checked&&si, nick=(upNick.value.trim()||'Anónimo').slice(0,30);
-    if(offer) try{ localStorage.setItem('es1000ton-nick',JSON.stringify(nick)); }catch(_){}
-    URL.revokeObjectURL(pu); d.close();
-    const x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),r:r.id,t:Date.now(),c:null};
-    await idbPut(x.id,b).catch(()=>{}); SH.push(x); saveSH(); fillShots(r.id);
-    const up=await upShot(x,b);
-    if(offer&&up){ try{ await ES1000Sync.req('/rest/v1/capturas_web',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({path:x.c,req:r.id,nick})}); x.w=1; saveSH(); fillShots(r.id); toast(L(T.offerOk)); }catch(err){ toast(L(T.offerErr)); } }
-    else toast(L(T.shotOk)+' · '+(up?L(T.shotCloud):L(T.shotLocal)));
-  };
-  d.showModal();
-};
-async function upShot(x,b){
-  if(!window.ES1000Sync||!ES1000Sync.signedIn||x.c) return !!x.c;
-  try{ b=b||await idbGet(x.id); if(!b) return false; x.c=await ES1000Sync.stUp(x.r+'/'+x.id+'.webp',b); saveSH(); fillShots(x.r); return true; }catch(e){ return false; }
-}
-let upBusy=false; async function upPending(){ if(upBusy) return; upBusy=true; for(const x of SH.filter(x=>!x.c)) await upShot(x); upBusy=false; }
-async function viewShot(x){
-  const d=document.getElementById('shotDlg'); const u=await shotURL(x);
-  shotImg.src=u||''; shotImg.hidden=!u; const rq=R.find(r=>r.id===x.r);
-  shotInfo.textContent=(rq?L(rq.n)+' · ':'')+new Date(x.t).toLocaleString(loc())+' · '+(x.c?L(T.shotCloud):L(T.shotLocal))+(u?'':' — '+L(T.shotGone));
-  shotDel.onclick=async()=>{ if(!confirm(L(T.shotDelQ))) return; SH=SH.filter(y=>y.id!==x.id); saveSH(); idbDel(x.id).catch(()=>{}); if(x.c&&window.ES1000Sync){ ES1000Sync.stDel(x.c); if(x.w) ES1000Sync.req('/rest/v1/capturas_web?path=eq.'+encodeURIComponent(x.c),{method:'DELETE'}).catch(()=>{}); } if(URLS.has(x.id)){ URL.revokeObjectURL(URLS.get(x.id)); URLS.delete(x.id); } d.close(); fillShots(x.r); };
-  shotClose.onclick=()=>d.close(); d.onclick=e=>{ if(e.target===d) d.close(); };
-  d.showModal();
-}
-/* ---------- imágenes de sección aprobadas + panel de admin ---------- */
-let COV={}; const COVU=new Map();
-async function loadCovers(){
-  if(!window.ES1000Sync) return;
-  try{ const rows=await ES1000Sync.any('/rest/v1/capturas_web?select=path,req,nick,created_at&status=eq.approved&order=created_at.desc');
-    const m={}; (rows||[]).forEach(w=>{ if(!m[w.req]) m[w.req]=w; }); COV=m; renderList(); }catch(e){}
-}
-async function fillCover(rid){
-  const fig=document.querySelector(`[data-cov="${rid}"]`), w=COV[rid]; if(!fig||!w) return;
-  let u=COVU.get(w.path); if(!u){ try{ const b=await ES1000Sync.stAny(w.path); u=URL.createObjectURL(b); COVU.set(w.path,u); }catch(e){ fig.remove(); return; } }
-  fig.querySelector('img').src=u; fig.onclick=()=>{ shotImg.src=u; shotImg.hidden=false; shotInfo.textContent=L(T.by)+' '+w.nick; shotDel.hidden=true; shotClose.onclick=()=>{ shotDlg.close(); shotDel.hidden=false; }; shotDlg.showModal(); };
-}
-let ADM=false, admTried=false;
-async function loadAdmin(){
-  const box=document.getElementById('adm'); if(!window.ES1000Sync||!ES1000Sync.signedIn){ ADM=false; box.hidden=true; return; }
-  try{ ADM=!!(await ES1000Sync.req('/rest/v1/rpc/is_admin',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})); }catch(e){ ADM=false; }
-  if(!ADM){ box.hidden=true; return; }
-  let rows=[]; try{ rows=await ES1000Sync.req('/rest/v1/capturas_web?select=id,path,req,nick,status,created_at&order=created_at.desc&limit=300')||[]; }catch(e){}
-  box.hidden=false;
-  box.innerHTML=`<h2>${esc(L(T.admH))}</h2><p class="src">${esc(L(T.admX))}</p>`+(rows.length?rows.map(w=>{ const rq=R.find(r=>r.id===w.req); return `<div class="row" data-w="${w.id}"><img alt=""><div><b>${esc(rq?L(rq.n):w.req)}</b><br><span style="color:#9aa3b2;font-size:13px">${esc(w.nick)} · ${esc(new Date(w.created_at).toLocaleString(loc()))}</span> <span class="st ${w.status}">${esc(L(T[w.status]))}</span></div><div class="b"><button class="btn pri" data-a="approved">${esc(L(T.approve))}</button><button class="btn" data-a="rejected">${esc(L(T.reject))}</button><button class="btn" data-a="dl">${esc(L(T.dl))}</button></div></div>`; }).join(''):`<p class="sub">${esc(L(T.admNone))}</p>`);
-  rows.forEach(async w=>{ const row=box.querySelector(`[data-w="${w.id}"]`); if(!row) return; let u=null;
-    try{ const b=await ES1000Sync.stGet(w.path); u=URL.createObjectURL(b); row.querySelector('img').src=u; row.querySelector('img').onclick=()=>{ shotImg.src=u; shotImg.hidden=false; shotInfo.textContent=w.nick; shotDel.hidden=true; shotClose.onclick=()=>{ shotDlg.close(); shotDel.hidden=false; }; shotDlg.showModal(); }; }catch(e){}
-    row.querySelectorAll('[data-a]').forEach(bt=>bt.onclick=async()=>{
-      if(bt.dataset.a==='dl'){ if(!u) return; const a=document.createElement('a'); a.href=u; a.download=`${w.req}-${w.nick}.webp`; a.click(); return; }
-      try{ await ES1000Sync.req('/rest/v1/capturas_web?id=eq.'+w.id,{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({status:bt.dataset.a})}); toast('✓ '+L(T[bt.dataset.a])); loadAdmin(); loadCovers(); }catch(e){ toast(L(T.cErr)); }
-    }); });
-}
 function openLogin(){
   const d=document.getElementById('lgn'); lT.textContent=L(T.lT); lX.textContent=L(T.lX); lE.placeholder=L(T.lE); lP.placeholder=L(T.lP); lGo.textContent=L(T.lGo); lC.textContent=L(T.cancel); lNew.textContent=L(T.lNew); lErr.hidden=true; lP.value='';
   lC.onclick=()=>d.close();
@@ -482,7 +376,7 @@ function dialog(title,text,area,acts){
 }
 function render(){
   document.documentElement.lang=lang; document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
-  shotPriv.textContent=L(T.shotPriv); shotDel.textContent=L(T.shotDel); shotClose.textContent=L(T.close); back.textContent=L(T.back); h1.innerHTML=L(T.h1); sub.textContent=L(T.sub); note.textContent=L(T.note);
+  shotPriv.textContent=L(T.shotPriv); back.textContent=L(T.back); h1.innerHTML=L(T.h1); sub.textContent=L(T.sub); note.textContent=L(T.note);
   hRoute.textContent=L(T.hRoute); hFaq.textContent=L(T.hFaq);
   bExp.textContent=L(T.exp); bImp.textContent=L(T.imp); bRst.textContent=L(T.rst);
   fchips.innerHTML=[['all',T.all],['pend',T.pend],['done',T.done]].map(([k,n])=>`<button data-f="${k}" aria-pressed="${filt===k}">${esc(L(n))}</button>`).join('');
@@ -499,8 +393,9 @@ bExp.onclick=()=>{ const code=btoa(unescape(encodeURIComponent(JSON.stringify({v
 bImp.onclick=()=>dialog(L(T.impT),L(T.impX),'',[[L(T.load),v=>{ try{ const o=JSON.parse(decodeURIComponent(escape(atob(v.trim())))); if(!o||typeof o.s!=='object') throw 0; const n={}; R.forEach(r=>{ if(o.s[r.id]!=null&&isFinite(+o.s[r.id])) n[r.id]=+o.s[r.id]; }); CH.forEach((_,i)=>{ if(o.s['ch'+i]) n['ch'+i]=1; }); if(Array.isArray(o.f)){ F=new Set(o.f); saveF(); } S=n; save(); render(); toast(L(T.loaded)); }catch(e){ toast(L(T.bad)); return false; } },1],[L(T.cancel)]]);
 bRst.onclick=()=>dialog(L(T.rstT),L(T.rstX),null,[[L(T.yes),()=>{ S={}; save(); render(); toast(L(T.reset)); },1],[L(T.cancel)]]);
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('leonida-lang',lang)}catch(e){} render(); });
-window.addEventListener('storage',e=>{ if(e.key===KEY){ try{S=JSON.parse(e.newValue||'{}')||{}}catch(_){S={}} render(); } if(e.key==='es1000ton-map-found'){ loadF(); render(); } if(e.key===SHK){ loadSH(); render(); } });
-if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed){ try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){S={}} loadF(); loadSH(); render(); } else cloudUI(st); if(st==='ok'){ upPending(); if(!admTried){ admTried=true; loadAdmin(); } } if(st==='off'){ admTried=false; ADM=false; document.getElementById('adm').hidden=true; } }); loadCovers(); ES1000Sync.pull(); }
+window.addEventListener('storage',e=>{ if(e.key===KEY){ try{S=JSON.parse(e.newValue||'{}')||{}}catch(_){S={}} render(); } if(e.key==='es1000ton-map-found'){ loadF(); render(); } });
+if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed){ try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){S={}} loadF(); render(); } else cloudUI(st); }); ES1000Sync.pull(); }
+ESShots.init({L,loc,toast,name:id=>{ const r=R.find(x=>x.id===id); return r?L(r.n):id; },own:id=>R.some(x=>x.id===id),refresh:()=>renderList(),admBox:document.getElementById('adm')});
 const io=new IntersectionObserver(es=>es.forEach(e=>mini.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)));
 io.observe(document.querySelector('.status'));
 render();

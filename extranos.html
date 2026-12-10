@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extraños y locos de GTA 6: todas las misiones secundarias con lista interactiva | ES-1000TON</title>
+<meta name="description" content="Todos los Extraños y locos (Strangers &amp; Freaks) de GTA VI por capítulo: misiones, quién puede hacerlas, cuáles se pierden, las 8 tramas del trofeo y una lista interactiva que guarda tu progreso.">
+<link rel="canonical" href="https://contactoes1000ton-web.github.io/es-1000ton-web/extranos.html">
+<meta property="og:title" content="Extraños y locos de GTA 6 | ES-1000TON">
+<meta property="og:description" content="Misiones secundarias de GTA VI por capítulo, con lista interactiva, progreso y el trofeo Strangers & Freaks.">
+<meta property="og:image" content="https://contactoes1000ton-web.github.io/es-1000ton-web/og.jpg">
+<meta name="theme-color" content="#050507">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#050507;color:#eef0f4;font:16px/1.6 Inter,system-ui,sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+  a{color:#ff7ab0}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .back{text-decoration:none;color:#c9d3df}
+  .lang{display:flex;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.14);border-radius:999px}
+  .lang button{border:0;background:transparent;color:#c9d3df;font:600 12px Inter,system-ui,sans-serif;padding:5px 10px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:#fff;color:#000}
+  h1{font-size:clamp(1.9rem,5vw,3rem);margin:0 0 6px;letter-spacing:-.01em;line-height:1.15}
+  h1 em{font-style:normal;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:1.35rem;margin:38px 0 12px}
+  .sub{color:#9aa3b2;margin:0 0 22px;max-width:780px}
+  .small{color:#8f98a6;font-size:13px}
+  .panel{border:1px solid rgba(255,255,255,.1);border-radius:20px;background:rgba(255,255,255,.03);padding:22px}
+  .status{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+  .ring{--p:0;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff3d8b 0, #ff9a3d calc(var(--p)*0.5%), #ffd36b calc(var(--p)*1%), rgba(255,255,255,.08) 0)}
+  .ring div{width:118px;height:118px;border-radius:50%;background:#0c0c10;display:grid;place-items:center;text-align:center}
+  .ring b{font-size:2.1rem;line-height:1}
+  .ring small{display:block;color:#9aa3b2;font-size:11px;margin-top:4px;letter-spacing:.04em;text-transform:uppercase}
+  .sline{display:flex;flex-wrap:wrap;gap:6px 18px;color:#c9d3df;font-size:14px;margin-bottom:10px}
+  .sline strong{color:#fff}
+  .gb{display:grid;grid-template-columns:minmax(120px,210px) 1fr 62px;gap:6px 12px;align-items:center;font-size:13.5px;color:#c9d3df}
+  .gb i,.pb{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+  .gb i b,.pb b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b);transition:width .3s}
+  .gb span:last-child{text-align:right;color:#8f98a6}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 14px}
+  .bar input[type=search]{flex:1;min-width:200px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;font:inherit}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chips button,.btn{padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#dfe5ee;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+  .chips button[aria-pressed="true"],.pri{background:linear-gradient(90deg,#ff3d8b,#ff9a3d)!important;border-color:transparent!important;color:#1a0710!important}
+  .grp{margin-top:26px}
+  .grp h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:1.1rem;margin:0 0 10px}
+  .grp h3 span{color:#8f98a6;font-size:13px;font-weight:600}
+  .card{border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(255,255,255,.025);padding:16px;margin-bottom:10px}
+  .card.done{border-color:rgba(255,211,107,.35);background:rgba(255,211,107,.05)}
+  .card h4{margin:0;font-size:1.08rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#c9d3df;white-space:nowrap}
+  .tag.y{background:rgba(74,222,128,.14);color:#86efac}.tag.n{background:rgba(255,255,255,.06);color:#8f98a6}.tag.q{background:rgba(251,191,36,.12);color:#fcd34d}
+  .tag.tr{background:rgba(255,211,107,.12);color:#ffd36b}.tag.miss{background:rgba(248,113,113,.12);color:#fca5a5}.tag.map{background:rgba(248,113,113,.12);color:#fca5a5}
+  .card p{margin:6px 0 0;color:#aab3c0;font-size:14px}
+  .card .pb{margin-top:10px}
+  .ms{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+  .ms label{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.025);cursor:pointer;font-size:14px}
+  .ms label.f{color:#7d8695}
+  .ms label.f .mn{text-decoration:line-through}
+  .ms input{accent-color:#ff9a3d;width:17px;height:17px;flex:none;margin:0;cursor:pointer}
+  .ms .mn{flex:1;min-width:0}
+  .ms .nt{display:flex;gap:4px;flex-wrap:wrap}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .links a{font:700 12.5px Inter,system-ui,sans-serif;text-decoration:none;padding:5px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);color:#fff}
+  .hint{font-size:12.5px;color:#9aa3b2}
+  .trs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .trs div{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);font-size:14px;color:#c9d3df}
+  .trs div.ok{border-color:rgba(255,211,107,.4);background:rgba(255,211,107,.06)}
+  .trs b{display:block;color:#fff}
+  .faq details{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 16px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+  .faq summary{cursor:pointer;font-weight:700}
+  .faq p{color:#aab3c0;margin:8px 0 0}
+  .audit{margin-top:30px;border:1px dashed rgba(248,113,113,.4);border-radius:16px;padding:16px}
+  .audit li{margin-bottom:4px;color:#c9d3df;font-size:14px}
+  .note{margin-top:30px;color:#8f98a6;font-size:13px}
+  .cloud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px;color:#9aa3b2}
+  .cloud .btn{padding:6px 12px}
+  .cloud .dot{width:8px;height:8px;border-radius:50%;background:#6b7280;display:inline-block}
+  .cloud .dot.ok{background:#4ade80}.cloud .dot.busy{background:#fbbf24}.cloud .dot.err{background:#f87171}
+  .mini{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px max(16px,calc(50% - 520px));background:rgba(10,10,14,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;transform:translateY(-110%);transition:transform .25s}
+  .mini.on{transform:none}
+  .mini b{font-size:1.05rem;min-width:52px}
+  .mini i{flex:1;display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+  .mini i b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b)}
+  .mini span{color:#9aa3b2;white-space:nowrap}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+  .toast.on{opacity:1}
+  dialog#lgn{border:1px solid rgba(255,255,255,.16);border-radius:18px;background:#0e0e13;color:#eef0f4;max-width:min(460px,94vw);padding:22px}
+  dialog#lgn::backdrop{background:rgba(0,0,0,.7)}
+  dialog#lgn input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;font:inherit;margin:6px 0}
+  @media (max-width:640px){ .status{grid-template-columns:1fr;justify-items:center} .gb{grid-template-columns:120px 1fr 54px} }
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="index.html" id="back"></a><div class="lang" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div></div>
+<h1 id="h1"></h1>
+<p class="sub" id="sub"></p>
+
+<section class="panel status" aria-live="polite">
+  <div class="ring" id="ring"><div><span><b id="pct">0%</b><small id="pctl"></small></span></div></div>
+  <div>
+    <div class="sline" id="sline"></div>
+    <div class="gb" id="gbars"></div>
+    <div class="cloud" id="cloud"></div>
+  </div>
+</section>
+
+<div class="bar">
+  <input type="search" id="q" autocomplete="off">
+  <div class="chips" id="fchips"></div>
+</div>
+
+<div id="list"></div>
+
+<h2 id="hTr"></h2>
+<div class="trs" id="trs"></div>
+
+<h2 id="hFaq"></h2>
+<div class="faq" id="faq"></div>
+
+<section class="audit" id="audit" hidden></section>
+<section id="adm" hidden></section>
+
+<p class="note" id="note"></p>
+</main>
+
+<dialog id="lgn"><h3 id="lT" style="margin-top:0"></h3><p id="lX" style="color:#aab3c0;font-size:14px"></p><form id="lF"><input type="email" id="lE" autocomplete="email" required><input type="password" id="lP" autocomplete="current-password" required><p id="lErr" style="color:#f87171;font-size:13px;margin:4px 0" hidden></p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><a id="lNew" href="mapa.html" style="margin-right:auto;font-size:13px;align-self:center"></a><button type="button" class="btn" id="lC"></button><button class="btn pri" id="lGo"></button></div></form></dialog>
+<div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
+<div class="toast" id="toast"></div>
+<script src="sync.js"></script>
+<script src="capturas.js"></script>
+<script>
+let lang='es'; try{lang=localStorage.getItem('leonida-lang')||''}catch(e){} if(!['es','en','fr'].includes(lang)) lang=(navigator.language||'es').slice(0,2); if(!['es','en','fr'].includes(lang)) lang='es';
+const L=s=>{ const a=String(s).split('|'); return a[{es:0,en:1,fr:2}[lang]]||a[0]; };
+const KEY='es1000ton-sf';
+const T={
+ back:'← Volver a ES-1000TON|← Back to ES-1000TON|← Retour à ES-1000TON',
+ h1:'Extraños y locos de <em>GTA 6</em>|<em>GTA 6</em> Strangers &amp; Freaks|Étrangers et fêlés de <em>GTA 6</em>',
+ sub:'Todas las tramas de misiones secundarias de Leonida por capítulo: quién las da, dónde empiezan, quién puede jugarlas, cuáles se pierden y cuáles cuentan para el trofeo. Marca cada misión: tu avance se guarda.|Every side-mission strand in Leonida by chapter: who gives it, where it starts, who can play it, which ones are missable and which count for the trophy. Tick each mission: your progress is saved.|Toutes les séries de missions secondaires de Leonida par chapitre : qui les donne, où elles commencent, qui peut les jouer, lesquelles se ratent et lesquelles comptent pour le trophée. Cochez chaque mission : votre progression est enregistrée.',
+ pctl:'misiones hechas|missions done|missions faites', strands:'Tramas completadas|Strands completed|Séries terminées', sfT:'Trofeo «Strangers & Freaks»|“Strangers & Freaks” trophy|Trophée « Strangers & Freaks »', own:'Trofeos de personaje|Character trophies|Trophées de personnage',
+ search:'Buscar personaje o misión…|Search character or mission…|Rechercher un personnage ou une mission…',
+ all:'Todos|All|Tous', pend:'Pendientes|Pending|À faire', done:'Completados|Completed|Terminés', cnt:'★ Cuentan para el trofeo|★ Count for the trophy|★ Comptent pour le trophée', missF:'⚠ Con misiones perdibles|⚠ With missable missions|⚠ Avec missions ratables',
+ yes:'✓ Cuenta para el trofeo|✓ Counts for the trophy|✓ Compte pour le trophée', no:'No cuenta para el trofeo|Does not count|Ne compte pas', q:'? Sin confirmar|? Unconfirmed|? Non confirmé',
+ J:'Solo Jason|Jason only|Jason seulement', Lu:'Solo Lucia|Lucia only|Lucia seulement', both:'Jason y Lucia juntos|Jason and Lucia together|Jason et Lucia ensemble', miss:'Perdible|Missable|Ratable', night:'De noche|At night|De nuit', solo:'En solitario|Alone|En solo', skip:'Opcional|Skippable|Facultative', ch:'Cap.|Ch.|Chap.', ue:'Solo Ultimate Edition|Ultimate Edition only|Ultimate Edition uniquement',
+ map:'📍 Ver en el mapa|📍 Show on the map|📍 Voir sur la carte', noMap:'⚠ Falta en el mapa|⚠ Missing on the map|⚠ Absent de la carte', helpMap:'¿Sabes dónde empieza? Ofrécenos una captura con el 📷 y lo añadiremos al mapa.|Know where it starts? Offer us a screenshot with 📷 and we will add it to the map.|Vous savez où ça commence ? Proposez-nous une capture avec 📷 et nous l\'ajouterons à la carte.',
+ G0:'Cualquier capítulo|Any chapter|N\'importe quel chapitre', G1:'Capítulo 1|Chapter 1|Chapitre 1', G2:'Capítulo 2|Chapter 2|Chapitre 2', G3:'Capítulo 3|Chapter 3|Chapitre 3', G4:'Capítulo 4|Chapter 4|Chapitre 4', G9:'Tramas secretas (sin marcador)|Secret strands (no marker)|Séries secrètes (sans marqueur)',
+ hTr:'Trofeos de las misiones secundarias|Side-mission trophies|Trophées des missions secondaires', hFaq:'Preguntas frecuentes|FAQ|Questions fréquentes',
+ sfDesc:'Completa 8 tramas de extraños. Solo cuentan estas 8: Dr. Merle, Freddie, Kirk, Kyle, Alvan, Yago, Papa Audacity y Pilot Pete.|Finish 8 stranger strands. Only these 8 count: Dr. Merle, Freddie, Kirk, Kyle, Alvan, Yago, Papa Audacity and Pilot Pete.|Terminez 8 séries d\'étrangers. Seules ces 8 comptent : Dr. Merle, Freddie, Kirk, Kyle, Alvan, Yago, Papa Audacity et Pilot Pete.',
+ trophy:'🏆 Trofeo|🏆 Trophy|🏆 Trophée', unlocked:'¡Trofeo desbloqueado!|Trophy unlocked!|Trophée débloqué !',
+ audH:'🛡 Revisión del mapa (solo admins)|🛡 Map review (admins only)|🛡 Vérification de la carte (admins)', audX:'Tramas cuyo punto de inicio aún no está en el mapa:|Strands whose starting point is not on the map yet:|Séries dont le point de départ n\'est pas encore sur la carte :',
+ note:'Guía de fans no oficial. Rockstar Games no publica la lista de misiones secundarias fuera del juego: los nombres de las misiones salen del propio juego (están en inglés, como en el menú) y hemos contrastado cada trama con varias guías de la comunidad. Ninguna guía puede comprobar desde fuera qué tramas cuentan para el trofeo; las marcadas «sin confirmar» pueden cambiar. Grand Theft Auto VI es una marca de Take-Two Interactive.|Unofficial fan guide. Rockstar Games does not publish the side-mission list outside the game: mission names come from the game itself and each strand was cross-checked against several community guides. No guide can verify from outside which strands count for the trophy; those marked “unconfirmed” may change. Grand Theft Auto VI is a trademark of Take-Two Interactive.|Guide de fans non officiel. Rockstar Games ne publie pas la liste des missions secondaires hors du jeu : les noms viennent du jeu (en anglais, comme dans le menu) et chaque série a été recoupée avec plusieurs guides de la communauté. Les séries « non confirmées » peuvent changer. Grand Theft Auto VI est une marque de Take-Two Interactive.',
+ cIn:'☁ Sincronizar|☁ Sync|☁ Synchroniser', cOff:'Guarda tu progreso en tu cuenta y úsalo en el móvil y en el ordenador.|Save your progress to your account and use it on phone and computer.|Enregistrez votre progression sur votre compte.', cOk:'Sincronizado|Synced|Synchronisé', cBusy:'Sincronizando…|Syncing…|Synchronisation…', cErr:'No se pudo sincronizar. Se guarda en este navegador.|Could not sync. Saved in this browser.|Synchronisation impossible.', cNoTable:'La sincronización no está activa en el servidor.|Sync is not enabled on the server.|Synchronisation non activée.', cOut:'Salir|Sign out|Déconnexion',
+ lT:'Entra con tu cuenta|Sign in|Connexion', lX:'Es la misma cuenta del mapa y de la Guía 100%.|It is the same account as the map and the 100% guide.|C\'est le même compte que la carte et le guide 100 %.', lE:'Correo|Email|E-mail', lP:'Contraseña|Password|Mot de passe', lGo:'Entrar|Sign in|Se connecter', lNew:'¿No tienes cuenta? Créala en el mapa (👤)|No account? Create one on the map (👤)|Pas de compte ? Créez-le sur la carte (👤)', lBad:'Correo o contraseña incorrectos|Wrong email or password|E-mail ou mot de passe incorrect', welcome:'☁ Progreso sincronizado|☁ Progress synced|☁ Progression synchronisée', cancel:'Cancelar|Cancel|Annuler', none:'Nada que mostrar con este filtro.|Nothing to show with this filter.|Rien à afficher avec ce filtre.'
+};
+/* c: 'y' cuenta para el trofeo S&F, 'n' no, 'q' sin confirmar · m: misiones [nombre, notas] · notas: J L both miss night solo skip ue chN */
+const SF=[
+ {id:'merle',g:0,n:'Dr. Merle (No Flushers)',c:'y',pin:'ff:random-event-137',s:'Escanea el código QR de un aseo público en Corsair Key y acude a la cita en Frank\'s Waffles (Tequesta). Sube tu resistencia máxima.|Scan the QR code in a public toilet block on Corsair Key and go to the meeting at Frank\'s Waffles (Tequesta). Raises your max stamina.|Scannez le QR code d\'un bloc sanitaire de Corsair Key puis allez au rendez-vous chez Frank\'s Waffles (Tequesta). Augmente l\'endurance max.',m:[['The Final Flush']]},
+ {id:'freddie',g:0,n:'Freddie',c:'y',pin:'native_freddie_bunker_door',s:'Cuélate una vez en su recinto, al norte del lago Leonida; más tarde te escribe para que pongas a prueba sus defensas.|Break into his compound north of Lake Leonida once; later he texts you to test his defences.|Infiltrez une fois son domaine au nord du lac Leonida ; plus tard il vous écrit pour tester ses défenses.',m:[['Retest Freddie\'s Defenses']]},
+ {id:'dodos',g:0,n:'Dodos Rising',c:'q',pin:'ff:random-event-166',s:'Deja tus datos a los activistas que protestan contra el maltrato animal.|Give your details to the animal-rights protesters.|Laissez vos coordonnées aux manifestants pour les animaux.',m:[['Bring Out the Chimp'],['Sisters of the Sea'],['Twin Flames',['L']],['Dodo, Rise!',['L']]]},
+ {id:'scarlet',g:0,n:'Scarlet Sun',c:'q',pin:'ff:random-event-315',s:'Una médium en la carretera principal que cruza Grayson.|A psychic on the main road through Grayson.|Une voyante sur la route principale de Grayson.',m:[['Scarlet Sun']]},
+
+ {id:'shirley',g:1,n:'Shirley',c:'n',pin:'ff:random-event-075',s:'La vecina de Jason en Key Lento. Sus dos encargos desaparecen al empezar la misión «Tourist Trap».|Jason\'s neighbour in Key Lento. Both errands disappear when the mission “Tourist Trap” starts.|La voisine de Jason à Key Lento. Ses deux services disparaissent au début de « Tourist Trap ».',m:[['Get Shirley\'s Rum',['miss']],['Steal the Scooter',['miss']]]},
+ {id:'kenton',g:1,n:'Kenton',c:'q',tr:'This Was No Boat Accident',pin:'native_activity_location_9dbbd941',s:'Tienda de buceo de Key Lento; se abre durante «Island Dreams». Explora los puntos de buceo de tres en tres.|Dive shop in Key Lento; opens during “Island Dreams”. Explore the dive sites three at a time.|Boutique de plongée de Key Lento ; s\'ouvre pendant « Island Dreams ». Explorez les sites trois par trois.',m:[['Search the Dive Sites'],['Check in with Kenton',['J']],['Maritime Dispute',['J','ch3']]]},
+ {id:'cal',g:1,n:'Cal Hampton',c:'n',s:'Una apuesta de pesca: atrapa un pez loro más grande que el suyo.|A fishing bet: catch a bigger parrotfish than his.|Un pari de pêche : attrapez un poisson-perroquet plus gros que le sien.',m:[['Catch a Bigger Fish']]},
+ {id:'kirk',g:1,n:'Kirk (Skunk Ape)',c:'y',pin:'ff:random-event-017',cats:'native_skunk_ape_mystery',s:'Responde al folleto de Kirk y sal a buscar al Skunk Ape. La última misión no se puede terminar antes del capítulo 2.|Answer Kirk\'s flyer and go looking for the Skunk Ape. The last mission cannot be finished before chapter 2.|Répondez au flyer de Kirk et partez à la recherche du Skunk Ape. La dernière mission ne se termine pas avant le chapitre 2.',m:[['Skunk Apeology 101',['night']],['Search for Tree Effigies'],['Advanced Skunk Apeonomics',['night','ch2']]]},
+
+ {id:'kyle',g:2,n:'Kyle',c:'y',pin:'ff:random-event-105',s:'El anuncio «Pilot Wanted» en la recepción del Starlet Motel te lleva a McKittrick Farm, cerca de Ambrosia.|The “Pilot Wanted” flyer at the Starlet Motel reception sends you to McKittrick Farm near Ambrosia.|L\'annonce « Pilot Wanted » à l\'accueil du Starlet Motel mène à McKittrick Farm, près d\'Ambrosia.',m:[['McKittrick Farm'],['Collect Chemicals for Kyle'],['Buddy?',['ch3']]]},
+ {id:'alvan',g:2,n:'Alvan West',c:'y',s:'Carteles de personas desaparecidas en la recepción del Starlet Motel (Port Gellhorn). Ojo: si vas solo en la segunda misión, te secuestran.|Missing-person posters at the Starlet Motel reception (Port Gellhorn). Careful: going alone in the second mission gets you abducted.|Avis de disparition à l\'accueil du Starlet Motel (Port Gellhorn). Attention : seul dans la deuxième mission, vous êtes enlevé.',m:[['Gellhorn\'s Missing Tourists'],['Missing Person']]},
+ {id:'moses',g:2,n:'Moses',c:'n',pin:'native_activity_location_505c423a',s:'Su taller en Port Gellhorn: róbale seis coches por encargo.|His shop in Port Gellhorn: steal six cars to order.|Son garage de Port Gellhorn : volez six voitures sur commande.',m:[['Steal Vehicles for Moses'],['Collect Moses\' Gift']]},
+ {id:'bret',g:2,n:'Bret Vogel',c:'q',tr:'Fair Game',cats:'ff_hunt',s:'Contacta con Jason; su tienda es Killtelligence Provisions, cerca de Mount Kalaga. Los animales deben llegar en buen estado.|He contacts Jason; his shop is Killtelligence Provisions near Mount Kalaga. Animals must arrive in good condition.|Il contacte Jason ; sa boutique est Killtelligence Provisions près du mont Kalaga. Les animaux doivent arriver en bon état.',m:[['Veteran Hunted',['J']],['Bret\'s Target Decks',['J']]]},
+ {id:'billy',g:2,n:'Billy',c:'n',tr:'The Lone Rider',pin:'native_catalog_9c38a86b',s:'Empieza con la misión de historia «Thrillbillies» en el Thrillbilly Mud Club.|Starts with the story mission “Thrillbillies” at the Thrillbilly Mud Club.|Commence avec la mission « Thrillbillies » au Thrillbilly Mud Club.',m:[['Thrillbillies'],['Twist Wrist, Smash, Grab'],['Mall Rats',['solo','ch3']],['The Impaler'],['Hometown Heroes']]},
+ {id:'wyman',g:2,n:'Wyman',c:'q',cats:'ff_wyman',s:'Coches clásicos por encargo.|Classic cars to order.|Voitures classiques sur commande.',m:[['Find Cars for Wyman',['ue']]]},
+
+ {id:'yago',g:3,n:'Yago',c:'y',s:'Carreras callejeras que empiezan en Salton.|Street races that start in Salton.|Courses de rue qui commencent à Salton.',m:[['Join a Street Race'],['Bumper to Bumper',['J']],['Race Against Yago',['miss']],['Brother to Brother',['J']]]},
+ {id:'andy',g:3,n:'Andy (Cellerica)',c:'n',tr:'Road to Rehabilitation',s:'El campus de Cellerica en Belville. Todas sus misiones son solo de Lucia.|The Cellerica campus in Belville. All missions are Lucia only.|Le campus Cellerica à Belville. Toutes les missions sont pour Lucia.',m:[['Climbing the Cellerichain',['L']],['Pay the Cellerica Fee',['L']],['Peach!',['L']],['Read the Label',['L']],['Puff Puff Pass',['L']]]},
+ {id:'yasmani',g:3,n:'Yasmani',c:'n',pin:'native_activity_location_c267bc7c',s:'Los atracos de Yasmani. La primera es de la historia; tres se pueden saltar.|Yasmani\'s robbery jobs. The first is a story mission; three can be skipped.|Les braquages de Yasmani. La première est une mission principale ; trois sont facultatives.',m:[['Yasmani\'s Jewelry Jobs'],['Yasmani\'s ATM Jobs',['skip']],['Yasmani\'s Payday Loans Jobs'],['Steal the Gold Blammer',['skip']],['Yasmani\'s Bank Jobs',['skip','ch4']],['That\'s Where the Money Is...',['ch4']],['Tail the Security Van',['ch4']]]},
+ {id:'randy',g:3,n:'Randy',c:'q',tr:'Supply & Demand',pin:'native_activity_location_253458f6',s:'En Emerald Springs, tras «Clonin\' Keys, Makin\' GS». Al vaciar su lista te quedas el garaje Domestic Timbers.|In Emerald Springs, after “Clonin\' Keys, Makin\' GS”. Clearing his list gives you the Domestic Timbers garage.|À Emerald Springs, après « Clonin\' Keys, Makin\' GS ». Finir sa liste donne le garage Domestic Timbers.',m:[['Randy\'s Wish List'],['Steal the Coquette D10'],['¡Dale Mamba!'],['Mansion Thrax'],['Delivery Day'],['Collect the Tempesta']]},
+ {id:'tyrone',g:3,n:'Tyrone',c:'n',tr:'Spin On This!',pin:'native_activity_location_8038d457',cats:'ff_kitty',s:'Acaba con los laboratorios Kitty Litter.|Take down the Kitty Litter labs.|Démantelez les labos Kitty Litter.',m:[['Kitty Litter Labs'],['Spin on This']]},
+ {id:'dunk',g:3,n:'Dunk',c:'q',pin:'native_activity_location_f2202f3c',s:'Su caravana en Port Gellhorn.|His trailer in Port Gellhorn.|Sa caravane à Port Gellhorn.',m:[['Dunk\'s Robbery Tips']]},
+ {id:'audacity',g:3,n:'Papa Audacity',c:'y',s:'Evento promocional en Ocean Beach o el tablón del apartamento. La tercera misión pide a Jason y Lucia juntos.|Promo event in Ocean Beach or the apartment bulletin board. The third mission needs Jason and Lucia together.|Événement promo à Ocean Beach ou tableau de l\'appartement. La troisième mission demande Jason et Lucia ensemble.',m:[['The Unknown Stuntman'],['Trial by Tire'],['Quit Your Job, Sell Your House',['both']],['AudaCity Stunts'],['Catching a Whale'],['The Audacity']]},
+ {id:'jose',g:3,n:'Jose Bermudez',c:'q',cats:'native_presidential_bunkers',s:'Secreta: un borracho junto al monumento Friends of Freedom, en el centro de Vice City, te pone tras la pista de los búnkeres.|Secret: a drunk by the Friends of Freedom memorial in Downtown Vice City sets you on the bunkers\' trail.|Secrète : un ivrogne près du mémorial Friends of Freedom, au centre de Vice City, vous lance sur la piste des bunkers.',m:[['Presidential Bunkers'],['Project Rumba']]},
+
+ {id:'eddie',g:4,n:'Eddie Acosta',c:'n',s:'Lo conoces en «Pool Day». Hay que ir solo a su fiesta.|You meet him in “Pool Day”. You must go to his party alone.|Vous le rencontrez dans « Pool Day ». Il faut aller seul à sa fête.',m:[['Attend Eddie Acosta\'s Party',['solo']]]},
+ {id:'pete',g:4,n:'Pilot Pete',c:'y',pin:'native_catalog_8da04fdf',s:'Marcador en la zona de Port Gellhorn. Todas sus misiones son solo de Jason.|Marker around Port Gellhorn. All missions are Jason only.|Marqueur vers Port Gellhorn. Toutes les missions sont pour Jason.',m:[['The Last Mile: Passing the Torch',['J']],['The Last Mile: Backseat Pilot',['J']],['Pete\'s Deliveries: Southpoint Airfield',['J']],['Pete\'s Deliveries: Avery Allen & Co.',['J']],['Deliver Packages',['J']]]},
+ {id:'shayna',g:4,n:'Shayna',c:'n',s:'Aparece después de «Lawyer Up». Tiene tiempo límite.|Appears after “Lawyer Up”. It is time-limited.|Apparaît après « Lawyer Up ». Elle est limitée dans le temps.',m:[['This is a Free Call From...',['L','miss']]]},
+
+ {id:'ufo',g:9,n:'UFO',c:'q',tr:'The Truth Is Out There',cats:'native_ufo_abduction',s:'Carretera oscura de Kelly County después de las 2:00. Cadena de varias partes.|A dark road in Kelly County after 2:00 AM. A multi-part chain.|Route sombre du comté de Kelly après 2 h. Chaîne en plusieurs parties.',m:[['UFO Abduction',['night']]]},
+ {id:'manhunt',g:9,n:'Hyde Island',c:'q',s:'Te despiertas en un contenedor en Hyde Island (Lummox County) y tienes que escapar.|You wake up in a container on Hyde Island (Lummox County) and must escape.|Vous vous réveillez dans un conteneur sur Hyde Island (comté de Lummox) et devez fuir.',m:[['Manhunt']]},
+ {id:'mushroom',g:9,n:'Mushroom Trip',c:'q',pin:'ff:random-event-174',s:'Un contenedor abierto en una obra de Millport.|An open container at a construction site in Millport.|Un conteneur ouvert sur un chantier de Millport.',m:[['Mushroom Trip']]},
+ {id:'satan',g:9,n:'Defeat Satan',c:'q',s:'Capítulo 2: un garaje del norte de Port Gellhorn, de madrugada.|Chapter 2: a garage in northern Port Gellhorn, late at night.|Chapitre 2 : un garage au nord de Port Gellhorn, tard la nuit.',m:[['Defeat Satan',['night','ch2']]]},
+ {id:'capri',g:9,n:'Capri Cops',c:'q',pin:'ff:random-event-319',s:'Capítulo 2, tras «Coffee Break», en Capri.|Chapter 2, after “Coffee Break”, in Capri.|Chapitre 2, après « Coffee Break », à Capri.',m:[['Capri Cops',['ch2']]]},
+ {id:'paws',g:9,n:'No Paws Clause',c:'q',pin:'ff:random-event-065',s:'Capítulo 3: de noche en Vice City, ayuda a un hombre disfrazado de zorro a huir de la policía.|Chapter 3: at night in Vice City, help a man in a fox costume escape the police.|Chapitre 3 : la nuit à Vice City, aidez un homme déguisé en renard à fuir la police.',m:[['No Paws Clause',['night','ch3']]]}
+];
+const FAQ=[
+ ['¿Cuántas tramas necesito para el trofeo?|How many strands do I need for the trophy?|Combien de séries pour le trophée ?','Ocho, y solo hay ocho que cuentan: Dr. Merle, Freddie, Kirk, Kyle, Alvan, Yago, Papa Audacity y Pilot Pete. El juego no te dice cuáles cuentan; la forma de comprobarlo es mirar el contador del trofeo antes y después de la última misión de una trama.|Eight, and only eight count: Dr. Merle, Freddie, Kirk, Kyle, Alvan, Yago, Papa Audacity and Pilot Pete. The game does not say which count; check the trophy counter before and after a strand\'s last mission.|Huit, et seules huit comptent : Dr. Merle, Freddie, Kirk, Kyle, Alvan, Yago, Papa Audacity et Pilot Pete. Le jeu ne le dit pas ; regardez le compteur du trophée avant et après la dernière mission d\'une série.'],
+ ['¿Hacen falta para el 100%?|Are they needed for 100%?|Sont-elles nécessaires pour le 100 % ?','No directamente, pero cada misión secundaria suma para las 100 tareas opcionales que pide el 100%.|Not directly, but every side mission adds to the 100 optional tasks the 100% asks for.|Pas directement, mais chaque mission secondaire compte dans les 100 tâches optionnelles du 100 %.'],
+ ['¿Qué se puede perder?|What can be missed?|Que peut-on rater ?','Los dos encargos de Shirley (capítulo 1), «Race Against Yago» y la llamada de Shayna. De estas, solo la de Yago es de una trama que cuenta para el trofeo: haz esa carrera en cuanto aparezca.|Shirley\'s two errands (chapter 1), “Race Against Yago” and Shayna\'s call. Only Yago\'s belongs to a strand that counts for the trophy: do that race as soon as it appears.|Les deux services de Shirley (chapitre 1), « Race Against Yago » et l\'appel de Shayna. Seule celle de Yago appartient à une série qui compte pour le trophée : faites cette course dès qu\'elle apparaît.'],
+ ['¿Dónde veo las misiones disponibles en el juego?|Where do I see available missions in game?|Où voir les missions disponibles en jeu ?','En el mapa, el icono rosa del libro abre la lista de misiones pendientes. Los marcadores morados son encargos y actividades de personajes.|On the map, the pink book icon opens the list of pending missions. Purple markers are character jobs and activities.|Sur la carte, l\'icône rose du livre ouvre la liste des missions en attente. Les marqueurs violets sont des activités de personnages.']
+];
+const TRO=[['sf','Strangers & Freaks',null],['kenton','This Was No Boat Accident','kenton'],['bret','Fair Game','bret'],['billy','The Lone Rider','billy'],['andy','Road to Rehabilitation','andy'],['randy','Supply & Demand','randy'],['tyrone','Spin On This!','tyrone'],['ufo','The Truth Is Out There','ufo']];
+const GR=[0,1,2,3,4,9];
+
+let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+let filt='all', query='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const loc=()=>({es:'es-ES',en:'en-US',fr:'fr-FR'}[lang]);
+const mk=(s,i)=>s.id+':'+i;
+const nd=s=>s.m.filter((_,i)=>S[mk(s,i)]).length;
+const sDone=s=>nd(s)===s.m.length;
+const hasMiss=s=>s.m.some(m=>(m[1]||[]).includes('miss'));
+const sid=s=>'sf:'+s.id;
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(window.ES1000Sync) ES1000Sync.touch(); }
+let tt; function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),1900); }
+function totals(){
+  const tm=SF.reduce((a,s)=>a+s.m.length,0), dm=SF.reduce((a,s)=>a+nd(s),0);
+  const ds=SF.filter(sDone).length, sfc=SF.filter(s=>s.c==='y'&&sDone(s)).length;
+  const trs=TRO.filter(([k,,id])=>k==='sf'?sfc>=8:sDone(SF.find(s=>s.id===id))).length;
+  const g={}; GR.forEach(k=>{ const l=SF.filter(s=>s.g===k); g[k]=[l.reduce((a,s)=>a+nd(s),0),l.reduce((a,s)=>a+s.m.length,0)]; });
+  return {tm,dm,ds,sfc,trs,g};
+}
+function status(){
+  const t=totals(), p=Math.round(t.dm/t.tm*100);
+  ring.style.setProperty('--p',p); pct.textContent=p+'%'; pctl.textContent=L(T.pctl);
+  sline.innerHTML=`<span>${esc(L(T.strands))}: <strong>${t.ds} / ${SF.length}</strong></span><span>${esc(L(T.sfT))}: <strong>${t.sfc} / 8</strong></span><span>${esc(L(T.own))}: <strong>${t.trs} / ${TRO.length}</strong></span>`;
+  gbars.innerHTML=GR.map(k=>`<span>${esc(L(T['G'+k]))}</span><i><b style="width:${(t.g[k][0]/t.g[k][1]*100).toFixed(1)}%"></b></i><span>${t.g[k][0]}/${t.g[k][1]}</span>`).join('');
+  mPct.textContent=p+'%'; mBar.style.width=p+'%'; mTxt.textContent=`${t.sfc}/8 ★`;
+  return t;
+}
+const NOTE={J:'J',L:'Lu',both:'both',miss:'miss',night:'night',solo:'solo',skip:'skip',ue:'ue'};
+function noteTags(ns){ return (ns||[]).map(n=>{ if(/^ch\d$/.test(n)) return `<span class="tag">${esc(L(T.ch))} ${n.slice(2)}</span>`; return `<span class="tag${n==='miss'?' miss':''}">${esc(L(T[NOTE[n]]))}</span>`; }).join(''); }
+function cardHTML(s){
+  const d=nd(s), done=sDone(s), id=sid(s);
+  const ctag=s.c==='y'?`<span class="tag y">${esc(L(T.yes))}</span>`:s.c==='q'?`<span class="tag q">${esc(L(T.q))}</span>`:`<span class="tag n">${esc(L(T.no))}</span>`;
+  const maplink=s.pin?`<a href="mapa.html#p=${encodeURIComponent(s.pin)}">${esc(L(T.map))}</a>`:s.cats?`<a href="mapa.html?cats=${encodeURIComponent(s.cats)}">${esc(L(T.map))}</a>`:'';
+  return `<article class="card${done?' done':''}" data-s="${s.id}">
+   <h4>${esc(s.n)} ${ctag}${s.tr?`<span class="tag tr">🏆 ${esc(s.tr)}</span>`:''}<span class="small" style="margin-left:auto">${d}/${s.m.length}</span></h4>
+   <p>${esc(L(s.s))}</p>${ESShots.cover(id,s.n)}
+   <ul class="ms">${s.m.map((m,i)=>{ const f=!!S[mk(s,i)]; return `<li><label class="${f?'f':''}"><input type="checkbox" data-i="${i}" ${f?'checked':''}><span class="mn">${esc(m[0])}</span><span class="nt">${noteTags(m[1])}</span></label></li>`; }).join('')}</ul>
+   <span class="pb"><b style="width:${(d/s.m.length*100).toFixed(1)}%"></b></span>
+   <div class="links">${maplink}${ESShots.button(id)}${!s.pin&&!s.cats?`<span class="hint">${esc(L(T.helpMap))}</span>`:''}</div>${ESShots.thumbs(id)}
+  </article>`;
+}
+function match(s){
+  if(filt==='pend'&&sDone(s)) return false; if(filt==='done'&&!sDone(s)) return false;
+  if(filt==='cnt'&&s.c!=='y') return false; if(filt==='miss'&&!hasMiss(s)) return false;
+  return !query||norm(s.n+' '+s.m.map(m=>m[0]).join(' ')+' '+L(s.s)).includes(query);
+}
+function renderList(){
+  const t=totals();
+  list.innerHTML=GR.map(k=>{ const l=SF.filter(s=>s.g===k&&match(s)); return l.length?`<section class="grp"><h3>${esc(L(T['G'+k]))} <span>${t.g[k][0]}/${t.g[k][1]}</span></h3>${l.map(cardHTML).join('')}</section>`:''; }).join('')||`<p class="sub">${esc(L(T.none))}</p>`;
+  list.querySelectorAll('.card').forEach(bind);
+}
+function bind(el){
+  const s=SF.find(x=>x.id===el.dataset.s);
+  el.querySelectorAll('input[data-i]').forEach(c=>c.onchange=()=>{
+    const before=totals(), was=sDone(s);
+    if(c.checked) S[mk(s,+c.dataset.i)]=1; else delete S[mk(s,+c.dataset.i)]; save();
+    const t=status();
+    if((filt==='pend'||filt==='done')&&was!==sDone(s)) renderList(); else { const y=scrollY; el.outerHTML=cardHTML(s); bind(list.querySelector(`[data-s="${s.id}"]`)); scrollTo(0,y); }
+    renderTrophies(); renderAudit();
+    if(t.sfc>=8&&before.sfc<8) toast('🏆 Strangers & Freaks · '+L(T.unlocked));
+    else if(!was&&sDone(s)) toast(s.tr?'🏆 '+s.tr+' · '+L(T.unlocked):'✓ '+s.n);
+  });
+  ESShots.bind(el);
+}
+function renderTrophies(){
+  const t=totals();
+  trs.innerHTML=TRO.map(([k,n,id])=>{ const ok=k==='sf'?t.sfc>=8:sDone(SF.find(s=>s.id===id)); const d=k==='sf'?`${t.sfc}/8 · ${L(T.sfDesc)}`:SF.find(s=>s.id===id).n; return `<div class="${ok?'ok':''}"><b>${ok?'🏆 ':''}${esc(n)}</b>${esc(d)}</div>`; }).join('');
+}
+let ADMIN=false;
+function renderAudit(){
+  const box=document.getElementById('audit'); if(!ADMIN){ box.hidden=true; return; }
+  const miss=SF.filter(s=>!s.pin&&!s.cats);
+  box.hidden=false; box.innerHTML=`<h2 style="margin-top:0">${esc(L(T.audH))}</h2><p class="small">${esc(L(T.audX))}</p><ul>${miss.map(s=>`<li><b>${esc(s.n)}</b> · ${esc(L(T['G'+s.g]))} · ${esc(L(s.s))} <span class="small">(📷 ${ESShots.count(sid(s))})</span></li>`).join('')}</ul>`;
+}
+async function checkAdmin(){ ADMIN=false; if(window.ES1000Sync&&ES1000Sync.signedIn){ try{ ADMIN=!!(await ES1000Sync.req('/rest/v1/rpc/is_admin',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})); }catch(e){} } renderAudit(); }
+function cloudUI(st){
+  const box=document.getElementById('cloud'); if(!box||!window.ES1000Sync) return; const sy=ES1000Sync;
+  if(!sy.signedIn){ box.innerHTML=`<button class="btn pri" id="cIn">${esc(L(T.cIn))}</button><span>${esc(L(T.cOff))}</span>`; document.getElementById('cIn').onclick=openLogin; return; }
+  const cls=st==='ok'?'ok':st==='busy'?'busy':(st==='err'||st==='notable')?'err':'';
+  const msg=st==='ok'?L(T.cOk):st==='busy'?L(T.cBusy):st==='notable'?L(T.cNoTable):st==='err'?L(T.cErr):'';
+  box.innerHTML=`<span class="dot ${cls}"></span><span>${esc(msg)} · ${esc(sy.email)}</span><button class="btn" id="cOut">${esc(L(T.cOut))}</button>`;
+  document.getElementById('cOut').onclick=()=>sy.logout();
+}
+function openLogin(){
+  lT.textContent=L(T.lT); lX.textContent=L(T.lX); lE.placeholder=L(T.lE); lP.placeholder=L(T.lP); lGo.textContent=L(T.lGo); lC.textContent=L(T.cancel); lNew.textContent=L(T.lNew); lErr.hidden=true; lP.value='';
+  lC.onclick=()=>lgn.close();
+  lF.onsubmit=async e=>{ e.preventDefault(); lGo.disabled=true; try{ await ES1000Sync.login(lE.value.trim(),lP.value); lP.value=''; lgn.close(); toast(L(T.welcome)); }catch(err){ lErr.textContent=L(T.lBad); lErr.hidden=false; } lGo.disabled=false; };
+  lgn.showModal(); setTimeout(()=>lE.focus(),50);
+}
+function render(){
+  document.documentElement.lang=lang; document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  back.textContent=L(T.back); h1.innerHTML=L(T.h1); sub.textContent=L(T.sub); note.textContent=L(T.note); hTr.textContent=L(T.hTr); hFaq.textContent=L(T.hFaq);
+  document.getElementById('q').placeholder=L(T.search);
+  fchips.innerHTML=[['all',T.all],['pend',T.pend],['done',T.done],['cnt',T.cnt],['miss',T.missF]].map(([k,n])=>`<button data-f="${k}" aria-pressed="${filt===k}">${esc(L(n))}</button>`).join('');
+  fchips.querySelectorAll('button').forEach(b=>b.onclick=()=>{ filt=b.dataset.f; render(); });
+  faq.innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(L(q))}</summary><p>${esc(L(a))}</p></details>`).join('');
+  cloudUI(window.ES1000Sync?ES1000Sync.state:'off');
+  status(); renderList(); renderTrophies(); renderAudit();
+}
+document.getElementById('q').oninput=e=>{ query=norm(e.target.value.trim()); renderList(); };
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('leonida-lang',lang)}catch(e){} render(); });
+window.addEventListener('storage',e=>{ if(e.key===KEY){ try{S=JSON.parse(e.newValue||'{}')||{}}catch(_){S={}} render(); } });
+const io=new IntersectionObserver(es=>es.forEach(e=>mini.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0))); io.observe(document.querySelector('.status'));
+ESShots.init({L,loc,toast,name:id=>{ const s=SF.find(x=>sid(x)===id); return s?s.n:id; },own:id=>id.startsWith('sf:'),refresh:()=>{ renderList(); renderAudit(); },admBox:document.getElementById('adm')});
+render();
+if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed){ try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){S={}} render(); } else cloudUI(st); if(st==='ok'&&!ADMIN) checkAdmin(); if(st==='off'){ ADMIN=false; renderAudit(); } }); ES1000Sync.pull(); }
+</script>
+</body>
+</html>
