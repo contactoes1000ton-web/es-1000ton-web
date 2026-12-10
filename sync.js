@@ -1,7 +1,7 @@
 /* ES-1000TON · sincroniza el progreso (guía 100% + encontrados del mapa) con la cuenta del usuario */
 (()=>{
   const SB_URL='https://lbttnbwmrqpxrblrtgqi.supabase.co', SB_KEY='sb_publishable_cTGfoscy1S60_sVzXqww3Q_T9MQCTpR';
-  const KEYS=['es1000ton-100','es1000ton-map-found'], TS='es1000ton-sync-ts', SK='es1000ton-sb';
+  const KEYS=['es1000ton-100','es1000ton-map-found','es1000ton-shots'], TS='es1000ton-sync-ts', SK='es1000ton-sb';
   const get=k=>{ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } };
   const put=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
   let state='off', info=null, timer=null; const subs=[];
@@ -50,5 +50,14 @@
   }
   async function login(email,password){ keep(await auth('token?grant_type=password',{email,password})); await pull(); }
   function logout(){ localStorage.removeItem(SK); emit('off'); }
-  window.ES1000Sync={pull,push,touch,login,logout,on:f=>{ subs.push(f); f(state,info); },get state(){ return state; },get email(){ const s=sess(); return s&&s.email||''; },get signedIn(){ return !!sess(); }};
+  /* capturas privadas: bucket 'capturas', carpeta = id del usuario */
+  async function stUp(rel,blob){ const at=await token(); if(!at) throw new Error('nosess'); const path=uid(at)+'/'+rel;
+    const r=await fetch(SB_URL+'/storage/v1/object/capturas/'+path,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+at,'Content-Type':blob.type||'image/webp','x-upsert':'true'},body:blob});
+    if(!r.ok) throw new Error('up'+r.status); return path; }
+  async function stGet(path){ const at=await token(); if(!at) throw new Error('nosess');
+    const r=await fetch(SB_URL+'/storage/v1/object/authenticated/capturas/'+path,{headers:{apikey:SB_KEY,Authorization:'Bearer '+at}});
+    if(!r.ok) throw new Error('get'+r.status); return r.blob(); }
+  async function stDel(path){ const at=await token(); if(!at) return;
+    await fetch(SB_URL+'/storage/v1/object/capturas',{method:'DELETE',headers:{apikey:SB_KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({prefixes:[path]})}).catch(()=>{}); }
+  window.ES1000Sync={stUp,stGet,stDel,pull,push,touch,login,logout,on:f=>{ subs.push(f); f(state,info); },get state(){ return state; },get email(){ const s=sess(); return s&&s.email||''; },get signedIn(){ return !!sess(); }};
 })();

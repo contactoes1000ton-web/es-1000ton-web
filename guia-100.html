@@ -76,6 +76,14 @@
   .cs .pb{grid-column:1/-1;margin:0 0 6px}
   .cs button{font:700 12px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#fff;cursor:pointer}
   .cs a{font-size:12.5px;text-decoration:none}
+  .shots{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .shots:empty{display:none}
+  .shots button{width:86px;height:54px;border-radius:9px;border:1px solid rgba(255,255,255,.16);padding:0;overflow:hidden;background:#15151b;cursor:zoom-in;position:relative}
+  .shots img{width:100%;height:100%;object-fit:cover;display:block}
+  .shots .cl{position:absolute;right:3px;bottom:3px;font-size:10px;background:rgba(0,0,0,.65);border-radius:5px;padding:0 3px}
+  .shotb{border-color:rgba(255,255,255,.16)!important;background:transparent!important;color:#fff!important}
+  #shotDlg{max-width:min(1100px,96vw)}
+  #shotDlg img{display:block;max-width:100%;max-height:72vh;margin:0 auto;border-radius:10px}
   .src{font-size:12px;color:#7d8695;margin-top:6px}
   .cloud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px;color:#9aa3b2}
   .cloud .btn{padding:6px 12px}
@@ -121,6 +129,7 @@
 <div class="top"><a class="back" href="index.html" id="back"></a><div class="lang" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div></div>
 <h1 id="h1"></h1>
 <p class="sub" id="sub"></p>
+<p class="src" id="shotPriv" style="margin:-12px 0 20px;font-size:13px;max-width:780px"></p>
 
 <section class="panel status" aria-live="polite">
   <div class="ring" id="ring"><div><span><b id="pct">0%</b><small id="pctl"></small></span></div></div>
@@ -155,6 +164,8 @@
 </main>
 
 <dialog id="lgn"><h3 id="lT" style="margin-top:0"></h3><p id="lX" style="color:#aab3c0;font-size:14px"></p><form id="lF"><input type="email" id="lE" autocomplete="email" required><input type="password" id="lP" autocomplete="current-password" required><p id="lErr" style="color:#f87171;font-size:13px;margin:4px 0" hidden></p><div class="acts" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><a id="lNew" href="mapa.html" style="margin-right:auto;font-size:13px;align-self:center"></a><button type="button" class="btn" id="lC"></button><button class="btn pri" id="lGo"></button></div></form></dialog>
+<dialog id="shotDlg"><img id="shotImg" alt=""><p id="shotInfo" style="color:#9aa3b2;font-size:13px;margin:10px 0 0"></p><div class="acts" style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn" id="shotDel"></button><button class="btn pri" id="shotClose"></button></div></dialog>
+<input type="file" id="shotIn" accept="image/*" hidden>
 <dialog id="dlg"><h3 id="dTitle" style="margin-top:0"></h3><p id="dText" style="color:#aab3c0;font-size:14px"></p><textarea id="dArea" spellcheck="false"></textarea><div class="acts" id="dActs"></div></dialog>
 <div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
 <div class="toast" id="toast"></div>
@@ -181,6 +192,7 @@ const T={
  list:'Ver lista|Show list|Voir la liste', hideF:'Ocultar los marcados|Hide ticked|Masquer les cochés', markAll:'Marcar todos|Tick all|Tout cocher', unmarkAll:'Desmarcar|Untick|Décocher', inMap:'en el mapa|on the map|sur la carte', synced:'La lista está conectada con el mapa: lo que marques aquí aparece como encontrado en el mapa, y al revés.|This list is linked to the map: what you tick here shows as found on the map, and vice versa.|Cette liste est liée à la carte : ce que vous cochez ici apparaît comme trouvé sur la carte, et inversement.', mapPart:'El mapa tiene {n} de los {t} que hay en el juego.|The map has {n} of the {t} in the game.|La carte en a {n} sur les {t} du jeu.', setCards:'cartas|cards|cartes', chap:'Capítulos|Chapters|Chapitres', missions:'misiones|missions|missions', storyNote:'Sin nombres de misiones para no destripar la historia. Recuento de misiones según las wikis de la comunidad.|No mission names, to avoid spoilers. Mission counts from community wikis.|Pas de noms de missions pour éviter les spoilers. Nombre de missions d\'après les wikis de la communauté.',
  cOff:'Guarda tu progreso en tu cuenta y úsalo en el móvil y en el ordenador.|Save your progress to your account and use it on phone and computer.|Enregistrez votre progression sur votre compte, sur mobile et ordinateur.', cIn:'☁ Sincronizar|☁ Sync|☁ Synchroniser', cOk:'Sincronizado|Synced|Synchronisé', cBusy:'Sincronizando…|Syncing…|Synchronisation…', cErr:'No se pudo sincronizar. Se guarda en este navegador.|Could not sync. Saved in this browser.|Synchronisation impossible. Enregistré dans ce navigateur.', cNoTable:'La sincronización aún no está activada en el servidor. Tu progreso se guarda en este navegador.|Sync is not enabled on the server yet. Your progress is saved in this browser.|La synchronisation n\'est pas encore activée. Votre progression est enregistrée dans ce navigateur.', cOut:'Salir|Sign out|Déconnexion',
  lT:'Entra con tu cuenta|Sign in|Connexion', lX:'Es la misma cuenta del mapa interactivo. Tu progreso de la guía y del mapa se guardará en ella.|It is the same account as the interactive map. Your guide and map progress will be saved to it.|C\'est le même compte que la carte interactive. Votre progression y sera enregistrée.', lE:'Correo|Email|E-mail', lP:'Contraseña|Password|Mot de passe', lGo:'Entrar|Sign in|Se connecter', lNew:'¿No tienes cuenta? Créala en el mapa (👤)|No account? Create one on the map (👤)|Pas de compte ? Créez-le sur la carte (👤)', lBad:'Correo o contraseña incorrectos|Wrong email or password|E-mail ou mot de passe incorrect', welcome:'☁ Progreso sincronizado|☁ Progress synced|☁ Progression synchronisée',
+ shotAdd:'Añadir captura|Add screenshot|Ajouter une capture', shotMax:'Máximo 4 capturas por requisito|Up to 4 screenshots per requirement|4 captures maximum par condition', shotOk:'📷 Captura guardada|📷 Screenshot saved|📷 Capture enregistrée', shotCloud:'☁ subida a tu cuenta|☁ uploaded to your account|☁ envoyée sur votre compte', shotLocal:'Guardada en este navegador|Saved in this browser|Enregistrée dans ce navigateur', shotBad:'No se pudo leer la imagen|Could not read the image|Image illisible', shotDel:'Borrar|Delete|Supprimer', shotDelQ:'¿Borrar esta captura?|Delete this screenshot?|Supprimer cette capture ?', shotGone:'Esta captura está en tu cuenta: entra para verla.|This screenshot is in your account: sign in to see it.|Cette capture est sur votre compte : connectez-vous pour la voir.', shotPriv:'📷 Puedes adjuntar capturas de tu progreso en cada requisito. Son privadas: solo las ves tú. Sin cuenta se guardan en este navegador; con cuenta, en tu cuenta y en todos tus dispositivos.|📷 You can attach screenshots of your progress to each requirement. They are private: only you can see them. Without an account they stay in this browser; with one, in your account on all your devices.|📷 Vous pouvez joindre des captures de votre progression à chaque condition. Elles sont privées : vous seul les voyez. Sans compte, elles restent dans ce navigateur ; avec un compte, sur tous vos appareils.',
  hTips:'Consejos para ir más rápido|Tips to go faster|Conseils pour aller plus vite', hTime:'¿Cuánto se tarda?|How long does it take?|Combien de temps ?', timeSrc:'Cifras aproximadas: varían mucho según cuánto explores. Basadas en estimaciones publicadas por guías de la comunidad.|Rough figures: they vary a lot with how much you explore. Based on estimates published by community guides.|Chiffres approximatifs : ils varient selon votre exploration. D\'après les estimations de guides de la communauté.',
  hRoute:'Ruta recomendada|Recommended route|Itinéraire conseillé', hFaq:'Preguntas frecuentes|FAQ|Questions fréquentes',
  note:'Guía de fans no oficial. Rockstar Games no publica la lista del 100% fuera del juego: los requisitos y sus pesos salen del menú del propio juego (Mapa › Progreso › Estadísticas › 100%) y los hemos contrastado con varias guías de la comunidad. Si una actualización del juego cambia alguna cifra, la corregiremos. Grand Theft Auto VI es una marca de Take-Two Interactive.|Unofficial fan guide. Rockstar Games does not publish the 100% list outside the game: the requirements and weights come from the in-game menu (Map › Progress › Stats › 100% Completion) and were cross-checked against several community guides. If a game update changes a number, we will fix it. Grand Theft Auto VI is a trademark of Take-Two Interactive.|Guide de fans non officiel. Rockstar Games ne publie pas la liste du 100 % hors du jeu : les conditions et leurs poids viennent du menu du jeu (Carte › Progression › Statistiques › 100 %) et ont été recoupés avec plusieurs guides de la communauté. Si une mise à jour change un chiffre, nous le corrigerons. Grand Theft Auto VI est une marque de Take-Two Interactive.'
@@ -301,9 +313,9 @@ function itemHTML(r){
   const step=r.k==='$'?10000:1, hasSub=r.k==='ch'||r.cards||r.L;
   const ctr=(r.k==='b'||r.k==='ch')?(r.k==='ch'?`<div class="ctr"><span>${c} / ${CH.length} ${esc(L(T.chap)).toLowerCase()}</span></div>`:''):`<div class="ctr"><button data-a="-" aria-label="−">−</button><input type="number" inputmode="numeric" min="0" ${max?`max="${max}"`:''} step="${step}" value="${c}" aria-label="${esc(L(r.n))}"><button data-a="+" aria-label="+">+</button><span>/ ${esc(fmt(r.t,r))}${r.tot&&r.tot!==r.t?` <small>(${esc(L(T.of))} ${r.tot})</small>`:''}</span></div>`;
   const open=OPEN.has(r.id);
-  const links=(hasSub?`<button class="exp" aria-expanded="${open}">${open?'▴':'▾'} ${esc(L(r.k==='ch'?T.chap:T.list))}</button>`:'')+(r.m?`<a href="mapa.html?cats=${encodeURIComponent(r.m.join(','))}">${esc(L(T.map))}</a>`:'')+(r.arms?`<a href="armas.html">${esc(L(T.weap))}</a>`:'');
+  const links=(hasSub?`<button class="exp" aria-expanded="${open}">${open?'▴':'▾'} ${esc(L(r.k==='ch'?T.chap:T.list))}</button>`:'')+(r.m?`<a href="mapa.html?cats=${encodeURIComponent(r.m.join(','))}">${esc(L(T.map))}</a>`:'')+(r.arms?`<a href="armas.html">${esc(L(T.weap))}</a>`:'')+`<button class="exp shotb" data-shot>📷 ${esc(L(T.shotAdd))}</button>`;
   return `<div class="it${d?' done':''}" data-id="${r.id}"><button class="chk" aria-pressed="${d}" aria-label="${esc(L(r.n))}">${d?'✓':''}</button>
-   <div><h4>${esc(L(r.n))} <span class="w">${r.w}%</span></h4>${r.d?`<p>${esc(L(r.d))}</p>`:''}${r.warn?`<div class="warn">⚠ ${esc(L(r.warn))}</div>`:''}${r.k==='b'?'':`<span class="pb"><b style="width:${(frac(r)*100).toFixed(1)}%"></b></span>`}${links?`<div class="links">${links}</div>`:''}</div>${ctr}${hasSub?`<div class="subx"${open?'':' hidden'}>${open?subHTML(r):''}</div>`:''}</div>`;
+   <div><h4>${esc(L(r.n))} <span class="w">${r.w}%</span></h4>${r.d?`<p>${esc(L(r.d))}</p>`:''}${r.warn?`<div class="warn">⚠ ${esc(L(r.warn))}</div>`:''}${r.k==='b'?'':`<span class="pb"><b style="width:${(frac(r)*100).toFixed(1)}%"></b></span>`}${links?`<div class="links">${links}</div>`:''}<div class="shots" data-r="${r.id}"></div></div>${ctr}${hasSub?`<div class="subx"${open?'':' hidden'}>${open?subHTML(r):''}</div>`:''}</div>`;
 }
 function refresh(r,keep){
   const el=document.querySelector(`.it[data-id="${r.id}"]`);
@@ -324,7 +336,8 @@ function bind(el){
   const inp=el.querySelector('.ctr input');
   if(inp){ inp.onchange=()=>setVal(r,inp.value); inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur(); };
     el.querySelectorAll('.ctr button').forEach(b=>b.onclick=()=>setVal(r,cur(r)+(b.dataset.a==='+'?1:-1)*(r.k==='$'?10000:1))); }
-  const ex=el.querySelector('.exp');
+  el.querySelector('[data-shot]').onclick=()=>pickShot(r); fillShots(r.id);
+  const ex=el.querySelector('.exp:not(.shotb)');
   if(ex) ex.onclick=()=>{ OPEN.has(r.id)?OPEN.delete(r.id):OPEN.add(r.id); refresh(r,isDone(r)); };
   const sub=el.querySelector('.subx'); if(!sub||sub.hidden) return;
   sub.querySelectorAll('input[data-ch]').forEach(c=>c.onchange=()=>{ const was=isDone(r), before=totals().game; if(c.checked) S['ch'+c.dataset.ch]=1; else delete S['ch'+c.dataset.ch]; save(); refresh(r,was); after(r,was,before); });
@@ -353,6 +366,47 @@ function cloudUI(st){
   box.innerHTML=`<span class="dot ${cls}"></span><span>${esc(msg)} · ${esc(sy.email)}</span><button class="btn" id="cOut">${esc(L(T.cOut))}</button>`;
   document.getElementById('cOut').onclick=()=>{ sy.logout(); };
 }
+/* ---------- capturas privadas ---------- */
+const SHK='es1000ton-shots', MAXSH=4; let SH=[]; const loadSH=()=>{ try{ SH=JSON.parse(localStorage.getItem(SHK)||'[]')||[]; }catch(e){ SH=[]; } }; loadSH();
+const saveSH=()=>{ try{ localStorage.setItem(SHK,JSON.stringify(SH)); }catch(e){} if(window.ES1000Sync) ES1000Sync.touch(); };
+let dbp=null; const db=()=>dbp||(dbp=new Promise((ok,ko)=>{ const q=indexedDB.open('es1000ton-shots',1); q.onupgradeneeded=()=>q.result.createObjectStore('img'); q.onsuccess=()=>ok(q.result); q.onerror=()=>ko(q.error); }));
+const idb=(mode,fn)=>db().then(d=>new Promise((ok,ko)=>{ const tx=d.transaction('img',mode); const q=fn(tx.objectStore('img')); tx.oncomplete=()=>ok(q&&q.result); tx.onerror=()=>ko(tx.error); }));
+const idbPut=(id,b)=>idb('readwrite',st=>st.put(b,id)), idbGet=id=>idb('readonly',st=>st.get(id)), idbDel=id=>idb('readwrite',st=>st.delete(id));
+const URLS=new Map();
+async function shotURL(x){
+  if(URLS.has(x.id)) return URLS.get(x.id);
+  let b=await idbGet(x.id).catch(()=>null);
+  if(!b&&x.c&&window.ES1000Sync&&ES1000Sync.signedIn){ b=await ES1000Sync.stGet(x.c).catch(()=>null); if(b) idbPut(x.id,b).catch(()=>{}); }
+  if(!b) return null; const u=URL.createObjectURL(b); URLS.set(x.id,u); return u;
+}
+async function fillShots(rid){
+  const box=document.querySelector(`.shots[data-r="${rid}"]`); if(!box) return;
+  const list=SH.filter(x=>x.r===rid); box.innerHTML=list.map(x=>`<button data-sid="${esc(x.id)}" aria-label="📷"><img alt="">${x.c?'<span class="cl">☁</span>':''}</button>`).join('');
+  for(const x of list){ const btn=box.querySelector(`[data-sid="${x.id}"]`); if(!btn) continue; btn.onclick=()=>viewShot(x); const u=await shotURL(x); if(u) btn.querySelector('img').src=u; else btn.querySelector('img').alt='☁'; }
+}
+function compress(file){ return new Promise((ok,ko)=>{ const img=new Image(), u=URL.createObjectURL(file); img.onload=()=>{ const k=Math.min(1,1920/Math.max(img.naturalWidth,img.naturalHeight)); const c=document.createElement('canvas'); c.width=Math.round(img.naturalWidth*k); c.height=Math.round(img.naturalHeight*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u); const tryQ=q=>c.toBlob(b=>{ if(!b) return ko(new Error('blob')); if(b.size>2.8e6&&q>0.5) return tryQ(q-0.15); ok(b); },'image/webp',q); tryQ(0.82); }; img.onerror=()=>{ URL.revokeObjectURL(u); ko(new Error('img')); }; img.src=u; }); }
+let shotFor=null;
+function pickShot(r){ if(SH.filter(x=>x.r===r.id).length>=MAXSH) return toast(L(T.shotMax)); shotFor=r; const i=document.getElementById('shotIn'); i.value=''; i.click(); }
+document.getElementById('shotIn').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0], r=shotFor; if(!f||!r) return;
+  let b; try{ b=await compress(f); }catch(err){ return toast(L(T.shotBad)); }
+  const x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),r:r.id,t:Date.now(),c:null};
+  await idbPut(x.id,b).catch(()=>{}); SH.push(x); saveSH(); fillShots(r.id);
+  const up=await upShot(x,b); toast(L(T.shotOk)+' · '+(up?L(T.shotCloud):L(T.shotLocal)));
+};
+async function upShot(x,b){
+  if(!window.ES1000Sync||!ES1000Sync.signedIn||x.c) return !!x.c;
+  try{ b=b||await idbGet(x.id); if(!b) return false; x.c=await ES1000Sync.stUp(x.r+'/'+x.id+'.webp',b); saveSH(); fillShots(x.r); return true; }catch(e){ return false; }
+}
+let upBusy=false; async function upPending(){ if(upBusy) return; upBusy=true; for(const x of SH.filter(x=>!x.c)) await upShot(x); upBusy=false; }
+async function viewShot(x){
+  const d=document.getElementById('shotDlg'); const u=await shotURL(x);
+  shotImg.src=u||''; shotImg.hidden=!u; const rq=R.find(r=>r.id===x.r);
+  shotInfo.textContent=(rq?L(rq.n)+' · ':'')+new Date(x.t).toLocaleString(loc())+' · '+(x.c?L(T.shotCloud):L(T.shotLocal))+(u?'':' — '+L(T.shotGone));
+  shotDel.onclick=async()=>{ if(!confirm(L(T.shotDelQ))) return; SH=SH.filter(y=>y.id!==x.id); saveSH(); idbDel(x.id).catch(()=>{}); if(x.c&&window.ES1000Sync) ES1000Sync.stDel(x.c); if(URLS.has(x.id)){ URL.revokeObjectURL(URLS.get(x.id)); URLS.delete(x.id); } d.close(); fillShots(x.r); };
+  shotClose.onclick=()=>d.close(); d.onclick=e=>{ if(e.target===d) d.close(); };
+  d.showModal();
+}
 function openLogin(){
   const d=document.getElementById('lgn'); lT.textContent=L(T.lT); lX.textContent=L(T.lX); lE.placeholder=L(T.lE); lP.placeholder=L(T.lP); lGo.textContent=L(T.lGo); lC.textContent=L(T.cancel); lNew.textContent=L(T.lNew); lErr.hidden=true; lP.value='';
   lC.onclick=()=>d.close();
@@ -368,7 +422,7 @@ function dialog(title,text,area,acts){
 }
 function render(){
   document.documentElement.lang=lang; document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
-  back.textContent=L(T.back); h1.innerHTML=L(T.h1); sub.textContent=L(T.sub); note.textContent=L(T.note);
+  shotPriv.textContent=L(T.shotPriv); shotDel.textContent=L(T.shotDel); shotClose.textContent=L(T.close); back.textContent=L(T.back); h1.innerHTML=L(T.h1); sub.textContent=L(T.sub); note.textContent=L(T.note);
   hRoute.textContent=L(T.hRoute); hFaq.textContent=L(T.hFaq);
   bExp.textContent=L(T.exp); bImp.textContent=L(T.imp); bRst.textContent=L(T.rst);
   fchips.innerHTML=[['all',T.all],['pend',T.pend],['done',T.done]].map(([k,n])=>`<button data-f="${k}" aria-pressed="${filt===k}">${esc(L(n))}</button>`).join('');
@@ -385,8 +439,8 @@ bExp.onclick=()=>{ const code=btoa(unescape(encodeURIComponent(JSON.stringify({v
 bImp.onclick=()=>dialog(L(T.impT),L(T.impX),'',[[L(T.load),v=>{ try{ const o=JSON.parse(decodeURIComponent(escape(atob(v.trim())))); if(!o||typeof o.s!=='object') throw 0; const n={}; R.forEach(r=>{ if(o.s[r.id]!=null&&isFinite(+o.s[r.id])) n[r.id]=+o.s[r.id]; }); CH.forEach((_,i)=>{ if(o.s['ch'+i]) n['ch'+i]=1; }); if(Array.isArray(o.f)){ F=new Set(o.f); saveF(); } S=n; save(); render(); toast(L(T.loaded)); }catch(e){ toast(L(T.bad)); return false; } },1],[L(T.cancel)]]);
 bRst.onclick=()=>dialog(L(T.rstT),L(T.rstX),null,[[L(T.yes),()=>{ S={}; save(); render(); toast(L(T.reset)); },1],[L(T.cancel)]]);
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('leonida-lang',lang)}catch(e){} render(); });
-window.addEventListener('storage',e=>{ if(e.key===KEY){ try{S=JSON.parse(e.newValue||'{}')||{}}catch(_){S={}} render(); } if(e.key==='es1000ton-map-found'){ loadF(); render(); } });
-if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed){ try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){S={}} loadF(); render(); } else cloudUI(st); }); ES1000Sync.pull(); }
+window.addEventListener('storage',e=>{ if(e.key===KEY){ try{S=JSON.parse(e.newValue||'{}')||{}}catch(_){S={}} render(); } if(e.key==='es1000ton-map-found'){ loadF(); render(); } if(e.key===SHK){ loadSH(); render(); } });
+if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed){ try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){S={}} loadF(); loadSH(); render(); } else cloudUI(st); if(st==='ok') upPending(); }); ES1000Sync.pull(); }
 const io=new IntersectionObserver(es=>es.forEach(e=>mini.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)));
 io.observe(document.querySelector('.status'));
 render();
