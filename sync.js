@@ -1,7 +1,7 @@
 /* ES-1000TON · sincroniza el progreso (guía 100% + encontrados del mapa) con la cuenta del usuario */
 (()=>{
   const SB_URL='https://lbttnbwmrqpxrblrtgqi.supabase.co', SB_KEY='sb_publishable_cTGfoscy1S60_sVzXqww3Q_T9MQCTpR';
-  const KEYS=['es1000ton-100','es1000ton-map-found','es1000ton-shots','es1000ton-sf','es1000ton-props'], TS='es1000ton-sync-ts', SK='es1000ton-sb';
+  const KEYS=['es1000ton-100','es1000ton-map-found','es1000ton-shots','es1000ton-sf','es1000ton-props','es1000ton-trophies'], TS='es1000ton-sync-ts', SK='es1000ton-sb';
   const get=k=>{ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } };
   const put=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
   let state='off', info=null, timer=null; const subs=[];
