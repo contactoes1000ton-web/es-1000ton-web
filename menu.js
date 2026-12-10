@@ -44,7 +44,7 @@ const GROUPS=[
  ]},
  {k:'db', ico:'🗂', n:'Base de datos|Database|Base de données', d:'Fichas con imágenes|Cards with pictures|Fiches illustrées', items:[
   {id:'arm', ico:'🔫', n:'Armas|Weapons|Armes', d:'211 armas con estadísticas|211 weapons with stats|211 armes avec statistiques', href:'armas.html'},
-  {id:'gal-vehiculos', ico:'🚗', n:'Vehículos|Vehicles|Véhicules', d:'Coches, motos, barcos y aviones|Cars, bikes, boats and aircraft|Voitures, motos, bateaux, avions', href:'index.html?s=vehiculos'},
+  {id:'gal-vehiculos', ico:'🚗', n:'Vehículos|Vehicles|Véhicules', d:'Coches, motos, barcos y aviones|Cars, bikes, boats and aircraft|Voitures, motos, bateaux, avions', href:'vehiculos.html'},
   {id:'gal-personajes', ico:'🧑', n:'Personajes|Characters|Personnages', d:'Jason, Lucia y compañía|Jason, Lucia and co.|Jason, Lucia et cie', href:'index.html?s=personajes'},
   {id:'gal-animales', ico:'🐊', n:'Animales|Wildlife|Animaux', d:'La fauna de Leonida|Leonida\'s wildlife|La faune de Leonida', href:'index.html?s=animales'},
   {id:'w-radio', ico:'📻', n:'Radio|Radio|Radio', d:'Emisoras y lista de Spotify|Stations and Spotify playlist|Stations et playlist Spotify', href:'#w-radio'}
