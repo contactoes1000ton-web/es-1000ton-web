@@ -71,7 +71,9 @@
   .nav-hot{display:none!important}
   .esm-slot{display:none}
   @media (max-width:1020px){.esm-slot{display:inline-flex}}
-  .esm-slot .esm-btn{padding:8px 12px}
+  .esm-slot .esm-btn,.esm-acc-slot .esm-btn{padding:8px 12px}
+  .esm-acc-slot{display:inline-flex}
+  @media (max-width:520px){ nav.top .nav-map{display:none} }
   .esm-home{margin-top:34px}
   .esm-home .esm-hub{gap:18px}
   .bento[hidden]{display:none!important}
@@ -647,6 +649,7 @@
       <button data-lang="en" aria-pressed="false" title="English (UK)">EN</button>
       <button data-lang="fr" aria-pressed="false" title="Français">FR</button>
     </div>
+    <span id="esmAcc" class="esm-acc-slot"></span>
   </div>
 </nav>
 
@@ -2107,11 +2110,13 @@ document.querySelectorAll('.trv-play').forEach(b=>b.addEventListener('click',()=
 </script>
 
 
-<script src="menu.js?v=20261210f"></script>
+<script src="sync.js?v=20261210h"></script>
+<script src="menu.js?v=20261210h"></script>
 <script>
 ESMenu.nav(document.getElementById('esmNav'));
 ESMenu.hub(document.getElementById('esmHub'));
 ESMenu.button(document.getElementById('esmBtn'));
+ESMenu.account(document.getElementById('esmAcc'));
 </script>
 </body>
 </html>

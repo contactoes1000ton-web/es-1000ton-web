@@ -128,8 +128,8 @@
 <dialog id="lgn"><h3 id="lT" style="margin-top:0"></h3><p id="lX" style="color:#aab3c0;font-size:14px"></p><form id="lF"><input type="email" id="lE" autocomplete="email" required><input type="password" id="lP" autocomplete="current-password" required><p id="lErr" style="color:#f87171;font-size:13px;margin:4px 0" hidden></p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><a id="lNew" href="mapa.html" style="margin-right:auto;font-size:13px;align-self:center"></a><button type="button" class="btn" id="lC"></button><button class="btn pri" id="lGo"></button></div></form></dialog>
 <div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
 <div class="toast" id="toast"></div>
-<script src="sync.js?v=20261210f"></script>
-<script src="capturas.js?v=20261210f"></script>
+<script src="sync.js?v=20261210h"></script>
+<script src="capturas.js?v=20261210h"></script>
 <script>
 let lang='es'; try{lang=localStorage.getItem('leonida-lang')||''}catch(e){} if(!['es','en','fr'].includes(lang)) lang=(navigator.language||'es').slice(0,2); if(!['es','en','fr'].includes(lang)) lang='es';
 const L=s=>{ const a=String(s).split('|'); return a[{es:0,en:1,fr:2}[lang]]||a[0]; };
@@ -284,7 +284,7 @@ function cloudUI(st){
   box.innerHTML=`<span class="dot ${cls}"></span><span>${esc(msg)} · ${esc(sy.email)}</span><button class="btn" id="cOut">${esc(L(T.cOut))}</button>`;
   document.getElementById('cOut').onclick=()=>sy.logout();
 }
-function openLogin(){
+function openLogin(){ if(window.ES1000Sync&&ES1000Sync.openAccount) return ES1000Sync.openAccount('in');
   lT.textContent=L(T.lT); lX.textContent=L(T.lX); lE.placeholder=L(T.lE); lP.placeholder=L(T.lP); lGo.textContent=L(T.lGo); lC.textContent=L(T.cancel); lNew.textContent=L(T.lNew); lErr.hidden=true; lP.value='';
   lC.onclick=()=>lgn.close();
   lF.onsubmit=async e=>{ e.preventDefault(); lGo.disabled=true; try{ await ES1000Sync.login(lE.value.trim(),lP.value); lP.value=''; lgn.close(); toast(L(T.welcome)); }catch(err){ lErr.textContent=L(T.lBad); lErr.hidden=false; } lGo.disabled=false; };
@@ -308,6 +308,6 @@ ESShots.init({L,loc,toast,name:id=>{ const s=SF.find(x=>sid(x)===id); return s?s
 render();
 if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed){ try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){S={}} render(); } else cloudUI(st); if(st==='ok'&&!ADMIN) checkAdmin(); if(st==='off'){ ADMIN=false; renderAudit(); } }); ES1000Sync.pull(); }
 </script>
-<script src="menu.js?v=20261210f" data-bar></script>
+<script src="menu.js?v=20261210h" data-bar></script>
 </body>
 </html>
