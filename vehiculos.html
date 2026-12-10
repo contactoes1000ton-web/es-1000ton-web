@@ -31,8 +31,8 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
   .card{border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.03);overflow:hidden;display:flex;flex-direction:column}
   .chips button.empty{opacity:.55;border-style:dashed}
-  .card.sky .ph{background:linear-gradient(#5a98d8,#a6cdee)}.card.sky .ph img{object-fit:contain;padding:0}
-  .card.sky .vw,.card.sky .vw button{background:#eaf3fb}.card.sky .vw img{object-fit:cover}
+  .card.sky .ph{background:#6aa6e0}.card.sky .ph img{object-fit:cover;padding:0}
+  .card.sky .vw{background:#6aa6e0;border-top-color:#6aa6e0}.card.sky .vw button{background:#6aa6e0;border-color:transparent}.card.sky .vw button[aria-pressed="true"]{border-color:#fff}.card.sky .vw img{object-fit:cover}
   .na{grid-column:1/-1;border:1px dashed rgba(255,255,255,.16);border-radius:16px;padding:16px 18px;color:#9aa3b2;font-size:14px;display:flex;flex-direction:column;gap:2px}
   .na b{color:#dfe5ee}
   .chips button .n{opacity:.7;margin-left:6px;font-weight:700}
@@ -96,7 +96,8 @@ let cat=new URLSearchParams(location.search).get('c')||'', q='';
 if(cat&&!CL.some(c=>c[0]===cat)) cat='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const card=w=>{ const c0=w.v[w.k]; return `<article class="card${w.s?' sky':''}"><div class="ph" data-img="${c0[1]}.webp"><img src="${c0[1]}-sm.webp" alt="${esc(L(w.n))}" loading="lazy"></div><div class="vw">${w.v.map(([n,u],k)=>`<button data-u="${u}" aria-pressed="${k===w.k}" title="${esc(L(n))}"><img src="${u}-sm.webp" alt="${esc(L(n))}" loading="lazy"></button>`).join('')}</div><div class="in">
+const IV='?v=3';
+const card=w=>{ const c0=w.v[w.k]; return `<article class="card${w.s?' sky':''}"><div class="ph" data-img="${c0[1]}.webp${IV}"><img src="${c0[1]}-sm.webp${IV}" alt="${esc(L(w.n))}" loading="lazy"></div><div class="vw">${w.v.map(([n,u],k)=>`<button data-u="${u}" aria-pressed="${k===w.k}" title="${esc(L(n))}"><img src="${u}-sm.webp${IV}" alt="${esc(L(n))}" loading="lazy"></button>`).join('')}</div><div class="in">
   <h2>${esc(L(w.n))}</h2><div class="tags"><span class="tag">${esc(L((CL.find(c=>c[0]===w.c)||['',''])[1]))}</span><span class="tag">${esc(L(w.sub))}</span></div>
   <p>${esc(L(w.d))}</p>
   <dl class="facts">${(w.f||[]).filter(([k])=>k!=='clase').map(([k,v])=>`<dt>${esc(L(FL[k]||k))}</dt><dd>${esc(L(v))}</dd>`).join('')}</dl></div></article>`; };
@@ -111,7 +112,7 @@ function render(){
   if(!list.length){ grid.innerHTML=`<p class="sub">${esc(L(T.none))}</p>`; return; }
   grid.innerHTML=(cat||q)?list.map(card).join(''):CL.map(([k,n])=>{ const l=list.filter(w=>w.c===k); return `<h2 class="sec">${esc(L(n))} <small>${l.length||esc(L(T.soon))}</small></h2>`+(l.length?l.map(card).join(''):emptyBox); }).join('');
   grid.querySelectorAll('.ph').forEach(p=>p.onclick=()=>{ zoom.querySelector('img').src=p.dataset.img; zoom.showModal(); });
-  grid.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{ const cd=b.closest('.card'), ph=cd.querySelector('.ph'); ph.querySelector('img').src=b.dataset.u+'-sm.webp'; ph.dataset.img=b.dataset.u+'.webp'; cd.querySelectorAll('.vw button').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+  grid.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{ const cd=b.closest('.card'), ph=cd.querySelector('.ph'); ph.querySelector('img').src=b.dataset.u+'-sm.webp'+IV; ph.dataset.img=b.dataset.u+'.webp'+IV; cd.querySelectorAll('.vw button').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
 }
 zoom.onclick=()=>zoom.close();
 document.getElementById('q').oninput=e=>{ q=norm(e.target.value.trim()); render(); };
