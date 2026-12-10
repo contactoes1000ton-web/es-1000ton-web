@@ -20,6 +20,7 @@ const P={
  g100:()=>{ const s=J('es1000ton-sum'); return s&&s.g100!=null?s.g100+'%':''; },
  sf:()=>{ const o=J('es1000ton-sf')||{}; const n=Object.keys(o).filter(k=>/:\d+$/.test(k)&&o[k]).length; return n?`${n}/77 `+L('misiones|missions|missions'):''; },
  pr:()=>{ const o=J('es1000ton-props')||{}; const n=Object.keys(o.g||{}).length; return n?`${n}/21 `+L('garajes|garages|garages'):''; },
+ ms:()=>{ const o=J('es1000ton-missions')||{}; const n=Object.keys(o.m||{}).length; return n?`${n}/93 `+L('misiones|missions|missions'):''; },
  tr:()=>{ const o=J('es1000ton-trophies')||{}; let n=Object.keys(o.t||{}).length; if(n>=54) n=55; return n?`${n}/55 🏆`:''; }
 };
 
@@ -32,7 +33,7 @@ const GROUPS=[
   {id:'pr', ico:'🏠', n:'Propiedades y garajes|Properties & garages|Propriétés et garages', d:'21 garajes y 5 casas seguras|21 garages and 5 safehouses|21 garages et 5 planques', href:'propiedades.html'}
  ]},
  {k:'guides', ico:'📖', n:'Guías|Guides|Guides', d:'Para entender el juego|To understand the game|Pour comprendre le jeu', items:[
-  {id:'g-missions', ico:'🚩', n:'Misiones|Missions|Missions', d:'Estructura de la historia sin spoilers|Story structure, no spoilers|Structure de l\'histoire sans spoilers', href:'#g-missions'},
+  {id:'ms', ico:'🚩', n:'Misiones de la historia|Story missions|Missions de l\'histoire', d:'Las 93, por capítulos y sin spoilers|All 93, by chapter, spoiler-free|Les 93, par chapitre, sans spoilers', href:'misiones.html'},
   {id:'g-collect', ico:'⭐', n:'Coleccionables|Collectibles|Objets à collectionner', d:'Qué hay y cuántos son|What there is and how many|Quoi et combien', href:'#g-collect'},
   {id:'g-cheats', ico:'⌨️', n:'Trucos|Cheats|Codes de triche', d:'Cómo meterlos en PS5 y Xbox|How to enter them on PS5 and Xbox|Comment les saisir sur PS5 et Xbox', href:'#g-cheats'},
   {id:'g-map', ico:'🧭', n:'Regiones de Leonida|Leonida\'s regions|Régions de Leonida', d:'Las 6 zonas, de sur a norte|The 6 regions, south to north|Les 6 zones, du sud au nord', href:'#g-map'},
@@ -130,7 +131,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('[data-esm-open]')){ 
 let bar;
 function renderBar(){
   if(!bar) return;
-  const quick=GROUPS[0].items.concat([GROUPS[2].items[0]]);
+  const quick=GROUPS[0].items.concat([GROUPS[1].items[0],GROUPS[2].items[0]]);
   bar.innerHTML=`<a class="esm-brand" href="index.html"><img src="img/logo.webp" alt=""><span>ES-1000TON</span></a><nav class="esm-quick" aria-label="${esc(L(T.menu))}">${quick.filter(i=>i.id!=='map').map(i=>`<a href="${i.href}"${cur(i)?' aria-current="page"':''}>${i.ico} ${esc(L(i.n))}</a>`).join('')}</nav>${btnHTML()}<a class="esm-btn esm-map" href="mapa.html">${esc(L(T.map))}</a>`;
 }
 if(ME&&ME.hasAttribute('data-bar')){

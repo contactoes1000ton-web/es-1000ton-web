@@ -4,7 +4,7 @@
 (()=>{
   const SHK='es1000ton-shots', MAXSH=4;
   const TX={
-    add:'Añadir captura|Add screenshot|Ajouter une capture', max:'Máximo 4 capturas por apartado|Up to 4 screenshots per item|4 captures maximum par élément',
+    add:'Añadir imagen|Add image|Ajouter une image', addHint:'La revisa un administrador antes de publicarse|An admin reviews it before it is published|Un administrateur la vérifie avant publication', max:'Máximo 4 capturas por apartado|Up to 4 screenshots per item|4 captures maximum par élément',
     ok:'📷 Captura guardada|📷 Screenshot saved|📷 Capture enregistrée', cloud:'☁ en tu cuenta|☁ in your account|☁ sur votre compte', local:'guardada en este navegador|saved in this browser|enregistrée dans ce navigateur',
     bad:'No se pudo leer la imagen|Could not read the image|Image illisible', del:'Borrar|Delete|Supprimer', delQ:'¿Borrar esta captura?|Delete this screenshot?|Supprimer cette capture ?',
     gone:'Esta captura está en tu cuenta: entra para verla.|This screenshot is in your account: sign in to see it.|Cette capture est sur votre compte : connectez-vous pour la voir.',
@@ -27,7 +27,7 @@
   .shots img{width:100%;height:100%;object-fit:cover;display:block}
   .shots .cl{position:absolute;right:3px;bottom:3px;font-size:10px;background:rgba(0,0,0,.65);border-radius:5px;padding:0 3px}
   .shots .of{position:absolute;left:3px;top:3px;font-size:10px;background:rgba(0,0,0,.65);border-radius:5px;padding:0 3px}
-  .shotb{font:700 15px Inter,system-ui,sans-serif;line-height:1;padding:4px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#fff;cursor:pointer}
+  .shotb{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:600 13px Inter,system-ui,sans-serif;line-height:1;padding:6px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#fff;cursor:pointer}
   .cover{margin:10px 0 2px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);max-width:380px;cursor:zoom-in;background:#111}
   .cover img{display:block;width:100%;height:auto;max-height:220px;object-fit:cover}
   .cover figcaption{font-size:12px;color:#9aa3b2;padding:6px 10px}
@@ -158,7 +158,7 @@
     init(o){ cfg=Object.assign(cfg,o); dom(); loadCovers();
       if(S()) S().on((st,info)=>{ if(info&&info.changed){ load(); cfg.refresh(); } if(st==='ok'){ pending(); if(!tried){ tried=true; admin(cfg.admBox); } } if(st==='off'){ tried=false; ADM=false; if(cfg.admBox) cfg.admBox.hidden=true; } });
       window.addEventListener('storage',e=>{ if(e.key===SHK){ load(); cfg.refresh(); } }); },
-    button:id=>`<button class="shotb" data-shot="${esc(id)}" title="${esc(t('add'))}" aria-label="${esc(t('add'))}">📷</button>`,
+    button:id=>`<button class="shotb" data-shot="${esc(id)}" title="${esc(t('addHint'))}" aria-label="${esc(t('add'))}">📷 <span>${esc(t('add'))}</span></button>`,
     thumbs:id=>`<div class="shots" data-r="${esc(id)}"></div>`,
     cover:(id,alt)=>COV[id]?`<figure class="cover" data-cov="${esc(id)}"><img alt="${esc(alt||'')}"><figcaption>📷 ${esc(t('by'))} ${esc(COV[id].nick)}</figcaption></figure>`:'',
     bind(root){ root.querySelectorAll('[data-shot]').forEach(b=>{ b.onclick=()=>pick(b.dataset.shot); }); root.querySelectorAll('.shots[data-r]').forEach(s=>fill(s.dataset.r)); root.querySelectorAll('[data-cov]').forEach(f=>fillCover(f.dataset.cov)); },

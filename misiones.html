@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misiones de GTA 6: lista completa de la historia por capítulos | ES-1000TON</title>
+<meta name="description" content="Todas las misiones de la historia de GTA VI en orden, del prólogo al final: personaje, decisiones, puntos sin retorno, lo que desbloquea cada una y una lista interactiva sin spoilers que guarda tu avance.">
+<link rel="canonical" href="https://contactoes1000ton-web.github.io/es-1000ton-web/misiones.html">
+<meta property="og:title" content="Misiones de GTA 6 | ES-1000TON">
+<meta property="og:description" content="Las misiones de la historia de GTA VI por capítulos, con lista interactiva y sin spoilers.">
+<meta property="og:image" content="https://contactoes1000ton-web.github.io/es-1000ton-web/og.jpg">
+<meta name="theme-color" content="#050507">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#050507;color:#eef0f4;font:16px/1.6 Inter,system-ui,sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+  a{color:#ff7ab0}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .back{text-decoration:none;color:#c9d3df}
+  .lang{display:flex;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.14);border-radius:999px}
+  .lang button{border:0;background:transparent;color:#c9d3df;font:600 12px Inter,system-ui,sans-serif;padding:5px 10px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:#fff;color:#000}
+  h1{font-size:clamp(1.9rem,5vw,3rem);margin:0 0 6px;letter-spacing:-.01em;line-height:1.15}
+  h1 em{font-style:normal;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:1.35rem;margin:38px 0 12px}
+  .sub{color:#9aa3b2;margin:0 0 22px;max-width:780px}
+  .small{color:#8f98a6;font-size:13px}
+  .panel{border:1px solid rgba(255,255,255,.1);border-radius:20px;background:rgba(255,255,255,.03);padding:22px}
+  .status{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+  .ring{--p:0;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff3d8b 0, #ff9a3d calc(var(--p)*0.5%), #ffd36b calc(var(--p)*1%), rgba(255,255,255,.08) 0)}
+  .ring div{width:118px;height:118px;border-radius:50%;background:#0c0c10;display:grid;place-items:center;text-align:center}
+  .ring b{font-size:2.1rem;line-height:1}
+  .ring small{display:block;color:#9aa3b2;font-size:11px;margin-top:4px;letter-spacing:.04em;text-transform:uppercase}
+  .sline{display:flex;flex-wrap:wrap;gap:6px 18px;color:#c9d3df;font-size:14px;margin-bottom:10px}
+  .sline strong{color:#fff}
+  .gb{display:grid;grid-template-columns:minmax(120px,210px) 1fr 62px;gap:6px 12px;align-items:center;font-size:13.5px;color:#c9d3df}
+  .gb i,.pb{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+  .gb i b,.pb b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b);transition:width .3s}
+  .gb span:last-child{text-align:right;color:#8f98a6}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 14px}
+  .bar input[type=search]{flex:1;min-width:200px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;font:inherit}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chips button,.btn{padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#dfe5ee;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+  .chips button[aria-pressed="true"],.pri{background:linear-gradient(90deg,#ff3d8b,#ff9a3d)!important;border-color:transparent!important;color:#1a0710!important}
+  .grp{margin-top:26px}
+  .grp h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:1.1rem;margin:0 0 10px}
+  .grp h3 span{color:#8f98a6;font-size:13px;font-weight:600}
+  .card{border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(255,255,255,.025);padding:16px;margin-bottom:10px}
+  .card.done{border-color:rgba(255,211,107,.35);background:rgba(255,211,107,.05)}
+  .card h4{margin:0;font-size:1.08rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#c9d3df;white-space:nowrap}
+  .tag.y{background:rgba(74,222,128,.14);color:#86efac}.tag.n{background:rgba(255,255,255,.06);color:#8f98a6}.tag.q{background:rgba(251,191,36,.12);color:#fcd34d}
+  .tag.tr{background:rgba(255,211,107,.12);color:#ffd36b}.tag.miss{background:rgba(248,113,113,.12);color:#fca5a5}.tag.map{background:rgba(248,113,113,.12);color:#fca5a5}
+  .card p{margin:6px 0 0;color:#aab3c0;font-size:14px}
+  .card .pb{margin-top:10px}
+  .ms{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+  .ms label{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.025);cursor:pointer;font-size:14px}
+  .ms label.f{color:#7d8695}
+  .ms label.f .mn{text-decoration:line-through}
+  .ms input{accent-color:#ff9a3d;width:17px;height:17px;flex:none;margin:0;cursor:pointer}
+  .ms .mn{flex:1;min-width:0}
+  .ms .nt{display:flex;gap:4px;flex-wrap:wrap}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .links a{font:700 12.5px Inter,system-ui,sans-serif;text-decoration:none;padding:5px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);color:#fff}
+  .hint{font-size:12.5px;color:#9aa3b2}
+  .trs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .trs div{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);font-size:14px;color:#c9d3df}
+  .trs div.ok{border-color:rgba(255,211,107,.4);background:rgba(255,211,107,.06)}
+  .trs b{display:block;color:#fff}
+  .faq details{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 16px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+  .faq summary{cursor:pointer;font-weight:700}
+  .faq p{color:#aab3c0;margin:8px 0 0}
+  .audit{margin-top:30px;border:1px dashed rgba(248,113,113,.4);border-radius:16px;padding:16px}
+  .audit li{margin-bottom:4px;color:#c9d3df;font-size:14px}
+  .note{margin-top:30px;color:#8f98a6;font-size:13px}
+  .cloud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px;color:#9aa3b2}
+  .cloud .btn{padding:6px 12px}
+  .cloud .dot{width:8px;height:8px;border-radius:50%;background:#6b7280;display:inline-block}
+  .cloud .dot.ok{background:#4ade80}.cloud .dot.busy{background:#fbbf24}.cloud .dot.err{background:#f87171}
+  .mini{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px max(16px,calc(50% - 520px));background:rgba(10,10,14,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;transform:translateY(-110%);transition:transform .25s}
+  .mini.on{transform:none}
+  .mini b{font-size:1.05rem;min-width:52px}
+  .mini i{flex:1;display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+  .mini i b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b)}
+  .mini span{color:#9aa3b2;white-space:nowrap}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+  .toast.on{opacity:1}
+  dialog#lgn{border:1px solid rgba(255,255,255,.16);border-radius:18px;background:#0e0e13;color:#eef0f4;max-width:min(460px,94vw);padding:22px}
+  dialog#lgn::backdrop{background:rgba(0,0,0,.7)}
+  dialog#lgn input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;font:inherit;margin:6px 0}
+  @media (max-width:640px){ .status{grid-template-columns:1fr;justify-items:center} .gb{grid-template-columns:120px 1fr 54px} }
+  .tag.ed{background:rgba(139,92,246,.16);color:#c4b5fd}.tag.pr{background:rgba(74,222,128,.12);color:#86efac}.tag.code{background:rgba(96,165,250,.14);color:#93c5fd;font-family:ui-monospace,monospace}
+  .own{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.035);cursor:pointer;font-weight:600;font-size:14px;width:max-content;max-width:100%}
+  .own input{accent-color:#ff9a3d;width:18px;height:18px;margin:0;cursor:pointer}
+  .card.off{opacity:.55}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .cards .card{margin:0}
+  .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+  .facts div{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);font-size:14px;color:#aab3c0}
+  .facts b{display:block;color:#fff;font-size:1.05rem;margin-bottom:2px}
+  .opts{display:flex;flex-wrap:wrap;gap:16px;margin:4px 0 0}
+  .opts>div{display:flex;flex-direction:column;gap:6px}
+  .opts small{color:#8f98a6;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .gr{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:15px;flex:none}
+  .gr.p{background:linear-gradient(135deg,#e6ecf7,#8fa3c4);color:#1b2333}.gr.g{background:linear-gradient(135deg,#ffe28a,#c99318);color:#3a2500}.gr.s{background:linear-gradient(135deg,#f1f4f8,#9aa5b4);color:#222}.gr.b{background:linear-gradient(135deg,#f0b585,#9b5a2c);color:#2a1406}
+  .card h4 .nm{flex:1;min-width:0}
+  .off-d{font-style:italic;color:#c9d3df!important}
+  .spo{filter:blur(7px);user-select:none;cursor:pointer;transition:filter .2s}
+  .reveal{font:600 12px Inter,system-ui,sans-serif;border:1px dashed rgba(255,255,255,.25);background:transparent;color:#c9d3df;border-radius:9px;padding:5px 10px;cursor:pointer;margin-top:8px}
+  .auto{font-size:12.5px;color:#86efac;margin-top:6px}
+  .road{counter-reset:r;list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+  .road li{counter-increment:r;position:relative;padding:12px 14px 12px 50px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.02);color:#aab3c0;font-size:14px}
+  .road li::before{content:counter(r);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:linear-gradient(90deg,#ff3d8b,#ff9a3d);color:#1a0710;font-weight:800;display:grid;place-items:center;font-size:13px}
+  .road b{color:#fff}
+  .ms{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;padding:12px 14px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.02);margin-bottom:8px}
+  .ms.done{border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.05)}
+  .ms .num{font:700 13px ui-monospace,monospace;color:#8f98a6;padding-top:3px;min-width:26px}
+  .ms .tt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .ms .tt b{font-size:15.5px}
+  .ms .tt label{display:flex;align-items:center;gap:8px;cursor:pointer}
+  .ms .tt input{accent-color:#ff9a3d;width:18px;height:18px;margin:0;cursor:pointer}
+  .ms .body{grid-column:2}
+  .ms .body p{margin:4px 0 0;color:#aab3c0;font-size:13.5px}
+  .who{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px}
+  .who.J{background:rgba(96,165,250,.15);color:#93c5fd}.who.L{background:rgba(244,114,182,.15);color:#f9a8d4}.who.B{background:rgba(250,204,21,.13);color:#fde68a}
+  .chap{border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:16px;margin:16px 0;background:rgba(255,255,255,.015)}
+  .chap>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .chap>summary::-webkit-details-marker{display:none}
+  .chap>summary h3{margin:0;font-size:1.15rem}
+  .chap>summary .cbar{flex:1;min-width:120px;height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+  .chap>summary .cbar b{display:block;height:100%;background:linear-gradient(90deg,#ff3d8b,#ff9a3d)}
+  .chap>summary small{color:#8f98a6}
+  .chap .inner{margin-top:14px}
+  .veil{border:1px dashed rgba(255,255,255,.2);border-radius:14px;padding:18px;text-align:center;color:#aab3c0;margin-top:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="index.html" id="back"></a><div class="lang" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div></div>
+<h1 id="h1"></h1>
+<p class="sub" id="sub"></p>
+
+<section class="panel status" aria-live="polite">
+  <div class="ring" id="ring"><div><span><b id="pct">0%</b><small id="pctl"></small></span></div></div>
+  <div>
+    <div class="sline" id="sline"></div>
+    <div class="gb" id="gbars"></div>
+    <div class="cloud" id="cloud"></div>
+  </div>
+</section>
+
+<h2 id="hHow"></h2>
+<div class="facts" id="facts"></div>
+<div class="legend" id="legend"></div>
+
+<div class="bar">
+  <input type="search" id="q" autocomplete="off">
+  <div class="chips" id="fchips"></div>
+</div>
+<div class="opts" id="opts"></div>
+
+<div id="list"></div>
+
+<h2 id="hFaq"></h2>
+<div class="faq" id="faq"></div>
+
+<section id="adm" hidden></section>
+<p class="note" id="note"></p>
+</main>
+
+<dialog id="lgn"><h3 id="lT" style="margin-top:0"></h3><p id="lX" style="color:#aab3c0;font-size:14px"></p><form id="lF"><input type="email" id="lE" autocomplete="email" required><input type="password" id="lP" autocomplete="current-password" required><p id="lErr" style="color:#f87171;font-size:13px;margin:4px 0" hidden></p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><a id="lNew" href="mapa.html" style="margin-right:auto;font-size:13px;align-self:center"></a><button type="button" class="btn" id="lC"></button><button class="btn pri" id="lGo"></button></div></form></dialog>
+<div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
+<div class="toast" id="toast"></div>
+<script src="sync.js"></script>
+<script src="capturas.js"></script>
+<script>
+let lang='es'; try{lang=localStorage.getItem('leonida-lang')||''}catch(e){} if(!['es','en','fr'].includes(lang)) lang=(navigator.language||'es').slice(0,2); if(!['es','en','fr'].includes(lang)) lang='es';
+const L=s=>{ const a=String(s).split('|'); return a[{es:0,en:1,fr:2}[lang]]||a[0]; };
+const KEY='es1000ton-missions';
+const T={
+ back:'← Volver a ES-1000TON|← Back to ES-1000TON|← Retour à ES-1000TON',
+ h1:'Misiones de <em>GTA 6</em>|<em>GTA 6</em> missions|Missions de <em>GTA 6</em>',
+ sub:'Todas las misiones de la historia en orden, del prólogo al final, con quién la juega, las decisiones, los puntos sin retorno y lo que desbloquea cada una. Los capítulos que aún no has jugado están tapados para no destripar nada. Marca las que hayas hecho: tu avance se guarda.|Every story mission in order, from the prologue to the end, with who plays it, choices, points of no return and what each one unlocks. Chapters you have not played yet are covered so nothing is spoiled. Tick the ones you have done: your progress is saved.|Toutes les missions de l\'histoire dans l\'ordre, du prologue à la fin, avec le personnage, les choix, les points de non-retour et ce que chacune débloque. Les chapitres pas encore joués sont masqués pour éviter les spoilers. Cochez celles que vous avez faites : votre progression est enregistrée.',
+ pctl:'de la historia|of the story|de l\'histoire', ms:'Misiones|Missions|Missions', chs:'Capítulos|Chapters|Chapitres', ch:'Capítulo|Chapter|Chapitre',
+ J:'Jason', L:'Lucia', B:'Jason y Lucia|Jason & Lucia|Jason et Lucia',
+ fc:'🔀 Decisión|🔀 Choice|🔀 Choix', fm:'⚠ Contenido perdible|⚠ Missable content|⚠ Contenu ratable', fr:'⛔ Sin retorno: guarda antes|⛔ No return: save first|⛔ Sans retour : sauvegardez', fs:'Trabajo secundario|Side job|Mission secondaire',
+ done1:'Hecha|Done|Faite', reveal:'👁 Mostrar las misiones de este capítulo (spoilers)|👁 Show this chapter\'s missions (spoilers)|👁 Afficher les missions de ce chapitre (spoilers)', veil:'Termina el capítulo anterior para ver este sin spoilers, o descúbrelo ahora.|Finish the previous chapter to see this one spoiler-free, or reveal it now.|Terminez le chapitre précédent pour le voir sans spoilers, ou affichez-le maintenant.',
+ spo:'Capítulos|Chapters|Chapitres', spoOff:'Tapar los que no he jugado|Cover the ones I have not played|Masquer ceux pas encore joués', spoOn:'Mostrar todos|Show all|Tout afficher',
+ all:'Todas|All|Toutes', pend:'Me faltan|Missing|Manquantes', done:'Hechas|Done|Faites', fC:'🔀 Decisiones|🔀 Choices|🔀 Choix', fR:'⛔ Sin retorno|⛔ No return|⛔ Sans retour', fM:'⚠ Perdibles|⚠ Missable|⚠ Ratables',
+ search:'Buscar misión…|Search mission…|Rechercher une mission…', open:'↗ Ver|↗ Open|↗ Voir',
+ hHow:'Lo esencial|The essentials|L\'essentiel', hFaq:'Preguntas frecuentes|FAQ|Questions fréquentes', none:'Nada que mostrar con este filtro.|Nothing to show with this filter.|Rien à afficher avec ce filtre.',
+ note:'Guía de fans no oficial. Rockstar Games no publica la lista de misiones fuera del juego: los nombres son los que aparecen en el juego (en inglés) y el orden, los personajes y lo que desbloquea cada misión los hemos contrastado con varias guías de la comunidad. Algunas misiones se pueden hacer en otro orden y las guías cuentan entre 91 y 94 misiones según incluyan el prólogo y los trabajos secundarios. Grand Theft Auto VI es una marca de Take-Two Interactive.|Unofficial fan guide. Rockstar Games does not publish the mission list outside the game: names are as shown in game and the order, characters and unlocks were cross-checked against several community guides. Some missions can be played in a different order, and guides count 91 to 94 missions depending on whether they include the prologue and side jobs. Grand Theft Auto VI is a trademark of Take-Two Interactive.|Guide de fans non officiel. Rockstar Games ne publie pas la liste des missions hors du jeu : les noms sont ceux du jeu et l\'ordre, les personnages et les déblocages ont été recoupés avec plusieurs guides. Certaines missions se font dans un autre ordre, et les guides comptent de 91 à 94 missions selon qu\'ils incluent le prologue et les missions secondaires. Grand Theft Auto VI est une marque de Take-Two Interactive.',
+ cIn:'☁ Sincronizar|☁ Sync|☁ Synchroniser', cOff:'Guarda tu progreso en tu cuenta y úsalo en el móvil y en el ordenador.|Save your progress to your account and use it on phone and computer.|Enregistrez votre progression sur votre compte.', cOk:'Sincronizado|Synced|Synchronisé', cBusy:'Sincronizando…|Syncing…|Synchronisation…', cErr:'No se pudo sincronizar. Se guarda en este navegador.|Could not sync. Saved in this browser.|Synchronisation impossible.', cNoTable:'La sincronización no está activa en el servidor.|Sync is not enabled on the server.|Synchronisation non activée.', cOut:'Salir|Sign out|Déconnexion',
+ lT:'Entra con tu cuenta|Sign in|Connexion', lX:'Es la misma cuenta del mapa y de la Guía 100%.|It is the same account as the map and the 100% guide.|C\'est le même compte que la carte et le guide 100 %.', lE:'Correo|Email|E-mail', lP:'Contraseña|Password|Mot de passe', lGo:'Entrar|Sign in|Se connecter', lNew:'¿No tienes cuenta? Créala en el mapa (👤)|No account? Create one on the map (👤)|Pas de compte ? Créez-le sur la carte (👤)', lBad:'Correo o contraseña incorrectos|Wrong email or password|E-mail ou mot de passe incorrect', welcome:'☁ Progreso sincronizado|☁ Progress synced|☁ Progression synchronisée', cancel:'Cancelar|Cancel|Annuler', chDone:'¡Capítulo completado!|Chapter complete!|Chapitre terminé !'
+};
+const FACTS=[
+ ['5 capítulos y un prólogo|5 chapters and a prologue|5 chapitres et un prologue','Unas 93 misiones contando el prólogo y dos trabajos secundarios del capítulo 2. La historia dura entre 60 y 80 horas.|About 93 missions counting the prologue and two chapter 2 side jobs. The story takes 60 to 80 hours.|Environ 93 missions avec le prologue et deux missions secondaires du chapitre 2. L\'histoire dure 60 à 80 heures.'],
+ ['No se pueden repetir|No mission replay|Pas de rejeu','No hay menú para repetir misiones. Guarda a mano antes de las marcadas con ⛔.|There is no menu to replay missions. Save manually before the ones marked ⛔.|Pas de menu pour rejouer les missions. Sauvegardez avant celles marquées ⛔.'],
+ ['Jason, Lucia o los dos|Jason, Lucia or both|Jason, Lucia ou les deux','Desde «Coffee Break» (capítulo 2) puedes cambiar de personaje cuando quieras.|From “Coffee Break” (chapter 2) you can switch characters any time.|Dès « Coffee Break » (chapitre 2), vous pouvez changer de personnage quand vous voulez.'],
+ ['Decisiones que cuentan|Choices that matter|Des choix qui comptent','Las misiones con 🔀 tienen una decisión. Algunas cambian lo que pasa después y el final.|Missions with 🔀 have a choice. Some change what happens later and the ending.|Les missions 🔀 comportent un choix. Certains changent la suite et la fin.']
+];
+const FAQ=[
+ ['¿Cuántas misiones tiene GTA 6?|How many missions does GTA 6 have?|Combien de missions dans GTA 6 ?','Unas 93 en nuestra lista: 22 en el capítulo 1 (con el prólogo), 13 en el 2 (dos son trabajos secundarios), 26 en el 3, 25 en el 4 y 7 en el 5. Otras guías dan 91 o 94 porque cuentan distinto el prólogo y los secundarios.|About 93 on our list: 22 in chapter 1 (with the prologue), 13 in chapter 2 (two are side jobs), 26 in chapter 3, 25 in chapter 4 and 7 in chapter 5. Other guides say 91 or 94 because they count the prologue and side jobs differently.|Environ 93 dans notre liste : 22 au chapitre 1 (avec le prologue), 13 au 2 (dont deux secondaires), 26 au 3, 25 au 4 et 7 au 5. D\'autres guides disent 91 ou 94 selon leur façon de compter.'],
+ ['¿Qué significa «contenido perdible»?|What does “missable content” mean?|Que signifie « contenu ratable » ?','Que algo ligado a esa misión (un trabajo opcional, un objeto o un diálogo) desaparece si sigues avanzando. Antes de hacerla, termina lo opcional que tengas abierto.|Something tied to that mission (an optional job, an item or a conversation) disappears if you move on. Before playing it, finish any optional work you have open.|Quelque chose lié à cette mission (mission facultative, objet ou dialogue) disparaît si vous avancez. Avant, terminez ce qui est facultatif.'],
+ ['¿Hay misiones que no se pueden hacer después?|Are there missions you cannot do later?|Des missions impossibles à faire plus tard ?','Sí: las de antes de cada ⛔ y los opcionales marcados como perdibles. Las tramas de Extraños y locos que siguen disponibles están en su propia página.|Yes: anything before each ⛔ and optional jobs marked as missable. Strangers & Freaks strands still available are on their own page.|Oui : ce qui précède chaque ⛔ et les missions facultatives ratables. Les séries Étrangers et fêlés encore disponibles sont sur leur page.'],
+ ['¿Puedo subir imágenes de las misiones?|Can I upload mission images?|Puis-je envoyer des images des missions ?','Sí: pulsa «📷 Añadir imagen» en la misión. Se guarda en privado y, si la ofreces a ES-1000TON, un administrador la revisa antes de mostrarla a todo el mundo con tu nombre.|Yes: press “📷 Add image” on the mission. It is saved privately and, if you offer it to ES-1000TON, an admin reviews it before it is shown to everyone with your name.|Oui : touchez « 📷 Ajouter une image ». Elle reste privée et, si vous la proposez à ES-1000TON, un administrateur la vérifie avant de la publier avec votre nom.']
+];
+const CH=[{"n": 1, "t": "Just Like Paradise", "m": [{"n": "Prologue", "p": "L"}, {"n": "Gone Fishing", "p": "J", "o": "Desbloquea la casa de Jason en Key Lento.|Unlocks Jason's house in Key Lento.|Débloque la maison de Jason à Key Lento."}, {"n": "Gear Up", "p": "J", "o": "Abre las armerías y la gestión del equipo.|Opens gun shops and loadout management.|Ouvre les armureries et la gestion de l'équipement."}, {"n": "Just a Scratch", "p": "J"}, {"n": "Lab Fees", "p": "J", "o": "Abre el trastero de Brian como perista.|Opens Brian's lockup as a fence.|Ouvre le box de Brian comme receleur."}, {"n": "Unwanted Attention", "p": "J", "o": "Desbloquea la app del escáner de la policía.|Unlocks the police scanner app.|Débloque l'appli du scanner de police."}, {"n": "Pipework", "p": "J"}, {"n": "Hey Arnold!", "p": "J", "f": "c"}, {"n": "Island Dreams", "p": "J", "o": "Desbloquea las inmersiones del tesoro de Kenton.|Unlocks Kenton's treasure dives.|Débloque les plongées au trésor de Kenton."}, {"n": "Feng Shui", "p": "J", "o": "Desbloquea los videojuegos de la tele y el desafío de pesca de Cal.|Unlocks TV video games and Cal's fishing challenge.|Débloque les jeux vidéo de la télé et le défi de pêche de Cal."}, {"n": "Coming Home", "p": "J", "f": "c", "o": "El collar vuelve a aparecer en el capítulo 2.|The necklace comes back in chapter 2.|Le collier revient au chapitre 2."}, {"n": "Buck Me", "p": "J", "o": "Desbloquea la app BuckMe, los ahorros familiares y los ingresos en cajeros.|Unlocks the BuckMe app, Family Savings and ATM deposits.|Débloque l'appli BuckMe, l'épargne familiale et les dépôts aux distributeurs."}, {"n": "Clean Up After Donnie", "p": "J", "o": "Abre el tráiler de Donnie como perista.|Opens Donnie's trailer as a fence.|Ouvre la caravane de Donnie comme receleur."}, {"n": "Down to Earth", "p": "J", "o": "Desbloquea la meditación con Lucia: medita en el balcón ahora (trofeo Positive Mental Attitude).|Unlocks meditation with Lucia: meditate on the balcony now (Positive Mental Attitude trophy).|Débloque la méditation avec Lucia : méditez sur le balcon maintenant (trophée Positive Mental Attitude)."}, {"n": "Clear Skies", "p": "J"}, {"n": "Day Release", "p": "B", "f": "m", "o": "Abre el trabajo opcional con tiempo «Clock Out» (Jason).|Opens the optional timed job “Clock Out” (Jason).|Ouvre la mission facultative chronométrée « Clock Out » (Jason)."}, {"n": "Swamped", "p": "J", "f": "m", "o": "Abre el trabajo opcional de las drogas perdidas de Donnie.|Opens Donnie's optional lost drugs job.|Ouvre la mission facultative de la drogue perdue de Donnie."}, {"n": "Don Gone", "p": "J", "f": "m"}, {"n": "Recalibration", "p": "J", "f": "r", "o": "Guarda partida e ingresa el dinero antes.|Save and bank your cash first.|Sauvegardez et déposez votre argent avant."}, {"n": "Tourist Trap", "p": "B"}, {"n": "Home Sweet Home", "p": "L", "f": "m"}, {"n": "Discharge Time", "p": "B"}]}, {"n": 2, "t": "Paradise Lost", "m": [{"n": "What's in the Bag?", "p": "L"}, {"n": "Ambulance Chaser", "p": "L"}, {"n": "Just Moved In", "p": "L"}, {"n": "Girls' Trip", "p": "L", "f": "m", "o": "Abre el trabajo opcional «Pick Up A Gun» (Lucia).|Opens the optional job “Pick Up A Gun” (Lucia).|Ouvre la mission facultative « Pick Up A Gun » (Lucia)."}, {"n": "Moses", "p": "L", "o": "Abre la venta y el registro de coches, y la app Scooter Bros.|Opens car selling and registration, and the Scooter Bros app.|Ouvre la vente et l'enregistrement de voitures, et l'appli Scooter Bros."}, {"n": "Daily Driver", "p": "L", "o": "Te da el garaje gratis de Port Gellhorn y la app Vice City Real Estate.|Gives you the free Port Gellhorn garage and the Vice City Real Estate app.|Donne le garage gratuit de Port Gellhorn et l'appli Vice City Real Estate.", "link": "propiedades.html"}, {"n": "Slam Dunk", "p": "L", "o": "Abre el tráiler de Dunk como perista y dos chivatazos de atracos.|Opens Dunk's trailer as a fence and two robbery tips.|Ouvre la caravane de Dunk comme receleur et deux tuyaux de braquage."}, {"n": "Breakfast Run", "p": "B", "o": "Un coche para Jason y otro para Lucia. Trofeo Trust.|A car each for Jason and Lucia. Trust trophy.|Une voiture pour Jason et une pour Lucia. Trophée Trust."}, {"n": "Coffee Break", "p": "B", "o": "Desbloquea el cambio de personaje, Thrillbillies, los golpes a la casa de empeños y la bolera, y la caza de Bret.|Unlocks character switching, Thrillbillies, the pawn shop and bowling hits, and Bret's hunt.|Débloque le changement de personnage, Thrillbillies, les coups au prêteur sur gages et au bowling, et la chasse de Bret."}, {"n": "Afternoon Delight", "p": "B", "f": "c"}, {"n": "Thrillbillies", "p": "B", "f": "sc"}, {"n": "Twist Wrist, Smash, Grab", "p": "B", "f": "sc"}, {"n": "Checking Out", "p": "B", "f": "r", "o": "Ten 15.000 $ ahorrados y guarda partida antes.|Have $15,000 banked and save first.|Ayez 15 000 $ en banque et sauvegardez avant."}]}, {"n": 3, "t": "Tits Ass Drug Money", "m": [{"n": "Welcome to Vice City", "p": "B", "f": "c", "o": "Desbloquea el piso de Bayside y la compra de coches en Pay 'n' Spray.|Unlocks the Bayside apartment and buying cars at Pay 'n' Spray.|Débloque l'appartement de Bayside et l'achat de voitures chez Pay 'n' Spray."}, {"n": "Dealer's Choice", "p": "J", "f": "c", "o": "Abre las carreras de Yago (solo Jason).|Opens Yago's street races (Jason only).|Ouvre les courses de Yago (Jason uniquement).", "link": "extranos.html"}, {"n": "Meet the Heders", "p": "B"}, {"n": "Dubious Provenance", "p": "B", "f": "mc"}, {"n": "Mami Knows Best", "p": "L"}, {"n": "South Leonida Real Estate", "p": "L"}, {"n": "Tyrone", "p": "J", "o": "Empieza la trama de los laboratorios Kitty Litter de Tyrone.|Starts Tyrone's Kitty Litter strand.|Lance la série Kitty Litter de Tyrone."}, {"n": "Here, Kitty Kitty", "p": "J", "f": "c", "o": "Tyrone pasa a ser perista.|Tyrone becomes a fence.|Tyrone devient receleur."}, {"n": "Car Service", "p": "L", "o": "Randy empieza a comprar coches robados.|Randy starts buying stolen cars.|Randy commence à acheter des voitures volées."}, {"n": "Top Billing", "p": "B"}, {"n": "Boobie Time", "p": "J", "o": "Abre los trabajos de joyería de Yasmani.|Opens Yasmani's jewellery jobs.|Ouvre les coups en bijouterie de Yasmani."}, {"n": "First Impressions", "p": "B"}, {"n": "Caught Slipping", "p": "B"}, {"n": "Crosstown Traffic", "p": "B"}, {"n": "Credit Check", "p": "B", "o": "Abre los bancos pequeños, los Payday Loans y el bloqueador de tinta. Después, vuelve sola con Lucia al Payday Loans de Little Cuba: trofeo oculto.|Opens small banks, Payday Loans and the Dye Pack Jammer. Afterwards, go back alone as Lucia to the Little Cuba Payday Loans: hidden trophy.|Ouvre les petites banques, les Payday Loans et le brouilleur d'encre. Ensuite, retournez seule avec Lucia au Payday Loans de Little Cuba : trophée caché.", "link": "trofeos.html"}, {"n": "Steal the Zorrusso for Randy", "p": "B", "o": "Desbloquea el clonador de llaves y la lista de coches de Randy.|Unlocks the key cloner and Randy's car list.|Débloque le cloneur de clés et la liste de voitures de Randy."}, {"n": "Sinfrontera National Bank", "p": "B"}, {"n": "Security Expert", "p": "B"}, {"n": "Ride or Die", "p": "J"}, {"n": "Company Property", "p": "B", "o": "Las cajas que te quedes serán explosivos para «Hidden Charges».|The crates you keep become explosives for “Hidden Charges”.|Les caisses gardées deviennent des explosifs pour « Hidden Charges »."}, {"n": "The Missing Link", "p": "L", "f": "m"}, {"n": "Safe Word", "p": "B", "f": "mc", "o": "Mismo sistema de abrir cajas fuertes que en «The Cartel Heist».|Same safe cracking as in “The Cartel Heist”.|Même crochetage de coffre que dans « The Cartel Heist »."}, {"n": "Cooties", "p": "L"}, {"n": "Hidden Charges", "p": "B", "o": "Cada carga que pongas da más tiempo en «The Cartel Heist».|Each charge you plant adds time to “The Cartel Heist”.|Chaque charge posée donne plus de temps dans « The Cartel Heist »."}, {"n": "Bricked Up", "p": "B", "f": "m"}, {"n": "The Cartel Heist", "p": "B", "f": "r", "o": "Última del capítulo 3. Haz antes la carrera de Yago y guarda partida.|Last of chapter 3. Race Yago first and save.|Dernière du chapitre 3. Faites avant la course de Yago et sauvegardez."}]}, {"n": 4, "t": "Vice City, Baby!", "m": [{"n": "Ocean Beach", "p": "B", "o": "Desbloquea la habitación 701 del Y Hotel.|Unlocks Room 701 at the Y Hotel.|Débloque la chambre 701 du Y Hotel.", "link": "propiedades.html"}, {"n": "Another Life", "p": "L", "o": "Abre la fiesta de Eddie Acosta.|Opens Eddie Acosta's party.|Ouvre la fête d'Eddie Acosta."}, {"n": "Company Cars", "p": "B", "f": "c", "o": "Un coche para cada uno, el servicio de coches del hotel y el garaje Thompson Court.|A car each, the hotel car service and the Thompson Court garage.|Une voiture chacun, le service voiturier de l'hôtel et le garage Thompson Court.", "link": "propiedades.html"}, {"n": "Lawyer Up", "p": "B"}, {"n": "Party Hard", "p": "B", "o": "Abre «Pay Abe's Fee» y el opcional «Bad Driver» (perdible).|Opens “Pay Abe's Fee” and the optional “Bad Driver” (missable).|Ouvre « Pay Abe's Fee » et la facultative « Bad Driver » (ratable)."}, {"n": "Heavy Lifting", "p": "B", "o": "Abre el opcional «It's A Date».|Opens the optional “It's A Date”.|Ouvre la facultative « It's A Date »."}, {"n": "Photo/Shoot", "p": "B", "o": "Abre el opcional «Dre'Quan's Gift».|Opens the optional “Dre'Quan's Gift”.|Ouvre la facultative « Dre'Quan's Gift »."}, {"n": "Making Gainz", "p": "L", "f": "c", "o": "Haz antes lo que quieras con Jason y Lucia juntos.|Do anything you want with Jason and Lucia together first.|Faites avant ce que vous voulez avec Jason et Lucia ensemble."}, {"n": "Watch It", "p": "J", "f": "c"}, {"n": "Cash Injections", "p": "L"}, {"n": "Amateur Hour", "p": "L"}, {"n": "Too Much Baggage", "p": "J"}, {"n": "Dirty Work", "p": "B"}, {"n": "Adventures in Babysitting", "p": "J", "f": "c"}, {"n": "Fresh Evidence", "p": "J"}, {"n": "Child's Play", "p": "B", "o": "Trofeo Family Matters.|Family Matters trophy.|Trophée Family Matters."}, {"n": "Power Play", "p": "B"}, {"n": "Close Surveillance", "p": "J"}, {"n": "Delivery Method", "p": "J"}, {"n": "Team Building", "p": "L"}, {"n": "Fully Catered", "p": "B"}, {"n": "Headliners", "p": "B", "f": "c", "o": "Trofeo DWNFALL.|DWNFALL trophy.|Trophée DWNFALL."}, {"n": "VCIA Takedown", "p": "B", "f": "m", "o": "Trofeo Hi-Jacked.|Hi-Jacked trophy.|Trophée Hi-Jacked."}, {"n": "Sunset", "p": "B", "f": "r", "o": "Termina lo que tengas pendiente por la ciudad antes de leer el mensaje.|Finish your free-roam plans before picking up the message.|Terminez vos activités en cours avant de lire le message."}, {"n": "Starting From Zero", "p": "B"}]}, {"n": 5, "t": "Top of the World, Ma", "m": [{"n": "Bird in the Hand", "p": "B", "o": "Desbloquea el ático de Tequesta Retreat.|Unlocks the Tequesta Retreat penthouse.|Débloque le penthouse de Tequesta Retreat.", "link": "propiedades.html"}, {"n": "Taking Liberties", "p": "B"}, {"n": "Doggie Bag", "p": "L"}, {"n": "VC Baby", "p": "B", "f": "c"}, {"n": "Operation Savage Glory", "p": "B", "o": "Trofeo Snow Storm.|Snow Storm trophy.|Trophée Snow Storm."}, {"n": "Protective Custody", "p": "B", "f": "r", "o": "Paga antes los 150.000 $ al despacho de Abe y guarda: las dos últimas van seguidas.|Pay Abe's office $150,000 and save first: the last two run back to back.|Payez avant les 150 000 $ au cabinet d'Abe et sauvegardez : les deux dernières s'enchaînent."}, {"n": "The End of the Road", "p": "B", "f": "c", "o": "Desbloquea la lista del 100% y la de trucos. Trofeo You Gotta Know When to Get Off.|Unlocks the 100% checklist and the cheats list. You Gotta Know When to Get Off trophy.|Débloque la liste du 100 % et celle des codes. Trophée You Gotta Know When to Get Off.", "link": "guia-100.html"}]}];
+const MS=[]; CH.forEach(c=>c.m.forEach((m,i)=>MS.push(Object.assign({ch:c.n,i,key:c.n+':'+i,no:MS.length+1},m))));
+let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+const n0=()=>{ S.m=S.m||{}; S.rv=S.rv||{}; }; n0();
+let filt='all', query='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const loc=()=>({es:'es-ES',en:'en-US',fr:'fr-FR'}[lang]);
+const has=m=>!!S.m[m.key];
+const chDone=c=>c.m.every((m,i)=>S.m[c.n+':'+i]);
+const open=c=>c.n===1||S.spo||S.rv[c.n]||c.m.some((m,i)=>S.m[c.n+':'+i])||chDone(CH[c.n-2]);
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(window.ES1000Sync) ES1000Sync.touch(); }
+let tt; function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),2200); }
+function status(){
+  const n=MS.filter(has).length, p=Math.round(n/MS.length*100), cd=CH.filter(chDone).length;
+  ring.style.setProperty('--p',p); pct.textContent=p+'%'; pctl.textContent=L(T.pctl);
+  sline.innerHTML=`<span>${esc(L(T.ms))}: <strong>${n} / ${MS.length}</strong></span><span>${esc(L(T.chs))}: <strong>${cd} / ${CH.length}</strong></span>`;
+  gbars.innerHTML=CH.map(c=>{ const a=c.m.filter((m,i)=>S.m[c.n+':'+i]).length; return `<span>${esc(L(T.ch))} ${c.n}</span><i><b style="width:${(a/c.m.length*100).toFixed(1)}%"></b></i><span>${a}/${c.m.length}</span>`; }).join('');
+  mPct.textContent=p+'%'; mBar.style.width=p+'%'; mTxt.textContent=`${n}/${MS.length}`;
+}
+function flags(m){ const f=m.f||''; return (f.includes('s')?`<span class="tag">${esc(L(T.fs))}</span>`:'')+(f.includes('c')?`<span class="tag ed">${esc(L(T.fc))}</span>`:'')+(f.includes('m')?`<span class="tag miss">${esc(L(T.fm))}</span>`:'')+(f.includes('r')?`<span class="tag q">${esc(L(T.fr))}</span>`:''); }
+function row(m){
+  const id='ms:'+m.key, on=has(m);
+  return `<div class="ms${on?' done':''}" data-k="${m.key}"><span class="num">${String(m.no).padStart(2,'0')}</span>
+   <div class="tt"><label><input type="checkbox" ${on?'checked':''} aria-label="${esc(L(T.done1))}"><b>${esc(m.n)}</b></label><span class="who ${m.p}">${esc(L(T[m.p]))}</span>${flags(m)}</div>
+   <div class="body">${m.o?`<p>${esc(L(m.o))}</p>`:''}${ESShots.cover(id,m.n)}<div class="links">${m.link?`<a href="${m.link}">${esc(L(T.open))}</a>`:''}${ESShots.button(id)}</div>${ESShots.thumbs(id)}</div></div>`;
+}
+function match(m){
+  const on=has(m), f=m.f||'';
+  if(filt==='pend'&&on) return false; if(filt==='done'&&!on) return false;
+  if(filt==='c'&&!f.includes('c')) return false; if(filt==='r'&&!f.includes('r')) return false; if(filt==='m'&&!f.includes('m')) return false;
+  return !query||norm(m.n+' '+(m.o?L(m.o):'')).includes(query);
+}
+let openState={};
+function renderList(){
+  const out=CH.map(c=>{
+    const a=c.m.filter((m,i)=>S.m[c.n+':'+i]).length, vis=open(c);
+    const items=vis?MS.filter(m=>m.ch===c.n&&match(m)):[];
+    if(vis&&(filt!=='all'||query)&&!items.length) return '';
+    const isOpen=openState[c.n]!==undefined?openState[c.n]:(vis&&!chDone(c));
+    return `<details class="chap" data-c="${c.n}" ${isOpen||(filt!=='all'||query)?'open':''}><summary><h3>${esc(L(T.ch))} ${c.n} · ${vis?esc(c.t):'???'}</h3><span class="cbar"><b style="width:${(a/c.m.length*100).toFixed(1)}%"></b></span><small>${a}/${c.m.length}</small></summary>
+      <div class="inner">${vis?items.map(row).join(''):`<div class="veil"><p>${esc(L(T.veil))}</p><button class="reveal" data-rv="${c.n}">${esc(L(T.reveal))}</button></div>`}</div></details>`;
+  }).join('');
+  list.innerHTML=out||`<p class="sub">${esc(L(T.none))}</p>`;
+  list.querySelectorAll('details.chap').forEach(d=>d.addEventListener('toggle',()=>{ openState[d.dataset.c]=d.open; }));
+  list.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{ S.rv[b.dataset.rv]=1; openState[b.dataset.rv]=true; save(); renderList(); });
+  list.querySelectorAll('.ms').forEach(el=>{
+    const cb=el.querySelector('input'); const k=el.dataset.k, c=CH[+k.split(':')[0]-1];
+    cb.onchange=()=>{ const was=chDone(c); if(cb.checked) S.m[k]=1; else delete S.m[k]; save(); status(); const y=scrollY; renderList(); scrollTo(0,y); if(!was&&chDone(c)) toast('✓ '+L(T.ch)+' '+c.n+' · '+L(T.chDone)); };
+    ESShots.bind(el);
+  });
+}
+function renderOpts(){
+  opts.innerHTML=`<div><small>${esc(L(T.spo))}</small><div class="chips"><button data-sp="0" aria-pressed="${!S.spo}">${esc(L(T.spoOff))}</button><button data-sp="1" aria-pressed="${!!S.spo}">${esc(L(T.spoOn))}</button></div></div>`;
+  opts.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{ S.spo=b.dataset.sp==='1'?1:0; if(!S.spo) S.rv={}; save(); renderOpts(); renderList(); });
+}
+function cloudUI(st){
+  const box=document.getElementById('cloud'); if(!box||!window.ES1000Sync) return; const sy=ES1000Sync;
+  if(!sy.signedIn){ box.innerHTML=`<button class="btn pri" id="cIn">${esc(L(T.cIn))}</button><span>${esc(L(T.cOff))}</span>`; document.getElementById('cIn').onclick=openLogin; return; }
+  const cls=st==='ok'?'ok':st==='busy'?'busy':(st==='err'||st==='notable')?'err':'';
+  const msg=st==='ok'?L(T.cOk):st==='busy'?L(T.cBusy):st==='notable'?L(T.cNoTable):st==='err'?L(T.cErr):'';
+  box.innerHTML=`<span class="dot ${cls}"></span><span>${esc(msg)} · ${esc(sy.email)}</span><button class="btn" id="cOut">${esc(L(T.cOut))}</button>`;
+  document.getElementById('cOut').onclick=()=>sy.logout();
+}
+function openLogin(){
+  lT.textContent=L(T.lT); lX.textContent=L(T.lX); lE.placeholder=L(T.lE); lP.placeholder=L(T.lP); lGo.textContent=L(T.lGo); lC.textContent=L(T.cancel); lNew.textContent=L(T.lNew); lErr.hidden=true; lP.value='';
+  lC.onclick=()=>lgn.close();
+  lF.onsubmit=async e=>{ e.preventDefault(); lGo.disabled=true; try{ await ES1000Sync.login(lE.value.trim(),lP.value); lP.value=''; lgn.close(); toast(L(T.welcome)); }catch(err){ lErr.textContent=L(T.lBad); lErr.hidden=false; } lGo.disabled=false; };
+  lgn.showModal(); setTimeout(()=>lE.focus(),50);
+}
+function render(){
+  document.documentElement.lang=lang; document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  back.textContent=L(T.back); h1.innerHTML=L(T.h1); sub.textContent=L(T.sub); note.textContent=L(T.note); hFaq.textContent=L(T.hFaq); hHow.textContent=L(T.hHow);
+  document.getElementById('q').placeholder=L(T.search);
+  facts.innerHTML=FACTS.map(([a,b])=>`<div><b>${esc(L(a))}</b>${esc(L(b))}</div>`).join('');
+  legend.innerHTML=`<span class="who J">${esc(T.J)}</span><span class="who L">${esc(T.L)}</span><span class="who B">${esc(L(T.B))}</span><span class="tag ed">${esc(L(T.fc))}</span><span class="tag miss">${esc(L(T.fm))}</span><span class="tag q">${esc(L(T.fr))}</span>`;
+  fchips.innerHTML=[['all',T.all],['pend',T.pend],['done',T.done],['c',T.fC],['m',T.fM],['r',T.fR]].map(([k,n])=>`<button data-f="${k}" aria-pressed="${filt===k}">${esc(L(n))}</button>`).join('');
+  fchips.querySelectorAll('button').forEach(b=>b.onclick=()=>{ filt=b.dataset.f; render(); });
+  faq.innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(L(q))}</summary><p>${esc(L(a))}</p></details>`).join('');
+  cloudUI(window.ES1000Sync?ES1000Sync.state:'off');
+  status(); renderOpts(); renderList();
+}
+const reload=()=>{ try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){S={}} n0(); };
+document.getElementById('q').oninput=e=>{ query=norm(e.target.value.trim()); renderList(); };
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('leonida-lang',lang)}catch(e){} render(); });
+window.addEventListener('storage',e=>{ if(e.key===KEY){ reload(); render(); } });
+const io=new IntersectionObserver(es=>es.forEach(e=>mini.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0))); io.observe(document.querySelector('.status'));
+ESShots.init({L,loc,toast,name:id=>{ const m=MS.find(x=>'ms:'+x.key===id); return m?m.n:id; },own:id=>id.startsWith('ms:'),refresh:()=>renderList(),admBox:document.getElementById('adm')});
+render();
+if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed){ reload(); render(); } else cloudUI(st); }); ES1000Sync.pull(); }
+</script>
+<script src="menu.js" data-bar></script>
+</body>
+</html>
