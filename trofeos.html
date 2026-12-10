@@ -105,6 +105,16 @@
   .gr.p{background:linear-gradient(135deg,#e6ecf7,#8fa3c4);color:#1b2333}.gr.g{background:linear-gradient(135deg,#ffe28a,#c99318);color:#3a2500}.gr.s{background:linear-gradient(135deg,#f1f4f8,#9aa5b4);color:#222}.gr.b{background:linear-gradient(135deg,#f0b585,#9b5a2c);color:#2a1406}
   .card h4 .nm{flex:1;min-width:0}
   .off-d{font-style:italic;color:#c9d3df!important}
+  .card.hi{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start}
+  .tico{width:88px;height:88px;border-radius:12px;display:block;background:#241a3a;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:zoom-in;object-fit:cover}
+  .tico.ph{display:grid;place-items:center;font-size:28px;color:rgba(255,255,255,.25);border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.02);box-shadow:none;cursor:default}
+  .card.done .tico:not(.ph){box-shadow:0 0 0 2px rgba(255,211,107,.6),0 4px 14px rgba(0,0,0,.45)}
+  @media (max-width:520px){ .card.hi{grid-template-columns:64px minmax(0,1fr);gap:12px} .tico{width:64px;height:64px;border-radius:10px} }
+  dialog#zoom{border:0;padding:0;background:transparent;max-width:94vw}
+  dialog#zoom,dialog#zoom:focus,dialog#zoom:focus-visible{outline:none}
+  dialog#zoom::backdrop{background:rgba(0,0,0,.82)}
+  dialog#zoom img{display:block;width:min(448px,90vw);height:auto;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  dialog#zoom p{color:#fff;text-align:center;font-weight:700;margin:12px 0 0}
   .spo{filter:blur(7px);user-select:none;cursor:pointer;transition:filter .2s}
   .reveal{font:600 12px Inter,system-ui,sans-serif;border:1px dashed rgba(255,255,255,.25);background:transparent;color:#c9d3df;border-radius:9px;padding:5px 10px;cursor:pointer;margin-top:8px}
   .auto{font-size:12.5px;color:#86efac;margin-top:6px}
@@ -152,6 +162,7 @@
 
 <dialog id="lgn"><h3 id="lT" style="margin-top:0"></h3><p id="lX" style="color:#aab3c0;font-size:14px"></p><form id="lF"><input type="email" id="lE" autocomplete="email" required><input type="password" id="lP" autocomplete="current-password" required><p id="lErr" style="color:#f87171;font-size:13px;margin:4px 0" hidden></p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><a id="lNew" href="mapa.html" style="margin-right:auto;font-size:13px;align-self:center"></a><button type="button" class="btn" id="lC"></button><button class="btn pri" id="lGo"></button></div></form></dialog>
 <div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
+<dialog id="zoom" onclick="this.close()"><img alt=""><p></p></dialog>
 <div class="toast" id="toast"></div>
 <script src="sync.js?v=20261210e"></script>
 <script src="capturas.js?v=20261210e"></script>
@@ -173,7 +184,7 @@ const T={
  hHow:'Lo esencial|The essentials|L\'essentiel', hRoad:'Hoja de ruta al platino|Road to the Platinum|Route vers le platine', hFaq:'Preguntas frecuentes|FAQ|Questions fréquentes',
  fromSf:'Según tu página de Extraños y locos: {n}/8 tramas que cuentan.|From your Strangers & Freaks page: {n}/8 counting strands.|D\'après votre page Étrangers et fêlés : {n}/8 séries qui comptent.', fromPr:'Según tu página de Propiedades: {n}/8 garajes comprados.|From your Properties page: {n}/8 garages bought.|D\'après votre page Propriétés : {n}/8 garages achetés.',
  unlocked:'¡Platino desbloqueado! Eres una leyenda de Leonida.|Platinum unlocked! You are a Leonida Legend.|Platine débloqué ! Vous êtes une légende de Leonida.', none:'Nada que mostrar con este filtro.|Nothing to show with this filter.|Rien à afficher avec ce filtre.',
- note:'Guía de fans no oficial. Los nombres, descripciones, grados y gamerscore son los de la lista oficial que PlayStation y Xbox publicaron el 18 de noviembre de 2026 (se muestran en inglés, tal y como aparecen en las listas oficiales). Las explicaciones de cómo conseguirlos son nuestras y las hemos contrastado con varias guías de la comunidad. Grand Theft Auto VI es una marca de Take-Two Interactive. PlayStation es una marca de Sony Interactive Entertainment y Xbox, de Microsoft.|Unofficial fan guide. Names, descriptions, grades and Gamerscore come from the official list PlayStation and Xbox published on 18 November 2026. The how-to explanations are our own, cross-checked against several community guides. Grand Theft Auto VI is a trademark of Take-Two Interactive. PlayStation is a trademark of Sony Interactive Entertainment and Xbox of Microsoft.|Guide de fans non officiel. Noms, descriptions, grades et gamerscore viennent de la liste officielle publiée par PlayStation et Xbox le 18 novembre 2026 (affichés en anglais, comme dans les listes officielles). Les explications sont les nôtres, recoupées avec plusieurs guides. Grand Theft Auto VI est une marque de Take-Two Interactive. PlayStation est une marque de Sony Interactive Entertainment et Xbox de Microsoft.',
+ note:'Guía de fans no oficial. Los nombres, descripciones, grados y gamerscore son los de la lista oficial que PlayStation y Xbox publicaron el 18 de noviembre de 2026 (se muestran en inglés, tal y como aparecen en las listas oficiales). Las explicaciones de cómo conseguirlos son nuestras y las hemos contrastado con varias guías de la comunidad. Los iconos de los trofeos son de Rockstar Games; los mostramos ampliados para que se vean mejor. Grand Theft Auto VI es una marca de Take-Two Interactive. PlayStation es una marca de Sony Interactive Entertainment y Xbox, de Microsoft.|Unofficial fan guide. Names, descriptions, grades and Gamerscore come from the official list PlayStation and Xbox published on 18 November 2026. The how-to explanations are our own, cross-checked against several community guides. Trophy icons belong to Rockstar Games; we show them enlarged so they look sharper. Grand Theft Auto VI is a trademark of Take-Two Interactive. PlayStation is a trademark of Sony Interactive Entertainment and Xbox of Microsoft.|Guide de fans non officiel. Noms, descriptions, grades et gamerscore viennent de la liste officielle publiée par PlayStation et Xbox le 18 novembre 2026 (affichés en anglais, comme dans les listes officielles). Les explications sont les nôtres, recoupées avec plusieurs guides. Les icônes des trophées appartiennent à Rockstar Games ; nous les affichons agrandies. Grand Theft Auto VI est une marque de Take-Two Interactive. PlayStation est une marque de Sony Interactive Entertainment et Xbox de Microsoft.',
  cIn:'☁ Sincronizar|☁ Sync|☁ Synchroniser', cOff:'Guarda tu progreso en tu cuenta y úsalo en el móvil y en el ordenador.|Save your progress to your account and use it on phone and computer.|Enregistrez votre progression sur votre compte.', cOk:'Sincronizado|Synced|Synchronisé', cBusy:'Sincronizando…|Syncing…|Synchronisation…', cErr:'No se pudo sincronizar. Se guarda en este navegador.|Could not sync. Saved in this browser.|Synchronisation impossible.', cNoTable:'La sincronización no está activa en el servidor.|Sync is not enabled on the server.|Synchronisation non activée.', cOut:'Salir|Sign out|Déconnexion',
  lT:'Entra con tu cuenta|Sign in|Connexion', lX:'Es la misma cuenta del mapa y de la Guía 100%.|It is the same account as the map and the 100% guide.|C\'est le même compte que la carte et le guide 100 %.', lE:'Correo|Email|E-mail', lP:'Contraseña|Password|Mot de passe', lGo:'Entrar|Sign in|Se connecter', lNew:'¿No tienes cuenta? Créala en el mapa (👤)|No account? Create one on the map (👤)|Pas de compte ? Créez-le sur la carte (👤)', lBad:'Correo o contraseña incorrectos|Wrong email or password|E-mail ou mot de passe incorrect', welcome:'☁ Progreso sincronizado|☁ Progress synced|☁ Progression synchronisée', cancel:'Cancelar|Cancel|Annuler'
 };
@@ -207,6 +218,7 @@ const loc=()=>({es:'es-ES',en:'en-US',fr:'fr-FR'}[lang]);
 const grp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,lang==='en'?',':lang==='fr'?' ':'.');
 const others=()=>TR.filter(t=>t.id!=='plat');
 const has=t=>t.id==='plat'?others().every(o=>S.t[o.id]):!!S.t[t.id];
+const TIMG=new Set(["100", "arcade", "bank", "bowling", "boxes", "ch3", "chall", "choices", "gun", "hijack", "paradise", "retail", "sf", "sneak", "snow", "spend", "truck", "ufo", "vaults", "waink"]);
 const shown=t=>!t.h||S.spo||S.rv[t.id]||has(t);
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(window.ES1000Sync) ES1000Sync.touch(); }
 let tt; function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),2200); }
@@ -235,14 +247,15 @@ function card(t){
   if(t.id==='sf') extra=`<div class="auto">✓ ${esc(L(T.fromSf).replace('{n}',sfCount()))}</div>`;
   if(t.id==='boxes') extra=`<div class="auto">✓ ${esc(L(T.fromPr).replace('{n}',boxCount()))}</div>`;
   const tags=(t.h?`<span class="tag">${esc(L(T.hidden))}</span>`:'')+(t.m?`<span class="tag miss">${esc(L(T.miss))}</span>`:'')+(S.pf==='xb'?'':`<span class="tag">${t.x} G</span>`);
-  return `<article class="card${on?' done':''}" data-t="${t.id}">
+  const ic=TIMG.has(t.id)?`<img class="tico${vis?'':' spo'}" src="img/trofeos/${t.id}.webp" width="88" height="88" loading="lazy" alt="${vis?esc(t.n):''}">`:`<span class="tico ph" aria-hidden="true">🏆</span>`;
+  return `<article class="card hi${on?' done':''}" data-t="${t.id}">${ic}<div class="tb">
    <h4>${S.pf==='xb'?'':badge(t)}<span class="nm${vis?'':' spo'}">${esc(t.n)}</span>${S.pf==='xb'?badge(t):''}</h4>
    <div class="links" style="margin-top:6px">${tags}</div>
    <div class="${vis?'':'spo'}"><p class="off-d">“${esc(t.d)}”</p><p>${esc(L(t.w))}</p>${extra}</div>
    ${vis?'':`<button class="reveal">${esc(L(T.show))}</button>`}
    ${t.id==='plat'?`<p class="small">${esc(L(T.auto))}</p>`:`<label class="own"><input type="checkbox" ${on?'checked':''}> ${esc(L(T.got1))}</label>`}
    ${vis?`<div class="links">${links}${ESShots.button(id)}</div>${ESShots.thumbs(id)}`:''}
-  </article>`;
+  </div></article>`;
 }
 function match(t){
   const on=has(t);
@@ -258,6 +271,7 @@ function bind(el){
   const t=TR.find(x=>x.id===el.dataset.t);
   const r=()=>{ S.rv[t.id]=1; save(); const y=scrollY; renderList(); scrollTo(0,y); };
   el.querySelectorAll('.reveal,.spo').forEach(b=>b.onclick=r);
+  const zi=el.querySelector('img.tico:not(.spo)'); if(zi) zi.onclick=()=>{ const d=document.getElementById('zoom'); d.querySelector('img').src=zi.src; d.querySelector('img').alt=t.n; d.querySelector('p').textContent=t.n; d.showModal(); };
   const cb=el.querySelector('.own input');
   if(cb) cb.onchange=()=>{ const before=has(TR[0]); if(cb.checked) S.t[t.id]=1; else delete S.t[t.id]; save(); status(); const y=scrollY; renderList(); scrollTo(0,y); if(!before&&has(TR[0])) toast('🏆 Vice Got a Price! · '+L(T.unlocked)); };
   ESShots.bind(el);
