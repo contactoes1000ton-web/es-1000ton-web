@@ -699,7 +699,7 @@ setInterval(()=>{ if(mode==='auto') applyMode(true); },60000);
 applyMode(true);
 /* arranque */
 resize(); new ResizeObserver(resize).observe(stage);
-fetch('mapa/datos.json?v=c78c75d8').then(r=>r.json()).then(D=>{
+fetch('mapa/datos.json?v=1ed1b8a1').then(r=>r.json()).then(D=>{
   G=D.groups; STR=D.strs; ALIAS=D.alias||{}; migFound();
   const IOV={ff_scoop:'container',ff_event:'alert',ff_shipwreck:'wreck',veh_boats:'boatp',standout_vehicles:'car',ff_standout:'car',ff_weapon_u:'gun',ff_armor:'vest',ff_doubloon:'coin',native_region_electric_chargers:'plug',native_ahol_street_art:'trash',native_unique_playlists:'disc',ff_parking:'parking',ff_egg:'egg',native_skunk_ape_mystery:'foot',native_tattoos:'tattoo'};
   C=[{id:'reg',g:0,n:'Regiones de Leonida|Leonida regions|Régions de Leonida',i:'map',c:'#8b5cf6',col:0,on:1,cnt:6}].concat(D.cats.map(c=>({...c,i:IOV[c.id]||c.i,cnt:0})));
