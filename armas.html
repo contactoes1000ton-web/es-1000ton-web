@@ -61,7 +61,7 @@
 </head>
 <body>
 <main>
-<div class="top"><a class="back" href="index.html" id="back"></a><div class="lang" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div></div>
+<div class="top"><a class="back" href="./" id="back"></a><div class="lang" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div></div>
 <h1 id="h1"></h1>
 <p class="sub" id="sub"></p>
 <div class="bar"><input id="q" type="search" autocomplete="off"><div class="chips" id="chips"></div></div>
@@ -319,6 +319,6 @@ document.getElementById('q').oninput=e=>{ q=norm(e.target.value.trim()); render(
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('leonida-lang',lang)}catch(e){} render(); });
 render();
 </script>
-<script src="menu.js?v=20261210e" data-bar></script>
+<script src="menu.js?v=20261210f" data-bar></script>
 </body>
 </html>

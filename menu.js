@@ -135,7 +135,7 @@ let bar;
 function renderBar(){
   if(!bar) return;
   const quick=GROUPS[0].items.concat([GROUPS[1].items[0],GROUPS[2].items[0]]);
-  bar.innerHTML=`<a class="esm-brand" href="index.html"><img src="img/logo.webp" alt=""><span>ES-1000TON</span></a><nav class="esm-quick" aria-label="${esc(L(T.menu))}">${quick.filter(i=>i.id!=='map').map(i=>`<a href="${i.href}"${cur(i)?' aria-current="page"':''}>${i.ico} ${esc(L(i.n))}</a>`).join('')}</nav>${btnHTML()}<a class="esm-btn esm-map" href="mapa.html">${esc(L(T.map))}</a>`;
+  bar.innerHTML=`<a class="esm-brand" href="./"><img src="img/logo.webp" alt=""><span>ES-1000TON</span></a><nav class="esm-quick" aria-label="${esc(L(T.menu))}">${quick.filter(i=>i.id!=='map').map(i=>`<a href="${i.href}"${cur(i)?' aria-current="page"':''}>${i.ico} ${esc(L(i.n))}</a>`).join('')}</nav>${btnHTML()}<a class="esm-btn esm-map" href="mapa.html">${esc(L(T.map))}</a>`;
 }
 if(ME&&ME.hasAttribute('data-bar')){
   bar=document.createElement('header'); bar.className='esm-bar';
