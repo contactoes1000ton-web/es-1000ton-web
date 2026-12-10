@@ -59,5 +59,11 @@
     if(!r.ok) throw new Error('get'+r.status); return r.blob(); }
   async function stDel(path){ const at=await token(); if(!at) return;
     await fetch(SB_URL+'/storage/v1/object/capturas',{method:'DELETE',headers:{apikey:SB_KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({prefixes:[path]})}).catch(()=>{}); }
-  window.ES1000Sync={stUp,stGet,stDel,pull,push,touch,login,logout,on:f=>{ subs.push(f); f(state,info); },get state(){ return state; },get email(){ const s=sess(); return s&&s.email||''; },get signedIn(){ return !!sess(); }};
+  /* peticiones públicas (sin sesión usan la clave pública) */
+  async function any(path,opt={}){ const at=await token().catch(()=>null);
+    const r=await fetch(SB_URL+path,Object.assign({},opt,{headers:Object.assign({apikey:SB_KEY,Authorization:'Bearer '+(at||SB_KEY)},opt.headers||{})}));
+    if(!r.ok){ const e=new Error('http'+r.status); if(r.status===404) e.notable=1; throw e; }
+    const ct=r.headers.get('content-type')||''; return r.status===204||r.status===201?null:/json/.test(ct)?r.json():r.blob(); }
+  const stAny=path=>any('/storage/v1/object/authenticated/capturas/'+path);
+  window.ES1000Sync={req,any,stAny,stUp,stGet,stDel,uid:async()=>{ const at=await token(); return at?uid(at):null; },pull,push,touch,login,logout,on:f=>{ subs.push(f); f(state,info); },get state(){ return state; },get email(){ const s=sess(); return s&&s.email||''; },get signedIn(){ return !!sess(); }};
 })();
