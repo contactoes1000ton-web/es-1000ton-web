@@ -160,8 +160,8 @@
 <dialog id="dlg"><h3 id="dTitle" style="margin-top:0"></h3><p id="dText" style="color:#aab3c0;font-size:14px"></p><textarea id="dArea" spellcheck="false"></textarea><div class="acts" id="dActs"></div></dialog>
 <div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
 <div class="toast" id="toast"></div>
-<script src="sync.js?v=20261210i"></script>
-<script src="capturas.js?v=20261210i"></script>
+<script src="sync.js?v=20261210j"></script>
+<script src="capturas.js?v=20261210j"></script>
 
 <script>
 let lang='es'; try{lang=localStorage.getItem('leonida-lang')||''}catch(e){} if(!['es','en','fr'].includes(lang)) lang=(navigator.language||'es').slice(0,2); if(!['es','en','fr'].includes(lang)) lang='es';
@@ -401,6 +401,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>mini.classList.toggle('on',!
 io.observe(document.querySelector('.status'));
 render();
 </script>
-<script src="menu.js?v=20261210i" data-bar></script>
+<script src="menu.js?v=20261210j" data-bar></script>
 </body>
 </html>
