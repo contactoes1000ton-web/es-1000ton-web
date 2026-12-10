@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía GTA 6 al 100%: lista interactiva de los 35 requisitos | ES-1000TON</title>
+<meta name="description" content="Cómo completar GTA VI al 100%: los 35 requisitos del menú de progreso, cuánto vale cada uno, consejos y una lista interactiva que guarda tu avance.">
+<link rel="canonical" href="https://contactoes1000ton-web.github.io/es-1000ton-web/guia-100.html">
+<meta property="og:title" content="Guía GTA 6 al 100% | ES-1000TON">
+<meta property="og:description" content="Los 35 requisitos del 100% de GTA VI con lista interactiva y barra de progreso.">
+<meta property="og:image" content="https://contactoes1000ton-web.github.io/es-1000ton-web/og.jpg">
+<meta name="theme-color" content="#050507">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#050507;color:#eef0f4;font:16px/1.6 Inter,system-ui,sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+  a{color:#ff7ab0}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .back{text-decoration:none;color:#c9d3df}
+  .lang{display:flex;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.14);border-radius:999px}
+  .lang button{border:0;background:transparent;color:#c9d3df;font:600 12px Inter,system-ui,sans-serif;padding:5px 10px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:#fff;color:#000}
+  h1{font-size:clamp(1.9rem,5vw,3rem);margin:0 0 6px;letter-spacing:-.01em;line-height:1.15}
+  h1 em{font-style:normal;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:1.35rem;margin:38px 0 12px}
+  .sub{color:#9aa3b2;margin:0 0 22px;max-width:780px}
+  .panel{border:1px solid rgba(255,255,255,.1);border-radius:20px;background:rgba(255,255,255,.03);padding:22px}
+  .status{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;}
+  .ring{--p:0;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff3d8b 0, #ff9a3d calc(var(--p)*0.5%), #ffd36b calc(var(--p)*1%), rgba(255,255,255,.08) 0)}
+  .ring div{width:118px;height:118px;border-radius:50%;background:#0c0c10;display:grid;place-items:center;text-align:center}
+  .ring b{font-size:2.1rem;line-height:1}
+  .ring small{display:block;color:#9aa3b2;font-size:11px;margin-top:4px;letter-spacing:.04em;text-transform:uppercase}
+  .sline{display:flex;flex-wrap:wrap;gap:6px 18px;color:#c9d3df;font-size:14px;margin-bottom:10px}
+  .sline strong{color:#fff}
+  .gb{display:grid;grid-template-columns:minmax(120px,190px) 1fr 62px;gap:6px 12px;align-items:center;font-size:13.5px;color:#c9d3df}
+  .gb i,.it .pb{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+  .gb i b,.it .pb b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b);transition:width .3s}
+  .gb span:last-child{text-align:right;color:#8f98a6}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 14px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chips button,.btn{padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#dfe5ee;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+  .chips button[aria-pressed="true"]{background:linear-gradient(90deg,#ff3d8b,#ff9a3d);border-color:transparent;color:#1a0710}
+  .tools{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .grp{margin-top:26px}
+  .grp h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:1.1rem;margin:0 0 10px}
+  .grp h3 span{color:#8f98a6;font-size:13px;font-weight:600}
+  .it{display:grid;grid-template-columns:34px 1fr auto;gap:4px 14px;align-items:start;padding:14px 16px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(255,255,255,.025);margin-bottom:8px}
+  .it.done{border-color:rgba(255,211,107,.35);background:rgba(255,211,107,.05)}
+  .chk{width:30px;height:30px;border-radius:9px;border:2px solid rgba(255,255,255,.25);background:transparent;color:#1a0710;font:800 16px Inter,system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;margin-top:2px}
+  .it.done .chk{background:linear-gradient(135deg,#ff9a3d,#ffd36b);border-color:transparent}
+  .it h4{margin:0;font-size:1rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .w{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#c9d3df}
+  .it p{margin:2px 0 0;color:#aab3c0;font-size:14px}
+  .it .pb{margin-top:8px}
+  .ctr{display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .ctr button{width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#fff;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
+  .ctr input{width:86px;padding:6px 8px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;font:600 14px Inter,system-ui,sans-serif;text-align:right}
+  .ctr span{color:#8f98a6;font-size:13px}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .links a{font:700 12.5px Inter,system-ui,sans-serif;text-decoration:none;padding:5px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);color:#fff}
+  .warn{color:#ffd36b;font-size:13px;margin-top:4px}
+  ol.route{padding-left:22px;color:#c9d3df}
+  ol.route li{margin-bottom:8px}
+  .faq details{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 16px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+  .faq summary{cursor:pointer;font-weight:700}
+  .faq p{color:#aab3c0;margin:8px 0 0}
+  .note{margin-top:30px;color:#8f98a6;font-size:13px}
+  .mini{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px max(16px,calc(50% - 520px));background:rgba(10,10,14,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;transform:translateY(-110%);transition:transform .25s}
+  .mini.on{transform:none}
+  .mini b{font-size:1.05rem;min-width:52px}
+  .mini i{flex:1;display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+  .mini i b{display:block;height:100%;min-width:0;border-radius:9px;background:linear-gradient(90deg,#ff3d8b,#ff9a3d,#ffd36b);transition:width .3s}
+  .mini span{color:#9aa3b2;white-space:nowrap}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+  .toast.on{opacity:1}
+  dialog{border:1px solid rgba(255,255,255,.16);border-radius:18px;background:#0e0e13;color:#eef0f4;max-width:min(560px,94vw);padding:22px}
+  dialog::backdrop{background:rgba(0,0,0,.7)}
+  dialog textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;font:13px ui-monospace,monospace;padding:10px}
+  dialog .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+  .pri{background:linear-gradient(90deg,#ff3d8b,#ff9a3d)!important;color:#1a0710!important;border-color:transparent!important}
+  @media (max-width:640px){
+    .status{grid-template-columns:1fr;justify-items:center}
+    .it{grid-template-columns:34px 1fr}
+    .ctr{grid-column:2}
+    .gb{grid-template-columns:110px 1fr 54px}
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="back" href="index.html" id="back"></a><div class="lang" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="en">EN</button><button data-lang="fr">FR</button></div></div>
+<h1 id="h1"></h1>
+<p class="sub" id="sub"></p>
+
+<section class="panel status" aria-live="polite">
+  <div class="ring" id="ring"><div><span><b id="pct">0%</b><small id="pctl"></small></span></div></div>
+  <div>
+    <div class="sline" id="sline"></div>
+    <div class="gb" id="gbars"></div>
+  </div>
+</section>
+
+<div class="bar">
+  <div class="chips" id="fchips"></div>
+  <div class="tools"><button class="btn" id="bExp"></button><button class="btn" id="bImp"></button><button class="btn" id="bRst"></button></div>
+</div>
+
+<div id="list"></div>
+
+<h2 id="hRoute"></h2>
+<ol class="route" id="route"></ol>
+
+<h2 id="hFaq"></h2>
+<div class="faq" id="faq"></div>
+
+<p class="note" id="note"></p>
+</main>
+
+<dialog id="dlg"><h3 id="dTitle" style="margin-top:0"></h3><p id="dText" style="color:#aab3c0;font-size:14px"></p><textarea id="dArea" spellcheck="false"></textarea><div class="acts" id="dActs"></div></dialog>
+<div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
+<div class="toast" id="toast"></div>
+
+<script>
+let lang='es'; try{lang=localStorage.getItem('leonida-lang')||''}catch(e){} if(!['es','en','fr'].includes(lang)) lang=(navigator.language||'es').slice(0,2); if(!['es','en','fr'].includes(lang)) lang='es';
+const L=s=>{ const a=String(s).split('|'); return a[{es:0,en:1,fr:2}[lang]]||a[0]; };
+const KEY='es1000ton-100';
+const T={
+ back:'← Volver a ES-1000TON|← Back to ES-1000TON|← Retour à ES-1000TON',
+ h1:'Guía para completar <em>GTA 6 al 100%</em>|<em>GTA 6 100%</em> completion guide|Guide pour finir <em>GTA 6 à 100 %</em>',
+ sub:'Los 35 requisitos que pide el menú de 100% de GTA VI, cuánto vale cada uno y consejos para conseguirlos. Marca tu avance: se guarda en este navegador.|The 35 requirements GTA VI\'s 100% menu asks for, what each one is worth and tips to get them. Track your progress: it is saved in this browser.|Les 35 conditions du menu 100 % de GTA VI, leur valeur et des conseils pour les remplir. Suivez votre progression : elle est enregistrée dans ce navigateur.',
+ pctl:'como en el juego|as in game|comme en jeu',
+ reqs:'Requisitos|Requirements|Conditions', partial:'Avance real|Real progress|Progression réelle', left:'Te faltan|Remaining|Il reste',
+ all:'Todos|All|Tous', pend:'Pendientes|Pending|À faire', done:'Completados|Completed|Terminés',
+ exp:'⤓ Copia de seguridad|⤓ Backup|⤓ Sauvegarde', imp:'⤒ Restaurar|⤒ Restore|⤒ Restaurer', rst:'↺ Reiniciar|↺ Reset|↺ Réinitialiser',
+ expT:'Copia de seguridad|Backup|Sauvegarde', expX:'Copia este código y guárdalo. Pégalo en «Restaurar» en otro navegador o dispositivo.|Copy this code and keep it. Paste it into “Restore” on another browser or device.|Copiez ce code et gardez-le. Collez-le dans « Restaurer » sur un autre navigateur ou appareil.',
+ impT:'Restaurar progreso|Restore progress|Restaurer la progression', impX:'Pega aquí el código de tu copia de seguridad.|Paste your backup code here.|Collez ici votre code de sauvegarde.',
+ rstT:'¿Reiniciar todo?|Reset everything?|Tout réinitialiser ?', rstX:'Se borrará tu progreso guardado en este navegador. No se puede deshacer.|Your progress saved in this browser will be deleted. This cannot be undone.|Votre progression enregistrée dans ce navigateur sera supprimée. Action irréversible.',
+ copy:'Copiar|Copy|Copier', close:'Cerrar|Close|Fermer', load:'Restaurar|Restore|Restaurer', yes:'Sí, reiniciar|Yes, reset|Oui, réinitialiser', cancel:'Cancelar|Cancel|Annuler',
+ copied:'✓ Copiado|✓ Copied|✓ Copié', loaded:'✓ Progreso restaurado|✓ Progress restored|✓ Progression restaurée', bad:'Código no válido|Invalid code|Code invalide', reset:'↺ Progreso reiniciado|↺ Progress reset|↺ Progression réinitialisée', saved:'✓ Guardado|✓ Saved|✓ Enregistré', full:'🏆 ¡100%! Trofeo «A Long Road» desbloqueado|🏆 100%! “A Long Road” trophy unlocked|🏆 100 % ! Trophée « A Long Road » débloqué',
+ map:'🗺 Ver en el mapa|🗺 Show on the map|🗺 Voir sur la carte', weap:'🔫 Armas|🔫 Weapons|🔫 Armes', of:'de|of|sur',
+ hRoute:'Ruta recomendada|Recommended route|Itinéraire conseillé', hFaq:'Preguntas frecuentes|FAQ|Questions fréquentes',
+ note:'Guía de fans no oficial. Rockstar Games no publica la lista del 100% fuera del juego: los requisitos y sus pesos salen del menú del propio juego (Mapa › Progreso › Estadísticas › 100%) y los hemos contrastado con varias guías de la comunidad. Si una actualización del juego cambia alguna cifra, la corregiremos. Grand Theft Auto VI es una marca de Take-Two Interactive.|Unofficial fan guide. Rockstar Games does not publish the 100% list outside the game: the requirements and weights come from the in-game menu (Map › Progress › Stats › 100% Completion) and were cross-checked against several community guides. If a game update changes a number, we will fix it. Grand Theft Auto VI is a trademark of Take-Two Interactive.|Guide de fans non officiel. Rockstar Games ne publie pas la liste du 100 % hors du jeu : les conditions et leurs poids viennent du menu du jeu (Carte › Progression › Statistiques › 100 %) et ont été recoupés avec plusieurs guides de la communauté. Si une mise à jour change un chiffre, nous le corrigerons. Grand Theft Auto VI est une marque de Take-Two Interactive.'
+};
+const G={
+ s:{n:'Historia y tareas|Story & Tasks|Histoire et tâches',w:77},
+ e:{n:'Exploración y actividades|Exploration & Activities|Exploration et activités',w:20},
+ d:{n:'Descubrimiento|Discovery|Découverte',w:3}
+};
+/* id, grupo, peso %, objetivo, total, tipo ('b' = sí/no, '$' = dinero), nombre, consejo, categorías del mapa, aviso */
+const R=[
+ {id:'story',g:'s',w:50,t:1,k:'b',n:'Terminar la historia principal|Finish the main story|Terminer l\'histoire principale',d:'Vale la mitad del 100%. La lista completa del 100% no aparece en el menú hasta que ves los créditos, pero todo lo que hagas antes ya cuenta.|Worth half of the 100%. The full checklist only shows up in the menu after the credits, but everything you do before already counts.|Vaut la moitié du 100 %. La liste complète n\'apparaît qu\'après le générique, mais tout ce que vous faites avant compte déjà.'},
+ {id:'tasks',g:'s',w:6,t:100,n:'Tareas opcionales|Optional tasks|Tâches optionnelles',d:'Misiones secundarias y encargos marcados en el mapa. Si te saltas alguna durante la historia, hay de sobra para compensarla.|Side missions and jobs marked on the map. If you miss one during the story there are plenty more to make up for it.|Missions secondaires et contrats indiqués sur la carte. Si vous en ratez une pendant l\'histoire, il y en a assez pour compenser.',warn:'Algunas solo están disponibles durante ciertos capítulos.|Some are only available during certain chapters.|Certaines ne sont disponibles que pendant certains chapitres.'},
+ {id:'gangs',g:'s',w:3,t:39,tot:39,n:'Operaciones de bandas|Gang Operations|Opérations de gangs',d:'Hay que limpiar las 39 y llevarse todos los objetos de valor clave de cada zona.|All 39 must be cleared, taking every key valuable from each site.|Les 39 doivent être nettoyées en prenant tous les objets de valeur clés de chaque site.',m:['illegal_ops','ff_kitty']},
+ {id:'banks',g:'s',w:2,t:22,tot:22,n:'Golpes a bancos|Bank Jobs|Braquages de banques',d:'Se desbloquean en el capítulo 3. Hay que completar los 22.|They unlock in chapter 3. All 22 are needed.|Débloqués au chapitre 3. Il faut les 22.',m:['native_region_banks']},
+ {id:'payday',g:'s',w:2,t:7,tot:7,n:'Préstamos rápidos|Payday Loan jobs|Prêts sur salaire',d:'Se desbloquean en el capítulo 3. Hay que hacer los 7.|They unlock in chapter 3. All 7 are needed.|Débloqués au chapitre 3. Il faut les 7.',m:['native_region_payday_loans']},
+ {id:'smash',g:'s',w:2,t:34,tot:35,n:'Smash \'n\' Grab',d:'Atracos rápidos a tiendas. Te puedes saltar uno.|Quick store raids. You can skip one.|Pillages éclair de boutiques. Vous pouvez en sauter un.',m:['ff_smash']},
+ {id:'stick',g:'s',w:2,t:50,tot:91,n:'Atracos a tiendas (Stick Ups)|Stick Ups|Braquages de magasins (Stick Ups)',d:'Cada atraco tiene que ser en una tienda distinta.|Each one has to be at a different store.|Chaque braquage doit viser un magasin différent.',m:['native_region_convenience_stores','native_region_liquor_stores']},
+ {id:'vaults',g:'s',w:2,t:8,tot:8,n:'Cámaras acorazadas|Vaults|Chambres fortes',d:'Se abren tras la misión opcional del capítulo 4 «That\'s Where The Money Is...». Hacen falta las 8.|They open after the chapter 4 optional mission “That\'s Where The Money Is...”. All 8 are needed.|Elles s\'ouvrent après la mission optionnelle du chapitre 4 « That\'s Where The Money Is... ». Il faut les 8.',m:['big_banks']},
+ {id:'fveh',g:'s',w:2,t:200000,k:'$',n:'Vender vehículos al perista|Fence vehicles|Revendre des véhicules',d:'Vende coches robados por valor de 200.000 $. Se desbloquea en el capítulo 2.|Fence $200,000 worth of stolen cars. It unlocks in chapter 2.|Revendez pour 200 000 $ de voitures volées. Débloqué au chapitre 2.',m:['ff_fence','ff_vreq']},
+ {id:'fnar',g:'s',w:2,t:100000,k:'$',n:'Vender narcóticos|Fence narcotics|Revendre des stupéfiants',d:'Vende droga por valor de 100.000 $.|Fence $100,000 worth of narcotics.|Revendez pour 100 000 $ de stupéfiants.',m:['ff_fence','ff_drugs']},
+ {id:'fjew',g:'s',w:2,t:100000,k:'$',n:'Vender joyas|Fence jewelry|Revendre des bijoux',d:'Vende joyas por valor de 100.000 $.|Fence $100,000 worth of jewelry.|Revendez pour 100 000 $ de bijoux.',m:['ff_fence','native_region_pawn_shops']},
+ {id:'fbill',g:'s',w:2,t:250000,k:'$',n:'Vender billetes marcados|Fence marked bills|Revendre des billets marqués',d:'Vende billetes marcados por valor de 250.000 $. Salen sobre todo de bancos y cámaras.|Fence $250,000 worth of marked bills. They mostly come from banks and vaults.|Revendez pour 250 000 $ de billets marqués, surtout issus des banques et chambres fortes.',m:['ff_fence']},
+
+ {id:'kenton',g:'e',w:1,t:5,tot:7,n:'Colecciones de Kenton|Kenton sets|Collections de Kenton',d:'Los encargos de Kenton siguen disponibles después de la historia.|Kenton\'s quests stay available after the story.|Les quêtes de Kenton restent disponibles après l\'histoire.',m:['native_kentons_treasures','ff_doubloon']},
+ {id:'cards',g:'e',w:1,t:15,tot:18,n:'Colecciones de cartas completas|Collectible card sets|Collections de cartes complètes',d:'Cuentan las colecciones completas, no las cartas sueltas.|Complete sets count, not single cards.|Ce sont les collections complètes qui comptent, pas les cartes isolées.',m:['native_cards_hooker','native_cards_bywrestling','native_cards_delights','native_cards_eduni','native_cards_jack_of_hearts','native_cards_penetrators','native_cards_swingers','native_cards_wrath','native_cards_corkers','native_cards_panic','native_cards_pounders','native_cards_nine1nine','native_cards_amhero','native_cards_ratface','native_cards_clubfutbol','native_cards_flamingos','native_cards_manatees','native_cards_narcos']},
+ {id:'waink',g:'e',w:1,t:100,n:'Escaneos de WAiNK|WAiNK scans|Scans WAiNK',d:'Solo cuentan lugares emblemáticos, curiosidades, esculturas, vallas de Peewees y pintadas No Flusher.|Only landmarks, curiosities, sculptures, Peewees billboards and No Flusher tags count.|Seuls comptent les lieux emblématiques, curiosités, sculptures, panneaux Peewees et tags No Flusher.',m:['native_waink_curiosities','native_waink_sculptures','native_waink_landmarks','native_waink_no_flusher_tags','native_waink_peewees_billboards']},
+ {id:'under',g:'e',w:1,t:33,tot:33,n:'Hallazgos submarinos|Underwater discoveries|Découvertes sous-marines',d:'Basta con llegar a cada pecio; no hace falta reunir los tesoros.|Reaching each wreck is enough; treasure sets are not needed.|Atteindre chaque épave suffit ; inutile de réunir les trésors.',m:['native_underwater_discoveries','ff_shipwreck']},
+ {id:'read',g:'e',w:1,t:30,tot:34,n:'Revistas, libros y cómics|Magazines, books & comics|Magazines, livres et BD',d:'Solo cuentan los títulos distintos; incluye los 7 intercambios de libros.|Only different titles count; includes the 7 book swaps.|Seuls les titres différents comptent ; inclut les 7 boîtes à livres.',m:['native_reading_collectibles','native_book_swaps','native_style_magazines','native_tattoo_magazines']},
+ {id:'medit',g:'e',w:1,t:15,tot:18,n:'Sesiones de meditación|Meditation sessions|Séances de méditation',d:'Jason y Lucia cuentan por separado en cada sitio. La primera solo está en el capítulo 1, pero perderla no bloquea el requisito.|Jason and Lucia count separately at each spot. The first is chapter 1 only, but missing it does not block this line.|Jason et Lucia comptent séparément à chaque endroit. La première n\'existe qu\'au chapitre 1, mais la rater ne bloque pas la ligne.',m:['native_meditations']},
+ {id:'flam',g:'e',w:1,t:100,tot:125,n:'Flamencos con cocaína|Cocaine flamingos|Flamants à la cocaïne',d:'Destruye 100 de los 125.|Destroy 100 of the 125.|Détruisez-en 100 sur 125.',m:['ff_flamingo']},
+ {id:'play',g:'e',w:1,t:2,tot:2,n:'Listas de música únicas|Unique playlists|Playlists uniques',d:'Hay que completar las dos.|Both must be completed.|Il faut terminer les deux.',m:['native_unique_playlists']},
+ {id:'styles',g:'e',w:1,t:70,tot:79,n:'Estilos descubiertos|Discovered styles|Styles découverts',d:'Ropa, peinados y tatuajes que vas probando en tiendas.|Clothes, hairstyles and tattoos you try in shops.|Vêtements, coiffures et tatouages essayés en boutique.',m:['native_classified_casual_street','native_hair_beauty','native_tattoos','native_region_thrift']},
+ {id:'races',g:'e',w:1,t:30,tot:40,n:'Carreras únicas ganadas|Unique races won|Courses uniques gagnées',d:'Las de Gellhorn se abren tras una carrera de introducción.|Gellhorn races open after an introduction race.|Les courses de Gellhorn s\'ouvrent après une course d\'initiation.',m:['racing_introductions','native_racing_venue_gellhorn_raceway','native_racing_venue_ambrosia_raceway','native_racing_venue_hamlet_boone_speedway','native_racing_venue_thrillbilly_mud_club']},
+ {id:'rchal',g:'e',w:1,t:10,tot:13,n:'Oros en desafíos de carreras|Race Challenge golds|Médailles d\'or en défis de course',d:'Hay que sacar medalla de oro, no basta con terminar.|You need a gold medal, finishing is not enough.|Il faut l\'or, terminer ne suffit pas.',m:['racing_challenges']},
+ {id:'range',g:'e',w:1,t:42,tot:42,n:'Oros en el campo de tiro|Shooting Range golds|Médailles d\'or au stand de tir',d:'Oro en los 42 desafíos. Mejora antes tu arma y tus accesorios.|Gold in all 42 challenges. Upgrade your gun and attachments first.|L\'or aux 42 défis. Améliorez d\'abord votre arme et ses accessoires.',m:['native_region_shooting_ranges']},
+ {id:'vgames',g:'e',w:1,t:4,tot:4,n:'Videojuegos jugados|Video games played|Jeux vidéo joués',d:'Basta con empezar una partida de cada uno. La consola de casa no se puede usar durante parte del capítulo 2.|Starting each game once is enough. The home console is unavailable for part of chapter 2.|Lancer chaque jeu une fois suffit. La console de la maison est indisponible pendant une partie du chapitre 2.',m:['native_world_arcade_machines']},
+ {id:'pool',g:'e',w:1,t:5,tot:7,n:'Rivales de billar vencidos|Pool opponents beaten|Adversaires au billard battus',m:['native_world_pool_tables']},
+ {id:'mgolf',g:'e',w:1,t:2,tot:3,n:'Minigolf (sitios jugados)|Mini golf locations played|Minigolf (sites joués)',d:'Solo hay que jugar una ronda en cada sitio.|You only need to play one round at each place.|Il suffit de jouer une partie par site.',m:['native_minigolf_venues']},
+ {id:'hoops',g:'e',w:1,t:90,tot:100,n:'Canastas de baloncesto|Basketball hoops|Paniers de basket',d:'Encesta en 90 canastas distintas.|Score on 90 different hoops.|Marquez dans 90 paniers différents.',m:['native_world_basketball_hoops']},
+ {id:'drones',g:'e',w:1,t:42,tot:42,n:'Contrarreloj de drones Top Fun|Top Fun drone time trials|Contre-la-montre de drones Top Fun',d:'Hay que completar las 42.|All 42 are needed.|Il faut les 42.',m:['top_fun_drones']},
+ {id:'stunts',g:'e',w:1,t:300,tot:397,n:'Acrobacias|Stunts|Cascades',d:'Suman saltos acrobáticos (130), pasar bajo puentes (202), vuelos a cuchillo (40) y saltos BASE (25).|Stunt jumps (130), under the bridges (202), knife flights (40) and BASE jumps (25) all add up.|Cascades (130), passages sous les ponts (202), vols en lame de couteau (40) et sauts BASE (25) s\'additionnent.',m:['native_stunt_jumps','native_under_bridges','native_knife_flights','native_base_jumps']},
+ {id:'chal',g:'e',w:1,t:70,tot:80,n:'Desafíos|Challenges|Défis',d:'Consulta los que te faltan en Progreso › Desafíos.|Check the missing ones in Progress › Challenges.|Consultez ceux qui manquent dans Progression › Défis.'},
+ {id:'bret',g:'e',w:1,t:15,tot:15,n:'Mazos de objetivos de Bret|Bret\'s Target Decks|Paquets de cibles de Bret',d:'Los mensajes de Bret solo le llegan a Jason.|Bret\'s texts only reach Jason.|Les messages de Bret n\'arrivent qu\'à Jason.',m:['ff_hunt']},
+
+ {id:'veh',g:'d',w:1,t:200,tot:277,n:'Vehículos de serie escaneados|Base model vehicles scanned|Véhicules de série scannés',d:'Basta con escanearlos, no hace falta conducirlos.|Scanning is enough, no need to drive them.|Les scanner suffit, inutile de les conduire.',m:['native_vehicle_spawns','ff_dealer']},
+ {id:'weap',g:'d',w:1,t:50,tot:66,n:'Armas estándar encontradas|Standard issue weapons found|Armes standard trouvées',d:'Cuenta con tener el arma en la mano una vez (53 de fuego, 9 cuerpo a cuerpo y 4 explosivos).|Holding the weapon once counts (53 firearms, 9 melee, 4 explosives).|Tenir l\'arme une fois suffit (53 à feu, 9 de mêlée, 4 explosifs).',m:['ff_weapon','native_gun_stores'],arms:1},
+ {id:'anim',g:'d',w:1,t:100,tot:255,n:'Animales estudiados|Animals studied|Animaux étudiés',d:'Basta con estudiarlos; no hace falta cazarlos.|Studying is enough; no hunting needed.|Les étudier suffit ; inutile de les chasser.',m:['ff_hunt','native_fishing_hotspots']}
+];
+const ROUTE=['Durante la historia, haz las tareas opcionales y los atracos en cuanto se desbloqueen: así llegas al final con media lista hecha.|During the story, do optional tasks and robberies as soon as they unlock: you will reach the end with half the list done.|Pendant l\'histoire, faites les tâches optionnelles et les braquages dès qu\'ils se débloquent : vous finirez avec la moitié de la liste.',
+ 'Guarda el botín para el perista: los 650.000 $ de ventas (coches, droga, joyas y billetes) salen solos si vendes todo lo que robas.|Save your loot for the fence: the $650,000 in sales (cars, drugs, jewelry and bills) comes naturally if you sell everything you steal.|Gardez le butin pour le receleur : les 650 000 $ de ventes viennent tout seuls si vous revendez tout.',
+ 'Escanea vehículos, armas y animales siempre que los veas; el Descubrimiento solo pide una parte de cada lista.|Scan vehicles, weapons and animals whenever you see them; Discovery only asks for part of each list.|Scannez véhicules, armes et animaux dès que vous les croisez ; la Découverte ne demande qu\'une partie de chaque liste.',
+ 'Tras los créditos, abre el menú del 100% y usa el mapa de ES-1000TON para barrer coleccionables por zonas (flamencos, cartas, canastas, acrobacias).|After the credits, open the 100% menu and use the ES-1000TON map to sweep collectibles by area (flamingos, cards, hoops, stunts).|Après le générique, ouvrez le menu 100 % et utilisez la carte ES-1000TON pour ratisser les objets par zone (flamants, cartes, paniers, cascades).',
+ 'Deja para el final lo que pide oro (campo de tiro y desafíos de carreras), cuando tengas mejores armas y coches.|Leave the gold-medal tasks (shooting range and race challenges) for last, when you have better guns and cars.|Gardez pour la fin les médailles d\'or (stand de tir et défis de course), avec de meilleures armes et voitures.'];
+const FAQ=[
+ ['¿Dónde veo mi porcentaje en el juego?|Where do I see my percentage in game?|Où voir mon pourcentage en jeu ?','En el mapa, ve a Progreso › Estadísticas › 100%. Aparece cuando terminas la historia; antes puedes seguir cada categoría en su propia tarjeta del menú Progreso.|On the map, go to Progress › Stats › 100% Completion. It appears once you finish the story; before that, each category has its own card in the Progress menu.|Sur la carte, allez dans Progression › Statistiques › 100 %. Il apparaît après l\'histoire ; avant, chaque catégorie a sa carte dans le menu Progression.'],
+ ['¿Me puedo perder algo para siempre?|Can I miss something forever?|Puis-je rater quelque chose définitivement ?','Nada de la lista se pierde: el contenido que se puede perder no cuenta para el 100%, y todos los requisitos se pueden cumplir después de la historia.|Nothing on the list is lost: missable content does not count toward 100%, and every requirement can be met after the story.|Rien de la liste ne se perd : le contenu ratable ne compte pas, et toutes les conditions restent faisables après l\'histoire.'],
+ ['¿Qué consigo al llegar al 100%?|What do I get for 100%?|Qu\'obtient-on à 100 % ?','El trofeo/logro de oro «A Long Road». Para el platino necesitas además las 18 meditaciones (el 100% solo pide 15).|The gold trophy/achievement “A Long Road”. For the platinum you also need all 18 meditations (100% only asks for 15).|Le trophée/succès d\'or « A Long Road ». Pour le platine, il faut aussi les 18 méditations (le 100 % n\'en demande que 15).'],
+ ['¿Cómo se calcula el porcentaje de esta página?|How is this page\'s percentage worked out?|Comment est calculé le pourcentage de cette page ?','El número grande suma el peso de cada requisito que has completado, igual que el juego. El «avance real» cuenta también lo que llevas a medias.|The big number adds up the weight of each finished requirement, like the game does. “Real progress” also counts what you have half done.|Le grand chiffre additionne le poids de chaque condition remplie, comme le jeu. La « progression réelle » compte aussi ce qui est à moitié fait.']
+];
+
+let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+let filt='all';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,r)=>r.k==='$'?new Intl.NumberFormat({es:'es-ES',en:'en-US',fr:'fr-FR'}[lang],{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n):new Intl.NumberFormat({es:'es-ES',en:'en-US',fr:'fr-FR'}[lang]).format(n);
+const cur=r=>Math.max(0,Math.min(+S[r.id]||0, r.k==='b'?1:(r.tot||1e9)));
+const isDone=r=>cur(r)>=r.t;
+const frac=r=>Math.min(1,cur(r)/r.t);
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
+let tt; function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),1800); }
+function totals(){
+  let game=0, real=0, n=0; const g={s:[0,0,0,0],e:[0,0,0,0],d:[0,0,0,0]};
+  R.forEach(r=>{ const d=isDone(r); if(d){game+=r.w;n++;} real+=r.w*frac(r); const x=g[r.g]; x[0]+=d?r.w:0; x[1]+=r.w*frac(r); x[2]+=d?1:0; x[3]++; });
+  return {game,real,n,g};
+}
+function status(){
+  const t=totals(), p=Math.round(t.game*10)/10;
+  document.getElementById('ring').style.setProperty('--p',t.game);
+  document.getElementById('pct').textContent=(p%1?p.toFixed(1):p)+'%';
+  document.getElementById('pctl').textContent=L(T.pctl);
+  document.getElementById('sline').innerHTML=`<span>${esc(L(T.reqs))}: <strong>${t.n} / ${R.length}</strong></span><span>${esc(L(T.partial))}: <strong>${t.real.toFixed(1)}%</strong></span><span>${esc(L(T.left))}: <strong>${R.length-t.n}</strong></span>`;
+  document.getElementById('gbars').innerHTML=Object.keys(G).map(k=>{ const x=t.g[k]; return `<span>${esc(L(G[k].n))} <small style="color:#8f98a6">(${x[2]}/${x[3]})</small></span><i><b style="width:${(x[1]/G[k].w*100).toFixed(1)}%"></b></i><span>${x[0]}/${G[k].w}%</span>`; }).join('');
+  mPct.textContent=document.getElementById('pct').textContent; mBar.style.width=t.game+'%'; mTxt.textContent=`${t.n}/${R.length}`;
+  return t;
+}
+function itemHTML(r){
+  const c=cur(r), d=isDone(r), max=r.k==='b'?1:(r.tot||'');
+  const step=r.k==='$'?10000:1;
+  const ctr=r.k==='b'?'':`<div class="ctr"><button data-a="-" aria-label="−">−</button><input type="number" inputmode="numeric" min="0" ${max?`max="${max}"`:''} step="${step}" value="${c}" aria-label="${esc(L(r.n))}"><button data-a="+" aria-label="+">+</button><span>/ ${esc(fmt(r.t,r))}${r.tot&&r.tot!==r.t?` <small>(${esc(L(T.of))} ${r.tot})</small>`:''}</span></div>`;
+  const links=(r.m?`<a href="mapa.html?cats=${encodeURIComponent(r.m.join(','))}">${esc(L(T.map))}</a>`:'')+(r.arms?`<a href="armas.html">${esc(L(T.weap))}</a>`:'');
+  return `<div class="it${d?' done':''}" data-id="${r.id}"><button class="chk" aria-pressed="${d}" aria-label="${esc(L(r.n))}">${d?'✓':''}</button>
+   <div><h4>${esc(L(r.n))} <span class="w">${r.w}%</span></h4>${r.d?`<p>${esc(L(r.d))}</p>`:''}${r.warn?`<div class="warn">⚠ ${esc(L(r.warn))}</div>`:''}${r.k==='b'?'':`<span class="pb"><b style="width:${(frac(r)*100).toFixed(1)}%"></b></span>`}${links?`<div class="links">${links}</div>`:''}</div>${ctr}</div>`;
+}
+function setVal(r,v){
+  const was=isDone(r), before=totals().game;
+  const max=r.k==='b'?1:(r.tot||1e9); v=Math.max(0,Math.min(max,Math.round(+v||0)));
+  if(v) S[r.id]=v; else delete S[r.id]; save();
+  const el=document.querySelector(`.it[data-id="${r.id}"]`);
+  if(filt!=='all' && was!==isDone(r)){ renderList(); } else if(el){ el.outerHTML=itemHTML(r); bind(document.querySelector(`.it[data-id="${r.id}"]`)); }
+  const t=status(); groupHeads(t);
+  if(t.game>=100 && before<100) toast(L(T.full)); else if(!was&&isDone(r)) toast('✓ '+L(r.n));
+}
+function bind(el){
+  const r=R.find(x=>x.id===el.dataset.id);
+  el.querySelector('.chk').onclick=()=>setVal(r,isDone(r)?0:(r.k==='b'?1:r.t));
+  const inp=el.querySelector('input');
+  if(inp){ inp.onchange=()=>setVal(r,inp.value); inp.onkeydown=e=>{ if(e.key==='Enter') inp.blur(); };
+    el.querySelectorAll('.ctr button').forEach(b=>b.onclick=()=>setVal(r,cur(r)+(b.dataset.a==='+'?1:-1)*(r.k==='$'?10000:1))); }
+}
+function groupHeads(t){ Object.keys(G).forEach(k=>{ const h=document.querySelector(`.grp[data-g="${k}"] h3 span`); if(h){ const x=t.g[k]; h.textContent=`${x[2]}/${x[3]} · ${x[0]}/${G[k].w}%`; } }); }
+function renderList(){
+  const list=document.getElementById('list');
+  list.innerHTML=Object.keys(G).map(k=>{ const items=R.filter(r=>r.g===k&&(filt==='all'||(filt==='done')===isDone(r))); return items.length?`<section class="grp" data-g="${k}"><h3>${esc(L(G[k].n))} <span></span></h3>${items.map(itemHTML).join('')}</section>`:''; }).join('')||`<p class="sub">✓</p>`;
+  list.querySelectorAll('.it').forEach(bind); groupHeads(totals());
+}
+function dialog(title,text,area,acts){
+  const d=document.getElementById('dlg'); dTitle.textContent=title; dText.textContent=text;
+  const a=document.getElementById('dArea'); a.hidden=area===null; a.value=area||'';
+  const box=document.getElementById('dActs'); box.innerHTML='';
+  acts.forEach(([lab,fn,pri])=>{ const b=document.createElement('button'); b.className='btn'+(pri?' pri':''); b.textContent=lab; b.onclick=()=>{ if(fn&&fn(a.value)===false) return; d.close(); }; box.appendChild(b); });
+  d.showModal(); if(area!==null) setTimeout(()=>a.select(),50);
+}
+function render(){
+  document.documentElement.lang=lang; document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  back.textContent=L(T.back); h1.innerHTML=L(T.h1); sub.textContent=L(T.sub); note.textContent=L(T.note);
+  hRoute.textContent=L(T.hRoute); hFaq.textContent=L(T.hFaq);
+  bExp.textContent=L(T.exp); bImp.textContent=L(T.imp); bRst.textContent=L(T.rst);
+  fchips.innerHTML=[['all',T.all],['pend',T.pend],['done',T.done]].map(([k,n])=>`<button data-f="${k}" aria-pressed="${filt===k}">${esc(L(n))}</button>`).join('');
+  fchips.querySelectorAll('button').forEach(b=>b.onclick=()=>{ filt=b.dataset.f; render(); });
+  route.innerHTML=ROUTE.map(s=>`<li>${esc(L(s))}</li>`).join('');
+  faq.innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(L(q))}</summary><p>${esc(L(a))}</p></details>`).join('');
+  status(); renderList();
+}
+bExp.onclick=()=>{ const code=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,s:S})))); dialog(L(T.expT),L(T.expX),code,[[L(T.copy),v=>{ navigator.clipboard&&navigator.clipboard.writeText(v).then(()=>toast(L(T.copied))).catch(()=>{}); },1],[L(T.close)]]); };
+bImp.onclick=()=>dialog(L(T.impT),L(T.impX),'',[[L(T.load),v=>{ try{ const o=JSON.parse(decodeURIComponent(escape(atob(v.trim())))); if(!o||typeof o.s!=='object') throw 0; const n={}; R.forEach(r=>{ if(o.s[r.id]!=null&&isFinite(+o.s[r.id])) n[r.id]=+o.s[r.id]; }); S=n; save(); render(); toast(L(T.loaded)); }catch(e){ toast(L(T.bad)); return false; } },1],[L(T.cancel)]]);
+bRst.onclick=()=>dialog(L(T.rstT),L(T.rstX),null,[[L(T.yes),()=>{ S={}; save(); render(); toast(L(T.reset)); },1],[L(T.cancel)]]);
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('leonida-lang',lang)}catch(e){} render(); });
+window.addEventListener('storage',e=>{ if(e.key===KEY){ try{S=JSON.parse(e.newValue||'{}')||{}}catch(_){S={}} render(); } });
+const io=new IntersectionObserver(es=>es.forEach(e=>mini.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)));
+io.observe(document.querySelector('.status'));
+render();
+</script>
+</body>
+</html>
