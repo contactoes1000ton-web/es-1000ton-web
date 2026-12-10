@@ -1323,7 +1323,7 @@ const GUIDES = [
   {ico:'map', live:true, h:'Mapa interactivo|Interactive map|Carte interactive', p:'Las 6 zonas de Leonida, de sur a norte.|Leonida’s 6 regions, south to north.|Les 6 zones de Leonida, du sud au nord.'},
   {ico:'flag', live:true, href:'misiones.html', h:'Misiones|Missions|Missions', p:'Estructura de la historia y consejos sin spoilers.|Story structure and spoiler-free tips.|Structure de l’histoire et conseils sans spoilers.'},
   {ico:'star', live:true, h:'Coleccionables|Collectibles|Objets à collectionner', p:'Contador interactivo para ir a por el 100 %.|An interactive tracker for your 100% run.|Un compteur interactif pour viser les 100 %.'},
-  {ico:'code', live:true, h:'Trucos|Cheats|Codes de triche', p:'Cómo desbloquearlos e introducirlos en PS5 y Xbox.|How to unlock and enter them on PS5 and Xbox.|Comment les débloquer et les saisir sur PS5 et Xbox.'},
+  {ico:'code', live:true, href:'trucos.html', h:'Trucos|Cheats|Codes de triche', p:'Los 61 trucos con los botones de PS5 y Xbox.|All 61 cheats with PS5 and Xbox buttons.|Les 61 codes avec les boutons PS5 et Xbox.'},
   {ico:'car', h:'Vehículos|Vehicles|Véhicules', p:'Dónde encontrar cada coche, moto, barco y aeronave.|Where to find every car, bike, boat and aircraft.|Où trouver chaque voiture, moto, bateau et aéronef.', live:true, href:'#galeria'},
   {ico:'book', live:true, h:'Historia y final|Story and ending|Histoire et fin', p:'Resumen completo de la trama, decisiones clave y final del juego.|A full plot summary, key choices and the ending.|Résumé complet de l’intrigue, choix clés et fin du jeu.', spoiler:true},
 ];
@@ -2087,6 +2087,7 @@ document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ') && e.
 function route(){
   const h=decodeURIComponent(location.hash.slice(1)); if(!h) return; let m;
   if((m=h.match(/^gal-(\w+)$/))){ location.replace('?s='+m[1]); return; }
+  if(h==='g-cheats'){ location.replace('trucos.html'); return; }
   else if((m=h.match(/^g-(\w+)$/)) && GW[m[1]]){ openWin(GW[m[1]]()); GW[m[1]].after&&setTimeout(GW[m[1]].after); }
   else if(h==='w-radio'){ openWin(winRadio()); }
   else return;
@@ -2106,7 +2107,7 @@ document.querySelectorAll('.trv-play').forEach(b=>b.addEventListener('click',()=
 </script>
 
 
-<script src="menu.js?v=20261210d"></script>
+<script src="menu.js?v=20261210e"></script>
 <script>
 ESMenu.nav(document.getElementById('esmNav'));
 ESMenu.hub(document.getElementById('esmHub'));

@@ -22,6 +22,7 @@ const P={
  pr:()=>{ const o=J('es1000ton-props')||{}; const n=Object.keys(o.g||{}).length; return n?`${n}/21 `+L('garajes|garages|garages'):''; },
  ms:()=>{ const o=J('es1000ton-missions')||{}; const n=Object.keys(o.m||{}).length; return n?`${n}/93 `+L('misiones|missions|missions'):''; },
  act:()=>{ const o=J('es1000ton-100')||{}; const ks=['races','rchal','drones','stunts','range','hoops','pool','mgolf','vgames','bret','medit']; const n=ks.filter(k=>+o[k]>0).length; return n?`${n}/11 `+L('empezadas|started|commencées'):''; },
+ 'g-cheats':()=>{ const o=J('es1000ton-cheats')||{}; const n=Object.keys(o.u||{}).length; return n?`${n}/61 `+L('trucos|cheats|codes'):''; },
  tr:()=>{ const o=J('es1000ton-trophies')||{}; let n=Object.keys(o.t||{}).length; if(n>=54) n=55; return n?`${n}/55 🏆`:''; }
 };
 
@@ -37,7 +38,7 @@ const GROUPS=[
  {k:'guides', ico:'📖', n:'Guías|Guides|Guides', d:'Para entender el juego|To understand the game|Pour comprendre le jeu', items:[
   {id:'ms', ico:'🚩', n:'Misiones de la historia|Story missions|Missions de l\'histoire', d:'Las 93, por capítulos y sin spoilers|All 93, by chapter, spoiler-free|Les 93, par chapitre, sans spoilers', href:'misiones.html'},
   {id:'g-collect', ico:'⭐', n:'Coleccionables|Collectibles|Objets à collectionner', d:'Qué hay y cuántos son|What there is and how many|Quoi et combien', href:'#g-collect'},
-  {id:'g-cheats', ico:'⌨️', n:'Trucos|Cheats|Codes de triche', d:'Cómo meterlos en PS5 y Xbox|How to enter them on PS5 and Xbox|Comment les saisir sur PS5 et Xbox', href:'#g-cheats'},
+  {id:'g-cheats', ico:'⌨️', n:'Trucos|Cheats|Codes de triche', d:'Los 61 códigos para PS5 y Xbox|All 61 codes for PS5 and Xbox|Les 61 codes pour PS5 et Xbox', href:'trucos.html'},
   {id:'g-map', ico:'🧭', n:'Regiones de Leonida|Leonida\'s regions|Régions de Leonida', d:'Las 6 zonas, de sur a norte|The 6 regions, south to north|Les 6 zones, du sud au nord', href:'#g-map'},
   {id:'g-story', ico:'📕', n:'Historia y final|Story and ending|Histoire et fin', d:'⚠ Con spoilers|⚠ Spoilers|⚠ Spoilers', href:'#guias'}
  ]},
