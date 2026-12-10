@@ -55,7 +55,7 @@ const GROUPS=[
   {id:'comm', ico:'💬', n:'Comunidad|Community|Communauté', d:'Discord, redes y quién soy|Discord, socials and about me|Discord, réseaux et qui suis-je', href:'#comunidad'}
  ]}
 ];
-const T={menu:'Todo ES-1000TON|All of ES-1000TON|Tout ES-1000TON', close:'Cerrar|Close|Fermer', home:'Inicio|Home|Accueil', map:'🗺 Mapa|🗺 Map|🗺 Carte', search:'Buscar en la web…|Search the site…|Rechercher sur le site…', none:'Nada con ese nombre.|Nothing by that name.|Rien à ce nom.'};
+const T={legal:'Aviso legal y privacidad|Legal notice & privacy|Mentions légales et confidentialité',credits:'Créditos|Credits|Crédits',menu:'Todo ES-1000TON|All of ES-1000TON|Tout ES-1000TON', close:'Cerrar|Close|Fermer', home:'Inicio|Home|Accueil', map:'🗺 Mapa|🗺 Map|🗺 Carte', search:'Buscar en la web…|Search the site…|Rechercher sur le site…', none:'Nada con ese nombre.|Nothing by that name.|Rien à ce nom.'};
 const cur=it=>!it.href.startsWith('#')&&(it.href===page||(it.href.includes('?s=')&&onIndex&&it.href.endsWith('?s='+new URLSearchParams(location.search).get('s'))));
 
 /* estilos */
@@ -114,7 +114,7 @@ function build(){
   document.body.appendChild(ov);
 }
 function fill(){
-  ov.innerHTML=`<div class="esm-pan"><div class="esm-hd"><b>${esc(L(T.menu))}</b><button class="esm-btn" data-esm-close>✕ ${esc(L(T.close))}</button></div><input class="esm-q" type="search" placeholder="${esc(L(T.search))}" aria-label="${esc(L(T.search))}"><div class="esm-gs">${GROUPS.map(g=>group(g)).join('')}</div></div>`;
+  ov.innerHTML=`<div class="esm-pan"><div class="esm-hd"><b>${esc(L(T.menu))}</b><button class="esm-btn" data-esm-close>✕ ${esc(L(T.close))}</button></div><input class="esm-q" type="search" placeholder="${esc(L(T.search))}" aria-label="${esc(L(T.search))}"><div class="esm-gs">${GROUPS.map(g=>group(g)).join('')}</div><p style="margin:22px 4px 0;font-size:13px;color:#98a1ae"><a style="color:#c9d3df" href="legal.html">${esc(L(T.legal))}</a> · <a style="color:#c9d3df" href="creditos.html">${esc(L(T.credits))}</a></p></div>`;
   const q=ov.querySelector('.esm-q');
   q.oninput=()=>{ const v=q.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     ov.querySelectorAll('.esm-i').forEach(a=>{ a.style.display=!v||a.dataset.s.includes(v)?'':'none'; });
