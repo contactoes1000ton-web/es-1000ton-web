@@ -264,7 +264,7 @@
 <div class="toast" id="toast"></div>
 <dialog id="dlg"><button class="dx" id="dx" aria-label="Cerrar">✕</button><div id="dlgBody"></div></dialog>
 
-<script src="sync.js?v=20261214b"></script>
+<script src="sync.js?v=20261214c"></script>
 <script>
 (function(){
 'use strict';
@@ -363,7 +363,8 @@ function spr(i,x,y,sz,plain){ if(plain||!sprD[i]){ const sp=sprP[i]; if(sp) ctx.
 function buildIcons(){ C.forEach((c,i)=>{ const im=new Image(); im.onload=()=>bake(i); im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(icoSvg(c.i,c.c,'#0b0e13')); icoImg[i]=im; }); }
 const icoHtml=c=>{ const f=ICF[c.i]||ICF.pin; return `<span class="ic" style="background:${c.c}"><svg viewBox="${f[0]}"><path d="${f[1]}"/></svg></span>`; };
 /* puntos: p = {c, x, y, id, n, d, a, r, f} */
-function visible(p){ if(hidden.has(C[p.c].id)) return false; if(onlyFav&&!favs.has(p.id)) return false; if((hideFound||SET.found==='hide')&&found.has(p.id)) return false; if(q&&!p.s.includes(q)) return false; return true; }
+let ONLY=null;
+function visible(p){ if(ONLY) return ONLY.has(p.id); if(hidden.has(C[p.c].id)) return false; if(onlyFav&&!favs.has(p.id)) return false; if((hideFound||SET.found==='hide')&&found.has(p.id)) return false; if(q&&!p.s.includes(q)) return false; return true; }
 let shown=[], clusters=[], clCache={key:'',list:[]};
 const iconZ=3.4;
 const iconSize=()=>z>=iconZ?Math.max(18,Math.min(26,18+(z-iconZ)*2.2)):Math.max(10,Math.min(18,8+z*2.8));
@@ -726,12 +727,27 @@ fetch('mapa/datos.json?v=0907e02e').then(r=>r.json()).then(D=>{
   buildIcons(); renderSide(); $('#loading').remove(); frame(); if(window.ES1000Sync) ES1000Sync.pull();
   const qc=new URLSearchParams(location.search).get('cats'); if(qc){ const want=new Set(qc.split(',')); if(C.some(c=>want.has(c.id))){ hidden=new Set(C.filter(c=>!want.has(c.id)).map(c=>c.id)); renderSide(); frame(); } }
   const sq=new URLSearchParams(location.search).get('q'); if(sq){ setTimeout(()=>{ $('#q').value=sq; $('#q').dispatchEvent(new Event('input')); },300); }
+  /* llegar desde la ficha de un animal: solo sus puntos, o su zona habitual */
+  { const U=new URLSearchParams(location.search), qi=U.get('ids'), qz=U.get('zona'), qt=(U.get('t')||'').slice(0,60);
+    const bar=(html)=>{ const b=document.createElement('div'); b.id='animBar'; b.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:40;display:flex;gap:10px;align-items:center;max-width:92vw;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(10,12,16,.92);border:1px solid rgba(163,230,53,.45);color:#eef0f4;font:600 13px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(8px)';
+      b.innerHTML=html+`<button style="border:0;border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.12);color:#fff;font:600 12px Inter,system-ui,sans-serif;cursor:pointer">${esc(L('Ver todo el mapa|Show full map|Toute la carte'))} ✕</button>`;
+      b.querySelector('button').onclick=()=>{ ONLY=null; b.remove(); try{ history.replaceState(null,'',location.pathname); }catch(e){} frame(); };
+      document.body.appendChild(b); };
+    if(qi){ const ids=new Set(qi.split(',').slice(0,60)); const pts=P.filter(p=>ids.has(p.id));
+      if(pts.length){ ONLY=ids;
+        bar(`<span>📍 <b>${esc(qt)}</b> · ${pts.length} ${esc(L(pts.length===1?'lugar exacto|exact spot|lieu exact':'lugares exactos|exact spots|lieux exacts'))}</span>`);
+        if(pts.length===1) setTimeout(()=>focusPt(pts[0].id),350);
+        else { const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y), bw=Math.max(...xs)-Math.min(...xs)+300, bh=Math.max(...ys)-Math.min(...ys)+300;
+          const nz=Math.max(2.4,Math.min(6,Math.log2(32*Math.min(innerWidth/bw,innerHeight/bh)*0.75)));
+          setTimeout(()=>{ flyTo((Math.max(...xs)+Math.min(...xs))/2,(Math.max(...ys)+Math.min(...ys))/2,nz); frame(); },350); } } }
+    else if(qz){ const i=ZONES.findIndex(zz=>zz[3].toLowerCase().replace(/\s+/g,'')===qz.toLowerCase());
+      if(i>=0){ ONLY=new Set(); bar(`<span>🧭 <b>${esc(qt)}</b> · ${esc(L('sin lugar fijo: se mueve por|no fixed spot: roams around|pas de lieu fixe : se déplace dans'))} ${esc(ZONES[i][3])}</span>`); setTimeout(()=>showZone(i),350); } } }
   const h=location.hash.match(/^#p=(.+)$/); if(h) setTimeout(()=>{ const pid=decodeURIComponent(h[1]); focusPt(ALIAS[pid]||pid); },200); else if(SET.resume){ const v=LS('es1000ton-map-view',null); if(v&&isFinite(v.cx)&&isFinite(v.z)){ cx=v.cx; cy=v.cy; z=Math.min(MAXZ,Math.max(MINZ,v.z)); clampV(); frame(); } }
   if(/[?&]debug=1/.test(location.search)) window.__M={get P(){return P},get C(){return C},get found(){return found},get hidden(){return hidden},set hidden(v){hidden=v},get z(){return z},set z(v){z=v},get cx(){return cx},get cy(){return cy},ALIAS,focusPt,frame,renderSide,clampV};
 }).catch(()=>{ $('#loading').textContent='Error'; });
 })();
 </script>
-<script src="menu.js?v=20261214b"></script>
+<script src="menu.js?v=20261214c"></script>
 <script>(function(){ const top=document.querySelector('#side .top'), lang=top&&top.querySelector('.lang'); if(top&&window.ESMenu){ const s=document.createElement('span'); s.style.cssText='display:contents'; top.insertBefore(s,lang); ESMenu.button(s); const b=s.querySelector('button'); if(b){ b.style.padding='7px 10px'; } } })();</script>
 </body>
 </html>
