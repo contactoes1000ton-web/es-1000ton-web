@@ -46,7 +46,7 @@ const GROUPS=[
   {id:'arm', ico:'🔫', n:'Armas|Weapons|Armes', d:'211 armas con estadísticas|211 weapons with stats|211 armes avec statistiques', href:'armas.html'},
   {id:'gal-vehiculos', ico:'🚗', n:'Vehículos|Vehicles|Véhicules', d:'Coches, motos, barcos y aviones|Cars, bikes, boats and aircraft|Voitures, motos, bateaux, avions', href:'vehiculos.html'},
   {id:'gal-personajes', ico:'🧑', n:'Personajes|Characters|Personnages', d:'Jason, Lucia y compañía|Jason, Lucia and co.|Jason, Lucia et cie', href:'index.html?s=personajes'},
-  {id:'gal-animales', ico:'🐊', n:'Animales|Wildlife|Animaux', d:'La fauna de Leonida|Leonida\'s wildlife|La faune de Leonida', href:'index.html?s=animales'},
+  {id:'gal-animales', ico:'🐊', n:'Animales|Wildlife|Animaux', d:'La fauna de Leonida|Leonida\'s wildlife|La faune de Leonida', href:'animales.html'},
   {id:'w-radio', ico:'📻', n:'Radio|Radio|Radio', d:'Emisoras y lista de Spotify|Stations and Spotify playlist|Stations et playlist Spotify', href:'#w-radio'}
  ]},
  {k:'leo', ico:'🌴', n:'Leonida y comunidad|Leonida & community|Leonida et communauté', d:'Noticias, vídeos y más|News, videos and more|Actus, vidéos et plus', items:[
@@ -160,6 +160,7 @@ const TT={
  'trucos.html':['GTA 6 cheats for PS5 and Xbox: all 61 codes and how to unlock them','Codes de triche GTA 6 pour PS5 et Xbox : les 61 codes'],
  'armas.html':['GTA 6 weapons: list with images and stats','Armes de GTA 6 : liste avec images et statistiques'],
  'vehiculos.html':['GTA 6 vehicles: cars, bikes, boats, helicopters and planes','Véhicules de GTA 6 : voitures, motos, bateaux, hélicoptères et avions'],
+ 'animales.html':['GTA 6 wildlife: hunting, fishing and Leonida animals','Animaux de GTA 6 : chasse, pêche et faune de Leonida'],
  'creditos.html':['Credits','Crédits'],
  'legal.html':['Legal notice, privacy and rules','Mentions légales, confidentialité et règles']
 };
