@@ -1752,13 +1752,13 @@ window.addEventListener('resize',movePill);
 
 const DBT={h:'Base de <em>datos</em>|<em>Database</em>|Base de <em>données</em>',p:'Elige una categoría: cada una se abre en su propia página.|Pick a category: each one opens on its own page.|Choisissez une catégorie : chacune s\'ouvre sur sa propre page.',open:'Abrir|Open|Ouvrir',home:'← Inicio|← Home|← Accueil',db:'Base de datos|Database|Base de données',t:{armas:'Armas de GTA 6|GTA 6 weapons|Armes de GTA 6',vehiculos:'Vehículos de GTA 6|GTA 6 vehicles|Véhicules de GTA 6',personajes:'Personajes de GTA 6|GTA 6 characters|Personnages de GTA 6',animales:'Animales de GTA 6|GTA 6 wildlife|Animaux de GTA 6',todo:'Base de datos de GTA 6|GTA 6 database|Base de données de GTA 6'}};
 /* portada y total de Animales: total = fichas de animales.html */
-const DBCOVER={animales:{img:'img/ani/pantera-negra-v1',alt:'Pantera negra de Leonida|Leonida black panther|Panthère noire de Leonida'}}, DBN={animales:32};
+const DBCOVER={animales:{img:'img/ani/pantera-negra-v1',alt:'Pantera negra de Leonida|Leonida black panther|Panthère noire de Leonida'}}, DBN={animales:48};
 function renderDbHome(){
   const box=document.getElementById('dbHome'); if(!box) return;
   $('#secTitle').innerHTML=L(DBT.h); $('#secCount').textContent=L(DBT.p);
   box.innerHTML=Object.entries(CATS).map(([k,v])=>{ const its=ITEMS.filter(i=>i.cat===k), ex=its.find(i=>i.img)||its[0];
     const href=k==='armas'?'armas.html':k==='vehiculos'?'vehiculos.html':k==='animales'?'animales.html':'?s='+k;
-    const cv=DBCOVER[k]; return `<a class="dbc" href="${href}" style="--c:${v.color}"><div class="visual">${cv?`<img class="cover" src="${cv.img}-sm.webp?v=3" alt="${L(cv.alt)}" loading="lazy" decoding="async" width="640" height="360">`:(ex?visualHTML(ex):'')}</div><div class="dbb"><span class="dbn">${DBN[k]||its.length}</span><h3>${L(v.label)}</h3><span class="dbo">${L(DBT.open)} →</span></div></a>`; }).join('');
+    const cv=DBCOVER[k]; return `<a class="dbc" href="${href}" style="--c:${v.color}"><div class="visual">${cv?`<img class="cover" src="${cv.img}-sm.webp?v=4" alt="${L(cv.alt)}" loading="lazy" decoding="async" width="640" height="360">`:(ex?visualHTML(ex):'')}</div><div class="dbb"><span class="dbn">${DBN[k]||its.length}</span><h3>${L(v.label)}</h3><span class="dbo">${L(DBT.open)} →</span></div></a>`; }).join('');
 }
 function renderGallery(){
   if(!SOLO){ renderDbHome(); return; }
