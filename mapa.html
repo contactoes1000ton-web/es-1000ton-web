@@ -364,6 +364,7 @@ function buildIcons(){ C.forEach((c,i)=>{ const im=new Image(); im.onload=()=>ba
 const icoHtml=c=>{ const f=ICF[c.i]||ICF.pin; return `<span class="ic" style="background:${c.c}"><svg viewBox="${f[0]}"><path d="${f[1]}"/></svg></span>`; };
 /* puntos: p = {c, x, y, id, n, d, a, r, f} */
 let ONLY=null;
+function exitAnim(){ if(!ONLY&&!HEAT) return; ONLY=null; HEAT=null; const b=document.getElementById('animBar'); if(b) b.remove(); try{ history.replaceState(null,'',location.pathname); }catch(e){} }
 function visible(p){ if(ONLY) return ONLY.has(p.id); if(hidden.has(C[p.c].id)) return false; if(onlyFav&&!favs.has(p.id)) return false; if((hideFound||SET.found==='hide')&&found.has(p.id)) return false; if(q&&!p.s.includes(q)) return false; return true; }
 let shown=[], clusters=[], clCache={key:'',list:[]};
 const iconZ=3.4;
@@ -466,15 +467,15 @@ function renderSide(){
   document.querySelectorAll('.cl [data-all]').forEach(b=>b.onclick=()=>{ const ci=+b.dataset.all; const ids=P.filter(p=>p.c===ci).map(p=>p.id); const all=ids.every(id=>found.has(id)); if(!all&&ids.length>30&&!confirm(L(`¿Marcar los ${ids.length} como encontrados?|Mark all ${ids.length} as found?|Marquer les ${ids.length} comme trouvés ?`))) return; ids.forEach(id=>all?found.delete(id):found.add(id)); saveFound(); renderSide(); frame(); if(sel) select(sel,false); });
   document.querySelectorAll('[data-solo]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); soloCat(b.dataset.solo); });
   const ma=$('#mAdd'); if(ma) ma.onclick=()=>{ $('#app').classList.remove('open'); addPin(cx,cy); };
-  document.querySelectorAll('.c[data-i]').forEach(b=>b.onclick=()=>{ soloPrev=soloId=null; const id=b.dataset.cid; hidden.has(id)?hidden.delete(id):hidden.add(id); b.classList.toggle('off',hidden.has(id)); saveHidden(); frame(); });
-  document.querySelectorAll('.gh').forEach(h=>h.onclick=e=>{ const gi=+h.dataset.g; if(e.target.closest('.eye')){ const ids=C.filter(c=>c.g===gi).map(c=>c.id); const allOn=ids.every(id=>!hidden.has(id)); ids.forEach(id=>allOn?hidden.add(id):hidden.delete(id)); saveHidden(); renderSide(); frame(); return; }
+  document.querySelectorAll('.c[data-i]').forEach(b=>b.onclick=()=>{ exitAnim(); soloPrev=soloId=null; const id=b.dataset.cid; hidden.has(id)?hidden.delete(id):hidden.add(id); b.classList.toggle('off',hidden.has(id)); saveHidden(); frame(); });
+  document.querySelectorAll('.gh').forEach(h=>h.onclick=e=>{ const gi=+h.dataset.g; if(e.target.closest('.eye')){ exitAnim(); const ids=C.filter(c=>c.g===gi).map(c=>c.id); const allOn=ids.every(id=>!hidden.has(id)); ids.forEach(id=>allOn?hidden.add(id):hidden.delete(id)); saveHidden(); renderSide(); frame(); return; }
     const gid=G[gi].id; closedG.has(gid)?closedG.delete(gid):closedG.add(gid); SS('es1000ton-map-closed',[...closedG]); h.parentNode.classList.toggle('closed'); });
   updProg();
 }
 function saveHidden(){ SS('es1000ton-map-hidden',[...hidden]); }
 $('#bAcc').onclick=()=>accDlg(); $('#b100').onclick=toggle100; $('#bSet').onclick=openSet; $('#bTop').onclick=()=>{ $('#groups').scrollIntoView({behavior:'smooth'}); $('#side').scrollTop=0; };
-$('#bAll').onclick=()=>{ soloPrev=soloId=null; prev100=null; $('#b100').setAttribute('aria-pressed',false); hidden.clear(); saveHidden(); renderSide(); frame(); };
-$('#bNone').onclick=()=>{ C.forEach(c=>hidden.add(c.id)); saveHidden(); closePop(); renderSide(); frame(); };
+$('#bAll').onclick=()=>{ exitAnim(); soloPrev=soloId=null; prev100=null; $('#b100').setAttribute('aria-pressed',false); hidden.clear(); saveHidden(); renderSide(); frame(); };
+$('#bNone').onclick=()=>{ exitAnim(); C.forEach(c=>hidden.add(c.id)); saveHidden(); closePop(); renderSide(); frame(); };
 $('#bHideF').onclick=e=>{ hideFound=!hideFound; e.currentTarget.setAttribute('aria-pressed',hideFound); frame(); };
 $('#bFav').onclick=e=>{ onlyFav=!onlyFav; e.currentTarget.setAttribute('aria-pressed',onlyFav); frame(); };
 $('#moreLang').onchange=e=>{ const tl=e.target.value; if(!tl) return; const host=location.hostname.replace(/-/g,'--').replace(/\./g,'-'); location.href=`https://${host}.translate.goog${location.pathname}?_x_tr_sl=${lang}&_x_tr_tl=${tl}&_x_tr_hl=${tl}${location.hash}`; };
