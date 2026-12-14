@@ -62,6 +62,23 @@
   .wh span a{color:#a3e635}
   .na{grid-column:1/-1;border:1px dashed rgba(255,255,255,.16);border-radius:16px;padding:16px 18px;color:#9aa3b2;font-size:14px;display:flex;flex-direction:column;gap:2px}
   .na b{color:#dfe5ee}
+
+  .card.flip{background:transparent;border:0;overflow:visible;perspective:1400px}
+  .flip .fx{display:grid;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+  .flip.on .fx{transform:rotateY(180deg)}
+  .flip .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:#0b0d10;overflow:hidden;display:flex;flex-direction:column}
+  .flip .back{transform:rotateY(180deg);background:radial-gradient(120% 80% at 0% 0%,rgba(45,212,238,.10),transparent 60%),#0b0d10}
+  .flip .back .in{gap:10px}
+  .flip .bh{display:flex;align-items:center;gap:10px}.flip .be{font-size:28px}
+  .flip .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:2px}
+  .flip .go.alt{background:rgba(255,194,90,.12);color:#ffd88a;border:1px solid rgba(255,194,90,.45)}
+  .flip .go.alt:hover{background:rgba(255,194,90,.2)}
+  .grid .card.flip{align-self:stretch}.flip .fx{height:100%}.flip .front .in{flex:1}
+  .flip .info{font:700 13px Inter,system-ui,sans-serif;padding:9px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#eef0f4;cursor:pointer}
+  .flip .info:hover{background:rgba(255,255,255,.1)}
+  .flip .back-b{align-self:flex-start;margin-top:auto}
+  .flip .wh{border-top:1px solid rgba(255,255,255,.08)}
+  @media (prefers-reduced-motion:reduce){.flip .fx{transition:none}}
   .note{margin-top:30px;color:#8f98a6;font-size:13px}
   .card .ph.im{position:relative;cursor:zoom-in;font-size:0;background:#0b1114}
   .card .ph.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -98,6 +115,7 @@ const T={back:'← Volver a ES-1000TON|← Back to ES-1000TON|← Retour à ES-1
  none:'No hay animales con ese nombre.|No animals with that name.|Aucun animal avec ce nom.',
  map:'🗺 Ver en el mapa|🗺 View on the map|🗺 Voir sur la carte',
  where:'Dónde encontrarlo|Where to find it|Où le trouver', roamH:'No tiene un lugar fijo: alrededor de sus coordenadas conocidas, el mapa marca con calor dónde suele aparecer.|It has no fixed spot: around its known coordinates, the map shows where it usually appears as a heat zone.|Il n’a pas de lieu fixe : autour de ses coordonnées connues, la carte montre en chaleur où il apparaît souvent.', aprox:'Sin coordenadas confirmadas: el mapa muestra una zona aproximada según su hábitat (análisis ES-1000TON).|No confirmed coordinates: the map shows an approximate area based on its habitat (ES-1000TON analysis).|Pas de coordonnées confirmées : la carte montre une zone approximative selon son habitat (analyse ES-1000TON).', aproxB:'≈ Ver zona aproximada en el mapa|≈ See approximate area on the map|≈ Voir la zone approximative sur la carte', noCoord:'Aún no tenemos coordenadas confirmadas de este animal. Las añadiremos al mapa en cuanto las tengamos.|We do not have confirmed coordinates for this animal yet. We will add them to the map as soon as we have them.|Nous n’avons pas encore de coordonnées confirmées pour cet animal. Nous les ajouterons dès que possible.', exact1:'Además, 1 avistamiento exacto con icono.|Plus 1 exact sighting with an icon.|Plus 1 observation exacte avec icône.', exactN:'Además, {n} avistamientos exactos con icono.|Plus {n} exact sightings with icons.|Plus {n} observations exactes avec icône.', heatB:'🔥 Ver dónde aparece en el mapa|🔥 See where it appears on the map|🔥 Voir où il apparaît sur la carte', fixedB:'📍 Ver {n} lugares exactos en el mapa|📍 See {n} exact spots on the map|📍 Voir {n} lieux exacts sur la carte', fixed1:'📍 Ver el lugar exacto en el mapa|📍 See the exact spot on the map|📍 Voir le lieu exact sur la carte', roam:'Sin lugar fijo: se mueve por {z}.|No fixed spot: it roams around {z}.|Pas de lieu fixe : il se déplace dans {z}.', also:'Y también se mueve por {z}.|It also roams around {z}.|Il se déplace aussi dans {z}.', zoneB:'🧭 Ver la zona en el mapa|🧭 See the area on the map|🧭 Voir la zone sur la carte',
+ info:'Info|Info|Infos', back2:'Volver|Back|Retour',
  prem:'Animal Premium|Premium animal|Animal Premium',
  note:'Web de fans no oficial. Los animales salen de los tráileres y capturas oficiales y de lo que vemos en el juego.|Unofficial fan site. Animals come from the official trailers and screenshots and from what we see in the game.|Site de fans non officiel. Les animaux proviennent des bandes-annonces et captures officielles et de ce que l’on voit en jeu.'};
 const CL=[['caza','Caza|Hunting|Chasse'],['pesca','Pesca|Fishing|Pêche'],['mam','Mamíferos|Mammals|Mammifères'],['pet','Gatos y perros|Cats & dogs|Chats et chiens'],['rep','Reptiles y anfibios|Reptiles & amphibians|Reptiles et amphibiens'],['ave','Aves|Birds|Oiseaux'],['agua','Acuático|Aquatic|Aquatique'],['otros','Otros|Others|Autres'],['raro','Raro|Rare|Rare']];
@@ -121,9 +139,12 @@ const A=[
 ];
 const ZN={grassrivers:'Grassrivers',vicecity:'Vice City',leonidakeys:'Leonida Keys',portgellhorn:'Port Gellhorn',ambrosia:'Ambrosia',mountkalaga:'Mount Kalaga'};
 const FOK=['caiman-albino','caiman'], FAP=['caiman-anteojos','iguana','flamenco','pelicano','mapache','gato','tiburon','delfin','tortuga'];
-function where(a){ if(!a.fk) return ''; const t=encodeURIComponent(L(a.n)); if(FAP.includes(a.fk)) return `<div class="wh"><b>${esc(L(T.where))}</b><span>≈ ${esc(L(T.aprox))}</span><a class="go alt" href="mapa.html?fauna=${a.fk}&t=${t}">${esc(L(T.aproxB))}</a></div>`;
-  if(!FOK.includes(a.fk)) return `<div class="wh"><b>${esc(L(T.where))}</b><span>🧭 ${esc(L(T.noCoord))}</span></div>`; const n=(a.ids||[]).length;
-  return `<div class="wh"><b>${esc(L(T.where))}</b><span>${esc(L(T.roamH))}${n?' '+esc(L(n===1?T.exact1:T.exactN).replace('{n}',n)):''}</span><a class="go" href="mapa.html?fauna=${a.fk}${n?'&ids='+a.ids.join(','):''}&t=${t}">${esc(L(T.heatB))}</a></div>`; }
+function whereBtn(a){ if(!a.fk) return ''; const t=encodeURIComponent(L(a.n));
+  if(FAP.includes(a.fk)) return `<a class="go alt" href="mapa.html?fauna=${a.fk}&t=${t}">${esc(L(T.aproxB))}</a>`;
+  if(!FOK.includes(a.fk)) return ''; const n=(a.ids||[]).length;
+  return `<a class="go" href="mapa.html?fauna=${a.fk}${n?'&ids='+a.ids.join(','):''}&t=${t}">${esc(L(T.heatB))}</a>`; }
+function whereTxt(a){ if(!a.fk) return ''; if(FAP.includes(a.fk)) return `≈ ${esc(L(T.aprox))}`; if(!FOK.includes(a.fk)) return `🧭 ${esc(L(T.noCoord))}`;
+  const n=(a.ids||[]).length; return esc(L(T.roamH))+(n?' '+esc(L(n===1?T.exact1:T.exactN).replace('{n}',n)):''); }
 const FL={h:'Hábitat|Habitat|Habitat',p:'Peligro|Danger|Danger',o:'Visto en|Seen in|Vu dans'};
 let cat=new URLSearchParams(location.search).get('c')||'', q='';
 if(cat&&!CL.some(c=>c[0]===cat)) cat='';
@@ -134,10 +155,16 @@ const count=k=>A.filter(a=>inCat(a,k)).length+(ZONE[k]?1:0);
 const VL=['3/4 delantera|Front 3/4|3/4 avant','Lateral|Side|Profil','Trasera|Rear|Arrière','Frontal|Front|Avant','Superior|Top|Dessus'];
 function card(a){ const dg=DG[a.p], cn=L((CL.find(c=>c[0]===a.c)||['',''])[1]), sb=L(a.sub), dup=norm(cn).startsWith(norm(sb).slice(0,4));
   const ph=a.img?`<div class="ph im" data-img="${a.img}-v1.webp?v=2">${a.prem?`<span class="prem">👑 ${esc(L(T.prem))}</span>`:''}<img src="${a.img}-v1-sm.webp?v=2" alt="${esc(L(a.n))}" loading="lazy"></div><div class="vw">${VL.map((l,i)=>`<button data-u="${a.img}-v${i+1}" aria-pressed="${i===0}" aria-label="${esc(L(l))}" title="${esc(L(l))}"><img src="${a.img}-v${i+1}-sm.webp?v=2" alt="" loading="lazy"></button>`).join('')}</div>`:`<div class="ph" aria-hidden="true">${a.e}</div>`;
-  return `<article class="card">${ph}<div class="in">
-  <h2>${esc(L(a.n))}</h2><div class="tags"><span class="tag">${esc(cn)}</span>${dup?'':`<span class="tag">${esc(sb)}</span>`}${(a.x||[]).map(k=>`<span class="tag prm">${esc(L((CL.find(c=>c[0]===k)||['',''])[1]))}</span>`).join('')}${dg[1]>=2?`<span class="tag d${dg[1]}">⚠ ${esc(L(dg[0]))}</span>`:''}</div>
+  const tags=`<div class="tags"><span class="tag">${esc(cn)}</span>${dup?'':`<span class="tag">${esc(sb)}</span>`}${(a.x||[]).map(k=>`<span class="tag prm">${esc(L((CL.find(c=>c[0]===k)||['',''])[1]))}</span>`).join('')}${dg[1]>=2?`<span class="tag d${dg[1]}">⚠ ${esc(L(dg[0]))}</span>`:''}</div>`;
+  const wt=whereTxt(a);
+  return `<article class="card flip"><div class="fx">
+  <div class="face front">${ph}<div class="in"><h2>${esc(L(a.n))}</h2>${tags}<div class="acts">${whereBtn(a)}<button class="info" data-flip aria-label="${esc(L(T.info))}">ℹ ${esc(L(T.info))}</button></div></div></div>
+  <div class="face back" aria-hidden="true"><div class="in"><div class="bh"><span class="be">${a.e||'🐾'}</span><h2>${esc(L(a.n))}</h2></div>
   <p>${esc(L(a.d))}</p>
-  <dl class="facts"><dt>${esc(L(FL.h))}</dt><dd>${esc(L(a.h))}</dd><dt>${esc(L(FL.p))}</dt><dd>${esc(L(dg[0]))}</dd>${a.o?`<dt>${esc(L(FL.o))}</dt><dd>${esc(L(a.o))}</dd>`:''}</dl>${where(a)}</div></article>`; }
+  <dl class="facts"><dt>${esc(L(FL.h))}</dt><dd>${esc(L(a.h))}</dd><dt>${esc(L(FL.p))}</dt><dd>${esc(L(dg[0]))}</dd>${a.o?`<dt>${esc(L(FL.o))}</dt><dd>${esc(L(a.o))}</dd>`:''}</dl>
+  ${wt?`<div class="wh"><b>${esc(L(T.where))}</b><span>${wt}</span></div>`:''}
+  <button class="info back-b" data-flip>↩ ${esc(L(T.back2))}</button></div></div>
+  </div></article>`; }
 function zone(k){ const z=ZONE[k]; return `<div class="zone"><span class="ico" aria-hidden="true">${z.ico}</span><div><b>${esc(L(z.n))}</b><span>${esc(L(z.d))}</span></div><a class="go" href="${z.u}">${esc(L(T.map))}</a></div>`; }
 function render(){
   setTimeout(bind,0);
@@ -152,6 +179,7 @@ function render(){
   grid.innerHTML=cat?block(cat):CL.map(([k,n])=>{ const c=A.filter(a=>inCat(a,k)).length; return `<h2 class="sec">${esc(L(n))} <small>${c||(ZONE[k]?'🗺':esc(L(T.soon)))}</small></h2>`+block(k); }).join('');
 }
 function bind(){
+  grid.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{ const c=b.closest('.flip'), on=!c.classList.contains('on'); c.classList.toggle('on',on); c.querySelector('.front').setAttribute('aria-hidden',on); c.querySelector('.back').setAttribute('aria-hidden',!on); });
   grid.querySelectorAll('.ph.im').forEach(p=>p.onclick=()=>{ zoom.querySelector('img').src=p.dataset.img; zoom.showModal(); });
   grid.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{ const cd=b.closest('.card'), ph=cd.querySelector('.ph'); ph.querySelector('img').src=b.dataset.u+'-sm.webp?v=2'; ph.dataset.img=b.dataset.u+'.webp?v=2'; const pr=ph.querySelector('.prem'); if(pr) pr.hidden=b!==cd.querySelector('.vw button'); cd.querySelectorAll('.vw button').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
 }
