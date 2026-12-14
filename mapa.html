@@ -364,7 +364,7 @@ function buildIcons(){ C.forEach((c,i)=>{ const im=new Image(); im.onload=()=>ba
 const icoHtml=c=>{ const f=ICF[c.i]||ICF.pin; return `<span class="ic" style="background:${c.c}"><svg viewBox="${f[0]}"><path d="${f[1]}"/></svg></span>`; };
 /* puntos: p = {c, x, y, id, n, d, a, r, f} */
 let ONLY=null;
-function exitAnim(){ if(!ONLY&&!HEAT) return; ONLY=null; HEAT=null; const b=document.getElementById('animBar'); if(b) b.remove(); try{ history.replaceState(null,'',location.pathname); }catch(e){} }
+function exitAnim(){ if(!ONLY&&!HEAT) return; ONLY=null; HEAT=null; const b=document.getElementById('animBar'); if(b) b.remove(); if(window.__animBack) window.__animBack(); }
 function visible(p){ if(ONLY) return ONLY.has(p.id); if(hidden.has(C[p.c].id)) return false; if(onlyFav&&!favs.has(p.id)) return false; if((hideFound||SET.found==='hide')&&found.has(p.id)) return false; if(q&&!p.s.includes(q)) return false; return true; }
 let shown=[], clusters=[], clCache={key:'',list:[]};
 const iconZ=3.4;
@@ -740,14 +740,22 @@ fetch('mapa/datos.json?v=0907e02e').then(r=>r.json()).then(D=>{
   const sq=new URLSearchParams(location.search).get('q'); if(sq){ setTimeout(()=>{ $('#q').value=sq; $('#q').dispatchEvent(new Event('input')); },300); }
   /* llegar desde la ficha de un animal: solo sus puntos, o su zona habitual */
   { const U=new URLSearchParams(location.search), qi=U.get('ids'), qz=U.get('zona'), qt=(U.get('t')||'').slice(0,60);
-    const bar=(html)=>{ if(!document.getElementById('animBarCss')){ const st=document.createElement('style'); st.id='animBarCss'; st.textContent='#animBar{position:fixed;left:50%;top:14px;transform:translateX(-50%)}@media (max-width:700px){#animBar{left:10px!important;right:10px!important;top:auto!important;bottom:58px!important;transform:none!important;flex-wrap:wrap;white-space:normal!important;border-radius:16px!important;font-size:12px!important;justify-content:space-between}}'; document.head.appendChild(st); }
+    const bar=(html)=>{ if(!document.getElementById('animBarCss')){ const st=document.createElement('style'); st.id='animBarCss'; st.textContent='#animBar{position:fixed;left:50%;top:14px;transform:translateX(-50%)}@media (max-width:700px){#animBar{left:10px!important;right:10px!important;top:auto!important;bottom:58px!important;transform:none!important;flex-wrap:wrap;white-space:normal!important;border-radius:16px!important;font-size:12px!important;justify-content:space-between}#animBack{top:auto!important;bottom:58px!important}}'; document.head.appendChild(st); }
       const b=document.createElement('div'); b.id='animBar'; b.style.cssText='z-index:40;display:flex;gap:10px;align-items:center;max-width:92vw;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(10,12,16,.92);border:1px solid rgba(163,230,53,.45);color:#eef0f4;font:600 13px Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(8px)';
       const hb=HEAT?`<button data-h style="border:1px solid rgba(163,230,53,.5);border-radius:999px;padding:5px 10px;background:rgba(163,230,53,.14);color:#e9ffc2;font:600 12px Inter,system-ui,sans-serif;cursor:pointer"></button>`:'';
       b.innerHTML=html+hb+`<button data-x style="border:0;border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.12);color:#fff;font:600 12px Inter,system-ui,sans-serif;cursor:pointer">${esc(L('Ver todo el mapa|Show full map|Toute la carte'))} ✕</button>`;
       const hB=b.querySelector('[data-h]'); const hTxt=()=>{ if(hB) hB.textContent=heatOn?L('🔥 Quitar calor|🔥 Hide heat|🔥 Masquer chaleur'):L('🔥 Ver calor|🔥 Show heat|🔥 Voir chaleur'); };
       if(hB){ hTxt(); hB.onclick=()=>{ heatOn=!heatOn; hTxt(); frame(); }; }
-      b.querySelector('[data-x]').onclick=()=>{ ONLY=null; HEAT=null; b.remove(); try{ history.replaceState(null,'',location.pathname); }catch(e){} frame(); };
-      document.body.appendChild(b); };
+      b.querySelector('[data-x]').onclick=()=>{ exitAnim(); frame(); };
+      document.body.appendChild(b); const bk=document.getElementById('animBack'); if(bk) bk.remove();
+      const st={heat:HEAT, only:ONLY?new Set(ONLY):null, html, view:{cx,cy,z}};
+      window.__animBack=()=>{ let k=document.getElementById('animBack'); if(k) k.remove(); k=document.createElement('div'); k.id='animBack';
+        k.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(10,12,16,.92);border:1px solid rgba(163,230,53,.45);box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(8px);font:600 12px Inter,system-ui,sans-serif;white-space:nowrap;max-width:92vw';
+        k.innerHTML=`<button data-r style="border:0;border-radius:999px;padding:5px 11px;background:rgba(163,230,53,.14);color:#e9ffc2;font:inherit;cursor:pointer;overflow:hidden;text-overflow:ellipsis">↩ ${esc(L('Volver a|Back to|Retour à'))} ${esc(qt)}</button><button data-c aria-label="✕" style="border:0;border-radius:999px;width:26px;height:26px;background:transparent;color:#c9d3df;font:inherit;cursor:pointer">✕</button>`;
+        k.querySelector('[data-r]').onclick=()=>{ k.remove(); HEAT=st.heat; ONLY=st.only?new Set(st.only):null; heatOn=true; bar(st.html); flyTo(st.view.cx,st.view.cy,st.view.z); frame(); };
+        k.querySelector('[data-c]').onclick=()=>{ k.remove(); window.__animBack=null; try{ history.replaceState(null,'',location.pathname); }catch(e){} };
+        document.body.appendChild(k); };
+      setTimeout(()=>{ st.view={cx,cy,z}; },1600); };
     const qf=U.get('fauna');
     if(qf&&/^[a-z-]{2,30}$/.test(qf)){ fetch('mapa/fauna.json').then(r=>r.json()).then(F=>{ const pts=F[qf]; if(!pts||!pts.length) return; HEAT=pts;
         const ids=new Set((qi||'').split(',').filter(Boolean).slice(0,60)); ONLY=ids; const nE=P.filter(p=>ids.has(p.id)).length;
