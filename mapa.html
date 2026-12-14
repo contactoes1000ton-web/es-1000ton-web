@@ -2,12 +2,14 @@
 <html lang="es-ES">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mapa interactivo de GTA 6: 8.200+ ubicaciones de Leonida | GTAESTON · ES-1000TON</title>
-<meta name="description" content="Mapa interactivo de GTA 6 con más de 21.800 ubicaciones: las 480 cartas, armas, paquetes ocultos, flamencos, easter eggs, meteoritos, WAiNK, saltos, cajas fuertes con código, robos, comida, ropa y vehículos. Marca lo que encuentras y guarda tu progreso.">
+<meta name="description" content="Mapa interactivo de GTA 6 con más de 8.200 ubicaciones: las 480 cartas, armas, paquetes ocultos, flamencos, easter eggs, meteoritos, WAiNK, saltos, cajas fuertes con código, robos, comida, ropa y vehículos. Marca lo que encuentras y guarda tu progreso.">
 <link rel="canonical" href="https://contactoes1000ton-web.github.io/es-1000ton-web/mapa.html">
 <meta name="theme-color" content="#050507">
-<link rel="icon" type="image/webp" href="img/logo.webp">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mapa interactivo de GTA 6 · ES-1000TON">
 <meta property="og:description" content="8.200+ ubicaciones de Leonida: cartas, easter eggs, meteoritos, cajas fuertes, robos y vehículos. Guarda tu progreso.">
@@ -218,9 +220,11 @@
     .pop{width:min(290px,86vw)}
     .coords{display:none}
   }
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
+<h1 class="vh">Mapa interactivo de GTA 6: ubicaciones de Leonida</h1>
 <div class="app" id="app">
   <aside class="side" id="side">
     <div class="top">
@@ -260,7 +264,7 @@
 <div class="toast" id="toast"></div>
 <dialog id="dlg"><button class="dx" id="dx" aria-label="Cerrar">✕</button><div id="dlgBody"></div></dialog>
 
-<script src="sync.js?v=20261210l"></script>
+<script src="sync.js?v=20261214a"></script>
 <script>
 (function(){
 'use strict';
@@ -727,7 +731,7 @@ fetch('mapa/datos.json?v=0907e02e').then(r=>r.json()).then(D=>{
 }).catch(()=>{ $('#loading').textContent='Error'; });
 })();
 </script>
-<script src="menu.js?v=20261210l"></script>
+<script src="menu.js?v=20261214a"></script>
 <script>(function(){ const top=document.querySelector('#side .top'), lang=top&&top.querySelector('.lang'); if(top&&window.ESMenu){ const s=document.createElement('span'); s.style.cssText='display:contents'; top.insertBefore(s,lang); ESMenu.button(s); const b=s.querySelector('button'); if(b){ b.style.padding='7px 10px'; } } })();</script>
 </body>
 </html>

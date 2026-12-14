@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/es-1000ton-web/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/es-1000ton-web/img/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página no encontrada · GTAESTON · ES-1000TON</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050507">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:#050507;color:#eef0f4;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;
+    background-image:radial-gradient(60% 50% at 80% 10%,rgba(255,77,141,.16),transparent 70%),radial-gradient(50% 40% at 10% 90%,rgba(255,180,80,.10),transparent 70%)}
+  main{max-width:560px;text-align:center}
+  img{width:72px;height:72px;border-radius:16px}
+  .code{font-size:clamp(72px,18vw,140px);font-weight:900;line-height:1;letter-spacing:-.04em;margin:18px 0 6px;
+    background:linear-gradient(90deg,#ff4d8d,#ffb450);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1{font-size:clamp(22px,4vw,30px);margin:0 0 10px}
+  p{color:#9aa3b2;line-height:1.6;margin:0 0 26px}
+  .b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  a.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+  a.btn.main{background:linear-gradient(90deg,#ff4d8d,#ffb450);color:#14070c;border:0}
+  a.btn:hover{filter:brightness(1.1)}
+  small{display:block;margin-top:30px;color:#6b7280;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <img src="/es-1000ton-web/img/logo.webp" alt="ES-1000TON">
+  <div class="code">404</div>
+  <h1 id="t">Esta página no existe en Leonida</h1>
+  <p id="d">Puede que el enlace esté mal escrito o que la página haya cambiado de sitio. Vuelve a la portada o abre el mapa interactivo.</p>
+  <div class="b">
+    <a class="btn main" href="/es-1000ton-web/" id="h">🏠 Ir a la portada</a>
+    <a class="btn" href="/es-1000ton-web/mapa.html" id="m">🗺 Abrir el mapa</a>
+  </div>
+  <small>GTAESTON · ES-1000TON</small>
+</main>
+<script>
+(function(){
+  var l='es'; try{ l=localStorage.getItem('leonida-lang')||(navigator.language||'es').slice(0,2); }catch(e){}
+  var T={en:['This page doesn’t exist in Leonida','The link may be mistyped or the page may have moved. Go back to the home page or open the interactive map.','🏠 Go to home page','🗺 Open the map','Page not found'],
+         fr:['Cette page n’existe pas à Leonida','Le lien est peut-être mal écrit ou la page a changé d’adresse. Revenez à l’accueil ou ouvrez la carte interactive.','🏠 Aller à l’accueil','🗺 Ouvrir la carte','Page introuvable']}[l];
+  if(!T) return;
+  document.documentElement.lang=l;
+  document.getElementById('t').textContent=T[0]; document.getElementById('d').textContent=T[1];
+  document.getElementById('h').textContent=T[2]; document.getElementById('m').textContent=T[3];
+  document.title=T[4]+' · GTAESTON · ES-1000TON';
+})();
+</script>
+</body>
+</html>

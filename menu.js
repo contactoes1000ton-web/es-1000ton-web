@@ -6,7 +6,7 @@
    - ESMenu.open() → abre el panel con todo. */
 (function(){
 const ME=document.currentScript;
-const lg=()=>{ const l=(document.documentElement.lang||'es').slice(0,2); return ['es','en','fr'].includes(l)?l:'es'; };
+const lg=()=>{ const l=(document.documentElement.getAttribute('data-ui')||document.documentElement.lang||'es').slice(0,2); return ['es','en','fr'].includes(l)?l:'es'; };
 const L=s=>{ const a=String(s).split('|'); return a[{es:0,en:1,fr:2}[lg()]]||a[0]; };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const J=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
@@ -67,7 +67,7 @@ const css=`
 .esm-brand span{line-height:1.1}.esm-brand small{display:block;font-size:8.5px;letter-spacing:.26em;color:#ff7ab0;font-weight:700;margin-top:2px}
 .esm-brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:14px;margin-right:auto}
 .esm-brand img{width:28px;height:28px;border-radius:8px}
-.esm-quick{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:60vw}.esm-quick::-webkit-scrollbar{display:none}
+.esm-quick{display:flex;gap:4px;overflow:hidden;min-width:0;flex:0 1 auto}.esm-quick>a{flex:none}.esm-brand span{white-space:nowrap}.esm-quick::-webkit-scrollbar{display:none}
 .esm-quick a{white-space:nowrap;color:#aab3c0;text-decoration:none;font-size:13px;padding:7px 11px;border-radius:999px}
 .esm-quick a:hover{color:#fff;background:rgba(255,255,255,.07)}.esm-quick a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
 .esm-auth{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -147,11 +147,33 @@ const btnHTML=()=>`<button class="esm-btn" data-esm-open aria-label="${esc(L(T.m
 document.addEventListener('click',e=>{ if(e.target.closest('[data-esm-open]')){ e.preventDefault(); open(); } });
 
 /* barra para páginas internas */
+
+/* títulos de pestaña traducidos */
+const TT={
+ 'mapa.html':['GTA 6 interactive map: 8,200+ Leonida locations','Carte interactive de GTA 6 : plus de 8 200 lieux de Leonida'],
+ 'guia-100.html':['GTA 6 100% guide: interactive checklist of all 35 requirements','Guide GTA 6 à 100 % : liste interactive des 35 conditions'],
+ 'trofeos.html':['GTA 6 trophies and achievements: full list, guide and platinum','Trophées et succès de GTA 6 : liste complète, guide et platine'],
+ 'misiones.html':['GTA 6 missions: full story mission list by chapter','Missions de GTA 6 : liste complète de l’histoire par chapitre'],
+ 'extranos.html':['GTA 6 Strangers & Freaks: every side mission with checklist','Inconnus et détraqués de GTA 6 : toutes les missions secondaires'],
+ 'actividades.html':['GTA 6 activities: full list, what counts for 100% and where','Activités de GTA 6 : liste complète, 100 % et emplacements'],
+ 'propiedades.html':['GTA 6 properties and garages: full list, prices and safehouses','Propriétés et garages de GTA 6 : liste complète, prix et planques'],
+ 'trucos.html':['GTA 6 cheats for PS5 and Xbox: all 61 codes and how to unlock them','Codes de triche GTA 6 pour PS5 et Xbox : les 61 codes'],
+ 'armas.html':['GTA 6 weapons: list with images and stats','Armes de GTA 6 : liste avec images et statistiques'],
+ 'vehiculos.html':['GTA 6 vehicles: cars, bikes, boats, helicopters and planes','Véhicules de GTA 6 : voitures, motos, bateaux, hélicoptères et avions'],
+ 'creditos.html':['Credits','Crédits'],
+ 'legal.html':['Legal notice, privacy and rules','Mentions légales, confidentialité et règles']
+};
+const PG=(location.pathname.split('/').pop()||'index.html');
+const T0=document.title;
+function setTitle(){ const t=TT[PG]; if(!t) return; const l=lg(); document.title=l==='es'?T0:t[l==='en'?0:1]+' | GTAESTON · ES-1000TON'; }
 let bar;
+function fitQuick(){ const q=bar&&bar.querySelector('.esm-quick'); if(!q) return; const a=[...q.children]; a.forEach(x=>x.style.display=''); const r=q.getBoundingClientRect().right+1; for(let k=a.length-1;k>=0;k--){ if(a[k].getBoundingClientRect().right>r) a[k].style.display='none'; } }
+addEventListener('resize',()=>fitQuick());
 function renderBar(){
   if(!bar) return;
   const quick=GROUPS[0].items.concat([GROUPS[1].items[0],GROUPS[2].items[0]]);
   bar.innerHTML=`<a class="esm-brand" href="./"><img src="img/logo.webp" alt=""><span>ES-1000TON<small>GTAESTON</small></span></a><nav class="esm-quick" aria-label="${esc(L(T.menu))}">${quick.filter(i=>i.id!=='map').map(i=>`<a href="${i.href}"${cur(i)?' aria-current="page"':''}>${i.ico} ${esc(L(i.n))}</a>`).join('')}</nav>${btnHTML()}<a class="esm-btn esm-map" href="mapa.html">${esc(L(T.map))}</a>${accHTML()}`;
+  fitQuick();
 }
 if(ME&&ME.hasAttribute('data-bar')){
   bar=document.createElement('header'); bar.className='esm-bar';
@@ -178,7 +200,7 @@ function renderHub(){ if(hubEl) hubEl.innerHTML=`<div class="esm-hub">${GROUPS.m
 
 let accEls=[];
 function renderAcc(){ accEls.forEach(el=>{ el.innerHTML=accHTML(); }); }
-function rerender(){ renderBar(); renderNav(); renderHub(); renderAcc(); if(ov&&ov.classList.contains('on')) fill(); }
+function rerender(){ setTitle(); renderBar(); renderNav(); renderHub(); renderAcc(); if(ov&&ov.classList.contains('on')) fill(); }
 new MutationObserver(rerender).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.addEventListener('storage',e=>{ if(/^es1000ton-/.test(e.key||'')) rerender(); });
 window.addEventListener('pageshow',rerender);
@@ -191,4 +213,5 @@ window.ESMenu={GROUPS,open,close,
   button(el,label){ const s=document.createElement('span'); s.innerHTML=`<button class="esm-btn" data-esm-open aria-label="${esc(L(T.menu))}" title="${esc(L(T.menu))}">☰${label?' <span>'+esc(L(T.menu))+'</span>':''}</button>`; el.appendChild(s.firstChild); },
   account(el){ const s=document.createElement('span'); s.style.display='contents'; el.appendChild(s); accEls.push(s); renderAcc(); },
   refresh:rerender};
+setTitle();
 })();

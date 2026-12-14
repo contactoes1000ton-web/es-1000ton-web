@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guía GTA 6 al 100%: lista interactiva de los 35 requisitos | GTAESTON · ES-1000TON</title>
 <meta name="description" content="Cómo completar GTA VI al 100%: los 35 requisitos del menú de progreso, cuánto vale cada uno, consejos y una lista interactiva que guarda tu avance.">
@@ -9,6 +12,7 @@
 <meta property="og:title" content="Guía GTA 6 al 100% | ES-1000TON">
 <meta property="og:description" content="Los 35 requisitos del 100% de GTA VI con lista interactiva y barra de progreso.">
 <meta property="og:image" content="https://contactoes1000ton-web.github.io/es-1000ton-web/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050507">
 <style>
   *{box-sizing:border-box}
@@ -156,12 +160,12 @@
 <p class="note" id="note"></p>
 </main>
 
-<dialog id="lgn"><h3 id="lT" style="margin-top:0"></h3><p id="lX" style="color:#aab3c0;font-size:14px"></p><form id="lF"><input type="email" id="lE" autocomplete="email" required><input type="password" id="lP" autocomplete="current-password" required><p id="lErr" style="color:#f87171;font-size:13px;margin:4px 0" hidden></p><div class="acts" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><a id="lNew" href="mapa.html" style="margin-right:auto;font-size:13px;align-self:center"></a><button type="button" class="btn" id="lC"></button><button class="btn pri" id="lGo"></button></div></form></dialog>
-<dialog id="dlg"><h3 id="dTitle" style="margin-top:0"></h3><p id="dText" style="color:#aab3c0;font-size:14px"></p><textarea id="dArea" spellcheck="false"></textarea><div class="acts" id="dActs"></div></dialog>
+<dialog id="lgn"><h3 id="lT" style="margin-top:0"></h3><p id="lX" style="color:#aab3c0;font-size:14px"></p><form id="lF"><input type="email" id="lE" aria-label="Email" autocomplete="email" required><input type="password" id="lP" aria-label="Contraseña · Password" autocomplete="current-password" required><p id="lErr" style="color:#f87171;font-size:13px;margin:4px 0" hidden></p><div class="acts" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><a id="lNew" href="mapa.html" style="margin-right:auto;font-size:13px;align-self:center"></a><button type="button" class="btn" id="lC"></button><button class="btn pri" id="lGo"></button></div></form></dialog>
+<dialog id="dlg"><h3 id="dTitle" style="margin-top:0"></h3><p id="dText" style="color:#aab3c0;font-size:14px"></p><textarea id="dArea" aria-label="Datos · Data" spellcheck="false"></textarea><div class="acts" id="dActs"></div></dialog>
 <div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
 <div class="toast" id="toast"></div>
-<script src="sync.js?v=20261210l"></script>
-<script src="capturas.js?v=20261210l"></script>
+<script src="sync.js?v=20261214a"></script>
+<script src="capturas.js?v=20261214a"></script>
 
 <script>
 let lang='es'; try{lang=localStorage.getItem('leonida-lang')||''}catch(e){} if(!['es','en','fr'].includes(lang)) lang=(navigator.language||'es').slice(0,2); if(!['es','en','fr'].includes(lang)) lang='es';
@@ -401,6 +405,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>mini.classList.toggle('on',!
 io.observe(document.querySelector('.status'));
 render();
 </script>
-<script src="menu.js?v=20261210l" data-bar></script>
+<script src="menu.js?v=20261214a" data-bar></script>
 </body>
 </html>

@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trofeos y logros de GTA 6: lista completa, guía y platino (PS5 y Xbox Series X|S) | GTAESTON · ES-1000TON</title>
 <meta name="description" content="Los 55 trofeos y logros de GTA VI con su grado, gamerscore, descripción oficial y cómo conseguirlos, los 28 ocultos sin spoilers, la hoja de ruta al platino y una lista interactiva que guarda tu progreso.">
@@ -9,6 +12,7 @@
 <meta property="og:title" content="Trofeos y logros de GTA 6 | ES-1000TON">
 <meta property="og:description" content="Los 55 trofeos de PS5 y logros de Xbox de GTA VI, con guía, ocultos sin spoilers y lista interactiva.">
 <meta property="og:image" content="https://contactoes1000ton-web.github.io/es-1000ton-web/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050507">
 <style>
   *{box-sizing:border-box}
@@ -160,12 +164,12 @@
 <p class="note" id="note"></p>
 </main>
 
-<dialog id="lgn"><h3 id="lT" style="margin-top:0"></h3><p id="lX" style="color:#aab3c0;font-size:14px"></p><form id="lF"><input type="email" id="lE" autocomplete="email" required><input type="password" id="lP" autocomplete="current-password" required><p id="lErr" style="color:#f87171;font-size:13px;margin:4px 0" hidden></p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><a id="lNew" href="mapa.html" style="margin-right:auto;font-size:13px;align-self:center"></a><button type="button" class="btn" id="lC"></button><button class="btn pri" id="lGo"></button></div></form></dialog>
+<dialog id="lgn"><h3 id="lT" style="margin-top:0"></h3><p id="lX" style="color:#aab3c0;font-size:14px"></p><form id="lF"><input type="email" id="lE" aria-label="Email" autocomplete="email" required><input type="password" id="lP" aria-label="Contraseña · Password" autocomplete="current-password" required><p id="lErr" style="color:#f87171;font-size:13px;margin:4px 0" hidden></p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><a id="lNew" href="mapa.html" style="margin-right:auto;font-size:13px;align-self:center"></a><button type="button" class="btn" id="lC"></button><button class="btn pri" id="lGo"></button></div></form></dialog>
 <div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
 <dialog id="zoom" onclick="this.close()"><img alt=""><p></p></dialog>
 <div class="toast" id="toast"></div>
-<script src="sync.js?v=20261210l"></script>
-<script src="capturas.js?v=20261210l"></script>
+<script src="sync.js?v=20261214a"></script>
+<script src="capturas.js?v=20261214a"></script>
 <script>
 let lang='es'; try{lang=localStorage.getItem('leonida-lang')||''}catch(e){} if(!['es','en','fr'].includes(lang)) lang=(navigator.language||'es').slice(0,2); if(!['es','en','fr'].includes(lang)) lang='es';
 const L=s=>{ const a=String(s).split('|'); return a[{es:0,en:1,fr:2}[lang]]||a[0]; };
@@ -316,6 +320,6 @@ ESShots.init({L,loc,toast,name:id=>{ const t=TR.find(x=>'tr:'+x.id===id); return
 render();
 if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed){ reload(); render(); } else cloudUI(st); }); ES1000Sync.pull(); }
 </script>
-<script src="menu.js?v=20261210l" data-bar></script>
+<script src="menu.js?v=20261214a" data-bar></script>
 </body>
 </html>
