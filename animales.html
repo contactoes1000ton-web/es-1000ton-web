@@ -59,6 +59,17 @@
   .na{grid-column:1/-1;border:1px dashed rgba(255,255,255,.16);border-radius:16px;padding:16px 18px;color:#9aa3b2;font-size:14px;display:flex;flex-direction:column;gap:2px}
   .na b{color:#dfe5ee}
   .note{margin-top:30px;color:#8f98a6;font-size:13px}
+  .card .ph.im{position:relative;cursor:zoom-in;font-size:0;background:#0b1114}
+  .card .ph.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .prem{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font:800 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2a1a00;background:linear-gradient(90deg,#ffd36b,#ffb347,#ffe29a);box-shadow:0 4px 18px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.35) inset;white-space:nowrap}
+  .vw{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;background:#0b1114;border-top:1px solid rgba(255,255,255,.06)}
+  .vw button{border:2px solid transparent;border-radius:8px;background:#0b1114;padding:0;height:46px;cursor:pointer;overflow:hidden}
+  .vw button[aria-pressed="true"]{border-color:#a3e635}
+  .vw img{width:100%;height:100%;object-fit:cover;display:block}
+  .tag.prm{background:rgba(255,211,107,.16);color:#ffd36b}
+  dialog{border:0;padding:0;background:#000;border-radius:16px;max-width:min(1280px,96vw)}
+  dialog img{display:block;width:100%;height:auto}
+  dialog::backdrop{background:rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
@@ -71,6 +82,7 @@
 <div class="grid" id="grid"></div>
 <p class="note" id="note"></p>
 </main>
+<dialog id="zoom"><img alt=""></dialog>
 <script>
 let lang='es'; try{lang=localStorage.getItem('leonida-lang')||''}catch(e){} if(!['es','en','fr'].includes(lang)) lang=(navigator.language||'es').slice(0,2); if(!['es','en','fr'].includes(lang)) lang='es';
 const L=s=>{ const a=String(s).split('|'); return a[{es:0,en:1,fr:2}[lang]]||a[0]; };
@@ -81,6 +93,7 @@ const T={back:'← Volver a ES-1000TON|← Back to ES-1000TON|← Retour à ES-1
  soon:'No disponible|Not available|Non disponible', soonP:'Todavía no hay animales en esta categoría. Los añadiremos en cuanto estén disponibles.|There are no animals in this category yet. We will add them as soon as they are available.|Il n’y a pas encore d’animaux dans cette catégorie. Nous les ajouterons dès que possible.',
  none:'No hay animales con ese nombre.|No animals with that name.|Aucun animal avec ce nom.',
  map:'🗺 Ver en el mapa|🗺 View on the map|🗺 Voir sur la carte',
+ prem:'Animal Premium|Premium animal|Animal Premium',
  note:'Web de fans no oficial. Los animales salen de los tráileres y capturas oficiales y de lo que vemos en el juego.|Unofficial fan site. Animals come from the official trailers and screenshots and from what we see in the game.|Site de fans non officiel. Les animaux proviennent des bandes-annonces et captures officielles et de ce que l’on voit en jeu.'};
 const CL=[['caza','Caza|Hunting|Chasse'],['pesca','Pesca|Fishing|Pêche'],['mam','Mamíferos|Mammals|Mammifères'],['pet','Gatos y perros|Cats & dogs|Chats et chiens'],['rep','Reptiles y anfibios|Reptiles & amphibians|Reptiles et amphibiens'],['ave','Aves|Birds|Oiseaux'],['agua','Acuático|Aquatic|Aquatique'],['otros','Otros|Others|Autres'],['raro','Raro|Rare|Rare']];
 /* zonas del mapa (datos del propio mapa) */
@@ -89,6 +102,7 @@ const ZONE={caza:{ico:'🎯',n:'49 zonas de caza|49 hunting spots|49 zones de ch
 const DG={nulo:['Nulo|None|Nul',0],bajo:['Bajo|Low|Faible',1],alto:['Alto|High|Élevé',2],extremo:['Extremo|Extreme|Extrême',3]};
 const TR='Tráiler|Trailer|Bande-annonce', TR1='Tráiler 1|Trailer 1|Bande-annonce 1', TR2='Tráiler 2|Trailer 2|Bande-annonce 2', CAP='Capturas|Screenshots|Captures', URB='Urbano|Urban|Urbain';
 const A=[
+ {e:'🐊',c:'caza',x:['raro'],prem:1,img:'img/ani/caiman-albino',n:'Caimán americano albino|Albino American alligator|Alligator américain albinos',sub:'Reptil|Reptile|Reptile',d:'Variante rara del caimán que se puede cazar en los pantanos de Leonida.|A rare alligator variant you can hunt in the Leonida swamps.|Une variante rare de l’alligator que l’on peut chasser dans les marais de Leonida.',h:'Pantanos|Swamps|Marais',p:'alto'},
  {e:'🦝',c:'mam',n:'Mapache|Raccoon|Raton laveur',sub:'Mamífero|Mammal|Mammifère',d:'El rey de los cubos de basura de la ciudad.|King of the city’s bins.|Le roi des poubelles de la ville.',h:URB,p:'bajo',o:TR2},
  {e:'🐈',c:'pet',n:'Gato de bodega|Bodega cat|Chat de supérette',sub:'Gato|Cat|Chat',d:'Guardián oficial de las tiendas de barrio.|Official guardian of the corner shop.|Gardien officiel des épiceries de quartier.',h:'Tiendas|Shops|Boutiques',p:'nulo',o:TR2},
  {e:'🐊',c:'rep',n:'Caimán|Alligator|Alligator',sub:'Reptil|Reptile|Reptile',d:'Rey de los pantanos. Hasta se cuela en tiendas y piscinas.|King of the swamps. It even wanders into shops and pools.|Roi des marais. Il s’invite même dans les magasins et les piscines.',h:'Grassrivers',p:'alto',o:TR1},
@@ -104,24 +118,33 @@ let cat=new URLSearchParams(location.search).get('c')||'', q='';
 if(cat&&!CL.some(c=>c[0]===cat)) cat='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const count=k=>A.filter(a=>a.c===k).length+(ZONE[k]?1:0);
+const inCat=(a,k)=>a.c===k||(a.x||[]).includes(k);
+const count=k=>A.filter(a=>inCat(a,k)).length+(ZONE[k]?1:0);
+const VL=['3/4 delantera|Front 3/4|3/4 avant','Lateral|Side|Profil','Trasera|Rear|Arrière','Frontal|Front|Avant','Superior|Top|Dessus'];
 function card(a){ const dg=DG[a.p], cn=L((CL.find(c=>c[0]===a.c)||['',''])[1]), sb=L(a.sub), dup=norm(cn).startsWith(norm(sb).slice(0,4));
-  return `<article class="card"><div class="ph" aria-hidden="true">${a.e}</div><div class="in">
-  <h2>${esc(L(a.n))}</h2><div class="tags"><span class="tag">${esc(cn)}</span>${dup?'':`<span class="tag">${esc(sb)}</span>`}${dg[1]>=2?`<span class="tag d${dg[1]}">⚠ ${esc(L(dg[0]))}</span>`:''}</div>
+  const ph=a.img?`<div class="ph im" data-img="${a.img}-v1.webp">${a.prem?`<span class="prem">★ ${esc(L(T.prem))}</span>`:''}<img src="${a.img}-v1-sm.webp" alt="${esc(L(a.n))}" loading="lazy"></div><div class="vw">${VL.map((l,i)=>`<button data-u="${a.img}-v${i+1}" aria-pressed="${i===0}" aria-label="${esc(L(l))}" title="${esc(L(l))}"><img src="${a.img}-v${i+1}-sm.webp" alt="" loading="lazy"></button>`).join('')}</div>`:`<div class="ph" aria-hidden="true">${a.e}</div>`;
+  return `<article class="card">${ph}<div class="in">
+  <h2>${esc(L(a.n))}</h2><div class="tags"><span class="tag">${esc(cn)}</span>${dup?'':`<span class="tag">${esc(sb)}</span>`}${(a.x||[]).map(k=>`<span class="tag prm">${esc(L((CL.find(c=>c[0]===k)||['',''])[1]))}</span>`).join('')}${dg[1]>=2?`<span class="tag d${dg[1]}">⚠ ${esc(L(dg[0]))}</span>`:''}</div>
   <p>${esc(L(a.d))}</p>
-  <dl class="facts"><dt>${esc(L(FL.h))}</dt><dd>${esc(L(a.h))}</dd><dt>${esc(L(FL.p))}</dt><dd>${esc(L(dg[0]))}</dd><dt>${esc(L(FL.o))}</dt><dd>${esc(L(a.o))}</dd></dl></div></article>`; }
+  <dl class="facts"><dt>${esc(L(FL.h))}</dt><dd>${esc(L(a.h))}</dd><dt>${esc(L(FL.p))}</dt><dd>${esc(L(dg[0]))}</dd>${a.o?`<dt>${esc(L(FL.o))}</dt><dd>${esc(L(a.o))}</dd>`:''}</dl></div></article>`; }
 function zone(k){ const z=ZONE[k]; return `<div class="zone"><span class="ico" aria-hidden="true">${z.ico}</span><div><b>${esc(L(z.n))}</b><span>${esc(L(z.d))}</span></div><a class="go" href="${z.u}">${esc(L(T.map))}</a></div>`; }
 function render(){
+  setTimeout(bind,0);
   document.documentElement.lang=lang; document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   back.textContent=L(T.back); h1.innerHTML=L(T.h1); sub.textContent=L(T.sub); note.textContent=L(T.note); document.getElementById('q').placeholder=L(T.search);
-  chips.innerHTML=[['',L(T.all),A.length]].concat(CL.map(([k,n])=>[k,L(n),count(k)])).map(([k,n,c])=>`<button data-c="${k}" aria-pressed="${cat===k}"${c?'':' class="empty"'}>${esc(n)}<span class="n">${k&&ZONE[k]?'🗺':(c||'—')}</span></button>`).join('');
+  chips.innerHTML=[['',L(T.all),A.length]].concat(CL.map(([k,n])=>[k,L(n),count(k)])).map(([k,n,c])=>`<button data-c="${k}" aria-pressed="${cat===k}"${c?'':' class="empty"'}>${esc(n)}<span class="n">${k&&ZONE[k]&&c===1?'🗺':(k&&ZONE[k]?c-1:(c||'—'))}</span></button>`).join('');
   chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{ cat=b.dataset.c; try{history.replaceState(null,'',cat?'?c='+cat:location.pathname)}catch(e){} render(); });
-  const list=A.filter(a=>(!cat||a.c===cat)&&(!q||norm(L(a.n)+' '+L(a.sub)+' '+L(a.d)+' '+L(a.h)).includes(q)));
+  const list=A.filter(a=>(!cat||inCat(a,cat))&&(!q||norm(L(a.n)+' '+L(a.sub)+' '+L(a.d)+' '+L(a.h)).includes(q)));
   const emptyBox=`<div class="na"><b>${esc(L(T.soon))}</b><span>${esc(L(T.soonP))}</span></div>`;
-  const block=k=>{ const l=list.filter(a=>a.c===k); return (ZONE[k]&&!q?zone(k):'')+(l.length?l.map(card).join(''):(ZONE[k]?'':emptyBox)); };
+  const block=k=>{ const l=list.filter(a=>inCat(a,k)); return (ZONE[k]&&!q?zone(k):'')+(l.length?l.map(card).join(''):(ZONE[k]?'':emptyBox)); };
   if(q){ grid.innerHTML=list.length?list.map(card).join(''):`<p class="sub">${esc(L(T.none))}</p>`; return; }
-  grid.innerHTML=cat?block(cat):CL.map(([k,n])=>{ const c=A.filter(a=>a.c===k).length; return `<h2 class="sec">${esc(L(n))} <small>${ZONE[k]?'🗺':(c||esc(L(T.soon)))}</small></h2>`+block(k); }).join('');
+  grid.innerHTML=cat?block(cat):CL.map(([k,n])=>{ const c=A.filter(a=>inCat(a,k)).length; return `<h2 class="sec">${esc(L(n))} <small>${c||(ZONE[k]?'🗺':esc(L(T.soon)))}</small></h2>`+block(k); }).join('');
 }
+function bind(){
+  grid.querySelectorAll('.ph.im').forEach(p=>p.onclick=()=>{ zoom.querySelector('img').src=p.dataset.img; zoom.showModal(); });
+  grid.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{ const cd=b.closest('.card'), ph=cd.querySelector('.ph'); ph.querySelector('img').src=b.dataset.u+'-sm.webp'; ph.dataset.img=b.dataset.u+'.webp'; const pr=ph.querySelector('.prem'); if(pr) pr.hidden=b!==cd.querySelector('.vw button'); cd.querySelectorAll('.vw button').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+}
+zoom.onclick=()=>zoom.close();
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('leonida-lang',lang)}catch(e){} render(); });
 document.getElementById('q').oninput=e=>{ q=norm(e.target.value.trim()); render(); };
 render();
