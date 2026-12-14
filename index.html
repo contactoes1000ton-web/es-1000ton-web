@@ -1758,7 +1758,7 @@ function renderDbHome(){
   $('#secTitle').innerHTML=L(DBT.h); $('#secCount').textContent=L(DBT.p);
   box.innerHTML=Object.entries(CATS).map(([k,v])=>{ const its=ITEMS.filter(i=>i.cat===k), ex=its.find(i=>i.img)||its[0];
     const href=k==='armas'?'armas.html':k==='vehiculos'?'vehiculos.html':k==='animales'?'animales.html':'?s='+k;
-    const cv=DBCOVER[k]; return `<a class="dbc" href="${href}" style="--c:${v.color}"><div class="visual">${cv?`<img class="cover" src="${cv.img}-sm.webp?v=2" alt="${L(cv.alt)}" loading="lazy" decoding="async" width="640" height="360">`:(ex?visualHTML(ex):'')}</div><div class="dbb"><span class="dbn">${DBN[k]||its.length}</span><h3>${L(v.label)}</h3><span class="dbo">${L(DBT.open)} →</span></div></a>`; }).join('');
+    const cv=DBCOVER[k]; return `<a class="dbc" href="${href}" style="--c:${v.color}"><div class="visual">${cv?`<img class="cover" src="${cv.img}-sm.webp?v=3" alt="${L(cv.alt)}" loading="lazy" decoding="async" width="640" height="360">`:(ex?visualHTML(ex):'')}</div><div class="dbb"><span class="dbn">${DBN[k]||its.length}</span><h3>${L(v.label)}</h3><span class="dbo">${L(DBT.open)} →</span></div></a>`; }).join('');
 }
 function renderGallery(){
   if(!SOLO){ renderDbHome(); return; }
