@@ -370,7 +370,7 @@ const iconZ=3.4;
 const iconSize=()=>z>=iconZ?Math.max(18,Math.min(26,18+(z-iconZ)*2.2)):Math.max(10,Math.min(18,8+z*2.8));
 let HEAT=null, hc=null, hc2=null, HLUT=null, BRUSH=null;
 function heatInit(){ BRUSH=document.createElement('canvas'); BRUSH.width=BRUSH.height=64; const g=BRUSH.getContext('2d'), gr=g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,64,64);
-  const stops=[[0,[8,90,110,0]],[.18,[14,140,170,80]],[.42,[45,212,238,150]],[.66,[120,226,120,195]],[.85,[190,240,70,220]],[1,[245,255,215,235]]]; HLUT=new Uint8ClampedArray(256*4);
+  const stops=[[0,[8,90,110,0]],[.18,[14,140,170,45]],[.42,[45,212,238,85]],[.66,[120,226,120,110]],[.85,[190,240,70,125]],[1,[245,255,215,140]]]; HLUT=new Uint8ClampedArray(256*4);
   for(let i=0;i<256;i++){ const t=i/255; let k=0; while(k<stops.length-2&&t>stops[k+1][0]) k++; const [t0,a]=stops[k],[t1,b]=stops[k+1], f=Math.min(1,Math.max(0,(t-t0)/(t1-t0))); for(let c=0;c<4;c++) HLUT[i*4+c]=a[c]+(b[c]-a[c])*f; }
   hc=document.createElement('canvas'); hc2=document.createElement('canvas'); }
 function drawHeat(){ if(!BRUSH) heatInit(); const w=Math.max(1,Math.round(W/2)), h=Math.max(1,Math.round(H/2)); if(hc.width!==w||hc.height!==h){ hc.width=hc2.width=w; hc.height=hc2.height=h; }
