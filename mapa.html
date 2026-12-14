@@ -369,15 +369,16 @@ function visible(p){ if(ONLY) return ONLY.has(p.id); if(hidden.has(C[p.c].id)) r
 let shown=[], clusters=[], clCache={key:'',list:[]};
 const iconZ=3.4;
 const iconSize=()=>z>=iconZ?Math.max(18,Math.min(26,18+(z-iconZ)*2.2)):Math.max(10,Math.min(18,8+z*2.8));
-let HEAT=null, heatOn=true, hc=null, hc2=null, HLUT=null, BRUSH=null;
+let HEAT=null, heatOn=true, APROX=false, HLUT2=null, hc=null, hc2=null, HLUT=null, BRUSH=null;
 function heatInit(){ BRUSH=document.createElement('canvas'); BRUSH.width=BRUSH.height=64; const g=BRUSH.getContext('2d'), gr=g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,64,64);
   const stops=[[0,[8,90,110,0]],[.18,[14,140,170,45]],[.42,[45,212,238,85]],[.66,[120,226,120,110]],[.85,[190,240,70,125]],[1,[245,255,215,140]]]; HLUT=new Uint8ClampedArray(256*4);
   for(let i=0;i<256;i++){ const t=i/255; let k=0; while(k<stops.length-2&&t>stops[k+1][0]) k++; const [t0,a]=stops[k],[t1,b]=stops[k+1], f=Math.min(1,Math.max(0,(t-t0)/(t1-t0))); for(let c=0;c<4;c++) HLUT[i*4+c]=a[c]+(b[c]-a[c])*f; }
+  HLUT2=new Uint8ClampedArray(256*4); for(let i=0;i<256;i++){ const t=i/255; HLUT2[i*4]=255; HLUT2[i*4+1]=150+80*t; HLUT2[i*4+2]=40+60*t; HLUT2[i*4+3]=t<.08?0:Math.min(125,40+t*140); }
   hc=document.createElement('canvas'); hc2=document.createElement('canvas'); }
 function drawHeat(){ if(!BRUSH) heatInit(); const w=Math.max(1,Math.round(W/2)), h=Math.max(1,Math.round(H/2)); if(hc.width!==w||hc.height!==h){ hc.width=hc2.width=w; hc.height=hc2.height=h; }
   const g=hc.getContext('2d',{willReadFrequently:true}); g.clearRect(0,0,w,h); const r=Math.max(7,150*sc())/2;
   for(const [x,y,v] of HEAT){ const p=toS(x,y); const px=p.x/2, py=p.y/2; if(px<-r||py<-r||px>w+r||py>h+r) continue; g.globalAlpha=Math.min(1,v*0.42); g.drawImage(BRUSH,px-r,py-r,r*2,r*2); }
-  g.globalAlpha=1; const id=g.getImageData(0,0,w,h), d=id.data; for(let i=3;i<d.length;i+=4){ const a=d[i]; if(!a) continue; const j=a*4; d[i-3]=HLUT[j]; d[i-2]=HLUT[j+1]; d[i-1]=HLUT[j+2]; d[i]=HLUT[j+3]; }
+  g.globalAlpha=1; const id=g.getImageData(0,0,w,h), d=id.data; for(let i=3;i<d.length;i+=4){ const a=d[i]; if(!a) continue; const j=a*4, LU=APROX?HLUT2:HLUT; d[i-3]=LU[j]; d[i-2]=LU[j+1]; d[i-1]=LU[j+2]; d[i]=LU[j+3]; }
   hc2.getContext('2d').putImageData(id,0,0); ctx.imageSmoothingEnabled=true; ctx.drawImage(hc2,0,0,W,H); }
 function drawMarkers(){
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H); if(HEAT){ if(heatOn) drawHeat(); if(ONLY&&ONLY.size){ ctx.save(); for(const p of P){ if(!ONLY.has(p.id)) continue; const q=toS(p.x,p.y); ctx.beginPath(); ctx.arc(q.x,q.y,17,0,7); ctx.fillStyle='rgba(5,22,26,.55)'; ctx.fill(); ctx.lineWidth=2.5; ctx.strokeStyle='#f5ffd7'; ctx.stroke(); } ctx.restore(); } }
@@ -744,22 +745,22 @@ fetch('mapa/datos.json?v=0907e02e').then(r=>r.json()).then(D=>{
       const b=document.createElement('div'); b.id='animBar'; b.style.cssText='z-index:40;display:flex;gap:10px;align-items:center;max-width:92vw;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(10,12,16,.92);border:1px solid rgba(163,230,53,.45);color:#eef0f4;font:600 13px Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(8px)';
       const hb=HEAT?`<button data-h style="border:1px solid rgba(163,230,53,.5);border-radius:999px;padding:5px 10px;background:rgba(163,230,53,.14);color:#e9ffc2;font:600 12px Inter,system-ui,sans-serif;cursor:pointer"></button>`:'';
       b.innerHTML=html+hb+`<button data-x style="border:0;border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.12);color:#fff;font:600 12px Inter,system-ui,sans-serif;cursor:pointer">${esc(L('Ver todo el mapa|Show full map|Toute la carte'))} ✕</button>`;
-      const hB=b.querySelector('[data-h]'); const hTxt=()=>{ if(hB) hB.textContent=heatOn?L('🔥 Quitar calor|🔥 Hide heat|🔥 Masquer chaleur'):L('🔥 Ver calor|🔥 Show heat|🔥 Voir chaleur'); };
+      const hB=b.querySelector('[data-h]'); const hTxt=()=>{ if(hB) hB.textContent=APROX?(heatOn?L('Quitar zona|Hide area|Masquer zone'):L('Ver zona|Show area|Voir zone')):(heatOn?L('🔥 Quitar calor|🔥 Hide heat|🔥 Masquer chaleur'):L('🔥 Ver calor|🔥 Show heat|🔥 Voir chaleur')); };
       if(hB){ hTxt(); hB.onclick=()=>{ heatOn=!heatOn; hTxt(); frame(); }; }
       b.querySelector('[data-x]').onclick=()=>{ exitAnim(); frame(); };
       document.body.appendChild(b); const bk=document.getElementById('animBack'); if(bk) bk.remove();
-      const st={heat:HEAT, only:ONLY?new Set(ONLY):null, html, view:{cx,cy,z}};
+      const st={heat:HEAT, aprox:APROX, only:ONLY?new Set(ONLY):null, html, view:{cx,cy,z}};
       window.__animBack=()=>{ let k=document.getElementById('animBack'); if(k) k.remove(); k=document.createElement('div'); k.id='animBack';
         k.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(10,12,16,.92);border:1px solid rgba(163,230,53,.45);box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(8px);font:600 12px Inter,system-ui,sans-serif;white-space:nowrap;max-width:92vw';
         k.innerHTML=`<button data-r style="border:0;border-radius:999px;padding:5px 11px;background:rgba(163,230,53,.14);color:#e9ffc2;font:inherit;cursor:pointer;overflow:hidden;text-overflow:ellipsis">↩ ${esc(L('Volver a|Back to|Retour à'))} ${esc(qt)}</button><button data-c aria-label="✕" style="border:0;border-radius:999px;width:26px;height:26px;background:transparent;color:#c9d3df;font:inherit;cursor:pointer">✕</button>`;
-        k.querySelector('[data-r]').onclick=()=>{ k.remove(); HEAT=st.heat; ONLY=st.only?new Set(st.only):null; heatOn=true; bar(st.html); flyTo(st.view.cx,st.view.cy,st.view.z); frame(); };
+        k.querySelector('[data-r]').onclick=()=>{ k.remove(); HEAT=st.heat; APROX=st.aprox; ONLY=st.only?new Set(st.only):null; heatOn=true; bar(st.html); flyTo(st.view.cx,st.view.cy,st.view.z); frame(); };
         k.querySelector('[data-c]').onclick=()=>{ k.remove(); window.__animBack=null; try{ history.replaceState(null,'',location.pathname); }catch(e){} };
         document.body.appendChild(k); };
       setTimeout(()=>{ st.view={cx,cy,z}; },1600); };
     const qf=U.get('fauna');
-    if(qf&&/^[a-z-]{2,30}$/.test(qf)){ fetch('mapa/fauna.json').then(r=>r.json()).then(F=>{ const pts=F[qf]; if(!pts||!pts.length) return; HEAT=pts;
+    if(qf&&/^[a-z-]{2,30}$/.test(qf)){ fetch('mapa/fauna.json').then(r=>r.json()).then(F=>{ const pts=F[qf]; if(!pts||!pts.length) return; HEAT=pts; APROX=(F._aprox||[]).includes(qf);
         const ids=new Set((qi||'').split(',').filter(Boolean).slice(0,60)); ONLY=ids; const nE=P.filter(p=>ids.has(p.id)).length;
-        bar(`<span>📍 <b>${esc(qt)}</b>${nE?` · ${nE} ${esc(L(nE===1?'lugar exacto|exact spot|lieu exact':'lugares exactos|exact spots|lieux exacts'))}`:''}</span>`);
+        bar(APROX?`<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#ffc25a;margin-right:6px;vertical-align:-1px"></span><b>${esc(qt)}</b> · ${esc(L('zona aproximada (análisis ES-1000TON)|approximate area (ES-1000TON analysis)|zone approximative (analyse ES-1000TON)'))}</span>`:`<span>📍 <b>${esc(qt)}</b>${nE?` · ${nE} ${esc(L(nE===1?'lugar exacto|exact spot|lieu exact':'lugares exactos|exact spots|lieux exacts'))}`:''}</span>`);
         const xs=pts.map(p=>p[0]).sort((a,b)=>a-b), ys=pts.map(p=>p[1]).sort((a,b)=>a-b), q=(a,f)=>a[Math.floor((a.length-1)*f)];
         const x0=q(xs,.02),x1=q(xs,.98),y0=q(ys,.02),y1=q(ys,.98), bw=x1-x0+600, bh=y1-y0+600;
         const nz=Math.max(1.4,Math.min(5.2,Math.log2(32*Math.min((W||innerWidth)/bw,(H||innerHeight)/bh)*0.85)));
