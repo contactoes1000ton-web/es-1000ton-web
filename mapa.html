@@ -784,7 +784,7 @@ fetch('mapa/datos.json?v=0907e02e').then(r=>r.json()).then(D=>{
     const qf=U.get('fauna');
     if(qf&&/^[a-z-]{2,30}$/.test(qf)){ fetch('mapa/fauna.json').then(r=>r.json()).then(F=>{ const pts=F[qf]; if(!pts||!pts.length) return; HEAT=pts; APROX=(F._aprox||[]).includes(qf);
         const ids=new Set((qi||'').split(',').filter(Boolean).slice(0,60)); ONLY=ids; const nE=P.filter(p=>ids.has(p.id)).length;
-        bar(APROX?`<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#ffc25a;margin-right:6px;vertical-align:-1px"></span><b>${esc(qt)}</b> · ${esc(L('zona aproximada (análisis ES-1000TON)|approximate area (ES-1000TON analysis)|zone approximative (analyse ES-1000TON)'))}</span>`:`<span>📍 <b>${esc(qt)}</b>${nE?` · ${nE} ${esc(L(nE===1?'lugar exacto|exact spot|lieu exact':'lugares exactos|exact spots|lieux exacts'))}`:''}</span>`);
+        bar(APROX?`<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#ffc25a;margin-right:6px;vertical-align:-1px"></span><b>${esc(qt)}</b> · ${esc(L('zona de hábitat|habitat area|zone d’habitat'))}</span>`:`<span>📍 <b>${esc(qt)}</b>${nE?` · ${nE} ${esc(L(nE===1?'lugar exacto|exact spot|lieu exact':'lugares exactos|exact spots|lieux exacts'))}`:''}</span>`);
         const xs=pts.map(p=>p[0]).sort((a,b)=>a-b), ys=pts.map(p=>p[1]).sort((a,b)=>a-b), q=(a,f)=>a[Math.floor((a.length-1)*f)];
         const x0=q(xs,.02),x1=q(xs,.98),y0=q(ys,.02),y1=q(ys,.98), bw=x1-x0+600, bh=y1-y0+600;
         const nz=Math.max(1.4,Math.min(5.2,Math.log2(32*Math.min((W||innerWidth)/bw,(H||innerHeight)/bh)*0.85)));
