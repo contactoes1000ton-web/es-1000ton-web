@@ -122,7 +122,7 @@ const inCat=(a,k)=>a.c===k||(a.x||[]).includes(k);
 const count=k=>A.filter(a=>inCat(a,k)).length+(ZONE[k]?1:0);
 const VL=['3/4 delantera|Front 3/4|3/4 avant','Lateral|Side|Profil','Trasera|Rear|Arrière','Frontal|Front|Avant','Superior|Top|Dessus'];
 function card(a){ const dg=DG[a.p], cn=L((CL.find(c=>c[0]===a.c)||['',''])[1]), sb=L(a.sub), dup=norm(cn).startsWith(norm(sb).slice(0,4));
-  const ph=a.img?`<div class="ph im" data-img="${a.img}-v1.webp">${a.prem?`<span class="prem">👑 ${esc(L(T.prem))}</span>`:''}<img src="${a.img}-v1-sm.webp" alt="${esc(L(a.n))}" loading="lazy"></div><div class="vw">${VL.map((l,i)=>`<button data-u="${a.img}-v${i+1}" aria-pressed="${i===0}" aria-label="${esc(L(l))}" title="${esc(L(l))}"><img src="${a.img}-v${i+1}-sm.webp" alt="" loading="lazy"></button>`).join('')}</div>`:`<div class="ph" aria-hidden="true">${a.e}</div>`;
+  const ph=a.img?`<div class="ph im" data-img="${a.img}-v1.webp?v=2">${a.prem?`<span class="prem">👑 ${esc(L(T.prem))}</span>`:''}<img src="${a.img}-v1-sm.webp?v=2" alt="${esc(L(a.n))}" loading="lazy"></div><div class="vw">${VL.map((l,i)=>`<button data-u="${a.img}-v${i+1}" aria-pressed="${i===0}" aria-label="${esc(L(l))}" title="${esc(L(l))}"><img src="${a.img}-v${i+1}-sm.webp?v=2" alt="" loading="lazy"></button>`).join('')}</div>`:`<div class="ph" aria-hidden="true">${a.e}</div>`;
   return `<article class="card">${ph}<div class="in">
   <h2>${esc(L(a.n))}</h2><div class="tags"><span class="tag">${esc(cn)}</span>${dup?'':`<span class="tag">${esc(sb)}</span>`}${(a.x||[]).map(k=>`<span class="tag prm">${esc(L((CL.find(c=>c[0]===k)||['',''])[1]))}</span>`).join('')}${dg[1]>=2?`<span class="tag d${dg[1]}">⚠ ${esc(L(dg[0]))}</span>`:''}</div>
   <p>${esc(L(a.d))}</p>
@@ -142,7 +142,7 @@ function render(){
 }
 function bind(){
   grid.querySelectorAll('.ph.im').forEach(p=>p.onclick=()=>{ zoom.querySelector('img').src=p.dataset.img; zoom.showModal(); });
-  grid.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{ const cd=b.closest('.card'), ph=cd.querySelector('.ph'); ph.querySelector('img').src=b.dataset.u+'-sm.webp'; ph.dataset.img=b.dataset.u+'.webp'; const pr=ph.querySelector('.prem'); if(pr) pr.hidden=b!==cd.querySelector('.vw button'); cd.querySelectorAll('.vw button').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+  grid.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{ const cd=b.closest('.card'), ph=cd.querySelector('.ph'); ph.querySelector('img').src=b.dataset.u+'-sm.webp?v=2'; ph.dataset.img=b.dataset.u+'.webp?v=2'; const pr=ph.querySelector('.prem'); if(pr) pr.hidden=b!==cd.querySelector('.vw button'); cd.querySelectorAll('.vw button').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
 }
 zoom.onclick=()=>zoom.close();
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; try{localStorage.setItem('leonida-lang',lang)}catch(e){} render(); });
