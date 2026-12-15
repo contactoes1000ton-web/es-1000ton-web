@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /pruebas/
+Disallow: /es-1000ton-web/pruebas/
 
 Sitemap: https://contactoes1000ton-web.github.io/es-1000ton-web/sitemap.xml
