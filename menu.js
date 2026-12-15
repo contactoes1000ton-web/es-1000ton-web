@@ -225,9 +225,10 @@ function socInit(){
   if(page==='mapa.html'||document.getElementById('esSocTab')) return;
   const st=document.createElement('style'); st.textContent=`
   #esSocTab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;rotate:180deg;border:0;cursor:pointer;
-   padding:14px 6px;border-radius:10px 0 0 10px;background:linear-gradient(180deg,#facc15,#f59e0b);color:#0b0b0e;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;
-   box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:.92;transition:padding .25s,opacity .25s}
+   padding:14px 6px;border-radius:10px 0 0 10px;background:rgba(20,20,28,.92);border:1px solid rgba(255,255,255,.22);border-left:0;color:#f4f4f5;backdrop-filter:blur(8px);font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;
+   box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:.92;transition:padding .25s,opacity .35s}
   #esSocTab:hover,#esSocTab[aria-expanded="true"]{padding-right:9px;opacity:1}
+  #esSocTab.dim{opacity:.3}#esSocTab.dim:hover,#esSocTab.dim:focus-visible,#esSocTab.dim[aria-expanded="true"]{opacity:1}
   #esSocPan{position:fixed;left:34px;top:50%;transform:translate(-12px,-50%);opacity:0;pointer-events:none;z-index:71;width:250px;max-height:86vh;overflow:auto;
    background:rgba(14,14,20,.96);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);transition:.25s;color:#f4f4f5;font-family:Inter,system-ui,sans-serif}
   #esSocPan.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
@@ -242,6 +243,7 @@ function socInit(){
   socTab=document.createElement('button'); socTab.id='esSocTab'; socTab.setAttribute('aria-expanded','false'); socTab.setAttribute('aria-controls','esSocPan');
   socPan=document.createElement('div'); socPan.id='esSocPan'; socPan.setAttribute('role','dialog');
   document.body.append(socTab,socPan); socRender();
+  const dimF=()=>socTab.classList.toggle('dim',scrollY>160); addEventListener('scroll',dimF,{passive:true}); dimF();
   socTab.onclick=e=>{ e.stopPropagation(); const on=!socPan.classList.contains('on'); socPan.classList.toggle('on',on); socTab.setAttribute('aria-expanded',on); };
   document.addEventListener('click',e=>{ if(socPan.classList.contains('on')&&!e.target.closest('#esSocPan')){ socPan.classList.remove('on'); socTab.setAttribute('aria-expanded','false'); } });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&socPan.classList.contains('on')){ socPan.classList.remove('on'); socTab.setAttribute('aria-expanded','false'); socTab.focus(); } });
