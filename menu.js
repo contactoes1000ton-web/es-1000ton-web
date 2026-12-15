@@ -214,7 +214,7 @@ const SOC=[
  ['Discord','Servidor ES-1000TON|ES-1000TON server|Serveur ES-1000TON','https://discord.gg/wuSJuvWuUK','#5865F2'],
  ['YouTube','@ES_1000TON','https://www.youtube.com/@ES_1000TON','#FF0033'],
  ['Twitch','es1000ton','https://www.twitch.tv/es1000ton','#9146FF'],
- ['TikTok','@miltonmoreno10','https://www.tiktok.com/@miltonmoreno10','#25F4EE'],
+ ['TikTok','@es_1000ton','https://www.tiktok.com/@es_1000ton','#25F4EE'],
  ['Instagram','@miltongmoreno','https://www.instagram.com/miltongmoreno/','#E1306C'],
  ['X','@MiltonGMoreno1','https://x.com/MiltonGMoreno1','#e5e7eb'],
  ['Threads','@miltongmorenog_7','https://www.threads.com/@miltongmorenog_7','#cbd5e1'],
