@@ -208,7 +208,50 @@ window.addEventListener('pageshow',rerender);
 window.addEventListener('es1000ton-account',rerender);
 setTimeout(()=>{ if(window.ES1000Sync&&ES1000Sync.on) ES1000Sync.on(()=>{ renderBar(); renderAcc(); }); },0);
 
-window.ESMenu={GROUPS,open,close,
+
+/* ---- pestaña lateral: Únete a la comunidad ---- */
+const SOC=[
+ ['Discord','Servidor ES-1000TON|ES-1000TON server|Serveur ES-1000TON','https://discord.gg/wuSJuvWuUK','#5865F2'],
+ ['YouTube','@ES_1000TON','https://www.youtube.com/@ES_1000TON','#FF0033'],
+ ['Twitch','es1000ton','https://www.twitch.tv/es1000ton','#9146FF'],
+ ['TikTok','@miltonmoreno10','https://www.tiktok.com/@miltonmoreno10','#25F4EE'],
+ ['Instagram','@miltongmoreno','https://www.instagram.com/miltongmoreno/','#E1306C'],
+ ['X','@MiltonGMoreno1','https://x.com/MiltonGMoreno1','#e5e7eb'],
+ ['Threads','@miltongmorenog_7','https://www.threads.com/@miltongmorenog_7','#cbd5e1'],
+ ['Facebook','Milton G. Moreno','https://www.facebook.com/profile.php?id=100007426594002','#1877F2']];
+const socLinks=()=>SOC.map(([n,h,u,c])=>`<a class="es-soc-a" href="${u}" target="_blank" rel="noopener" style="--c:${c}"><i></i><b>${n}</b><span>${esc(L(h))}</span></a>`).join('');
+let socTab,socPan;
+function socInit(){
+  if(page==='mapa.html'||document.getElementById('esSocTab')) return;
+  const st=document.createElement('style'); st.textContent=`
+  #esSocTab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;rotate:180deg;border:0;cursor:pointer;
+   padding:14px 6px;border-radius:10px 0 0 10px;background:linear-gradient(180deg,#a855f7,#ec4899);color:#fff;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;
+   box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:.92;transition:padding .25s,opacity .25s}
+  #esSocTab:hover,#esSocTab[aria-expanded="true"]{padding-right:9px;opacity:1}
+  #esSocPan{position:fixed;left:34px;top:50%;transform:translate(-12px,-50%);opacity:0;pointer-events:none;z-index:71;width:250px;max-height:86vh;overflow:auto;
+   background:rgba(14,14,20,.96);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);transition:.25s;color:#f4f4f5;font-family:Inter,system-ui,sans-serif}
+  #esSocPan.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+  #esSocPan h4{margin:0 0 4px;font-size:15px}#esSocPan p{margin:0 0 10px;font-size:12.5px;color:#a1a1aa}
+  .es-soc-a{display:grid;grid-template-columns:10px auto 1fr;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;color:#f4f4f5;text-decoration:none;font-size:13px}
+  .es-soc-a:hover{background:rgba(255,255,255,.07)}.es-soc-a i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+  .es-soc-a span{color:#a1a1aa;font-size:11.5px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .es-tour .es-soc-a{padding:6px 8px}
+  @media (max-width:700px){#esSocTab{padding:11px 4px;font-size:10.5px;opacity:.85}#esSocPan{left:26px;width:min(250px,calc(100vw - 40px))}}
+  @media print{#esSocTab,#esSocPan{display:none}}`;
+  document.head.appendChild(st);
+  socTab=document.createElement('button'); socTab.id='esSocTab'; socTab.setAttribute('aria-expanded','false'); socTab.setAttribute('aria-controls','esSocPan');
+  socPan=document.createElement('div'); socPan.id='esSocPan'; socPan.setAttribute('role','dialog');
+  document.body.append(socTab,socPan); socRender();
+  socTab.onclick=e=>{ e.stopPropagation(); const on=!socPan.classList.contains('on'); socPan.classList.toggle('on',on); socTab.setAttribute('aria-expanded',on); };
+  document.addEventListener('click',e=>{ if(socPan.classList.contains('on')&&!e.target.closest('#esSocPan')){ socPan.classList.remove('on'); socTab.setAttribute('aria-expanded','false'); } });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&socPan.classList.contains('on')){ socPan.classList.remove('on'); socTab.setAttribute('aria-expanded','false'); socTab.focus(); } });
+}
+function socRender(){ if(!socTab) return; socTab.textContent=L('📣 Únete a la comunidad|📣 Join the community|📣 Rejoins la communauté');
+  socPan.innerHTML=`<h4>${esc(L('Únete a la comunidad|Join the community|Rejoins la communauté'))}</h4><p>${esc(L('Síguenos y comparte tus partidas con nosotros.|Follow us and share your games with us.|Suis-nous et partage tes parties avec nous.'))}</p>${socLinks()}`; }
+if(document.body) socInit(); else document.addEventListener('DOMContentLoaded',socInit);
+new MutationObserver(socRender).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-ui']});
+
+window.ESMenu={GROUPS,open,close,socLinks,
   nav(el){ navEl=el; renderNav(); },
   hub(el){ hubEl=el; renderHub(); },
   button(el,label){ const s=document.createElement('span'); s.innerHTML=`<button class="esm-btn" data-esm-open aria-label="${esc(L(T.menu))}" title="${esc(L(T.menu))}">☰${label?' <span>'+esc(L(T.menu))+'</span>':''}</button>`; el.appendChild(s.firstChild); },
