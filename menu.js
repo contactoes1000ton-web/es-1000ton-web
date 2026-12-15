@@ -225,7 +225,7 @@ function socInit(){
   if(page==='mapa.html'||document.getElementById('esSocTab')) return;
   const st=document.createElement('style'); st.textContent=`
   #esSocTab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:70;writing-mode:vertical-rl;rotate:180deg;border:0;cursor:pointer;
-   padding:14px 6px;border-radius:10px 0 0 10px;background:linear-gradient(180deg,#a855f7,#ec4899);color:#fff;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;
+   padding:14px 6px;border-radius:10px 0 0 10px;background:linear-gradient(180deg,#facc15,#f59e0b);color:#0b0b0e;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;
    box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:.92;transition:padding .25s,opacity .25s}
   #esSocTab:hover,#esSocTab[aria-expanded="true"]{padding-right:9px;opacity:1}
   #esSocPan{position:fixed;left:34px;top:50%;transform:translate(-12px,-50%);opacity:0;pointer-events:none;z-index:71;width:250px;max-height:86vh;overflow:auto;
