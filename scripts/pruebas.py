@@ -34,7 +34,7 @@ def pruebas():
         p = os.path.join('pruebas', f); s = open(p, encoding='utf-8').read()
         s = re.sub(r'<meta name="robots"[^>]*>', '', s)
         s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">', 1)
-        s = s.replace('/es-1000ton-web/', '/es-1000ton-web/pruebas/')
+        s = s.replace('"/es-1000ton-web/', '"/pruebas/').replace('"/favicon', '"/pruebas/favicon').replace('"/img/', '"/pruebas/img/').replace('href="/"', 'href="/pruebas/"').replace('href="/mapa.html"', 'href="/pruebas/mapa.html"')
         s = s.replace("im.src='tiles/'", "im.src='../tiles/'")
         s = re.sub(r'(<body[^>]*>)', r'\1' + BANNER, s, count=1)
         open(p, 'w', encoding='utf-8').write(s)
