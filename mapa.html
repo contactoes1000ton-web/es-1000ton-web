@@ -121,6 +121,9 @@
   .ctrl button,.ctrl a{width:44px;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:rgba(10,12,18,.86);backdrop-filter:blur(10px);font-size:20px;cursor:pointer;display:grid;place-items:center}
   .ctrl button:hover,.ctrl a:hover{background:var(--pink)}
   .ctrl svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2}
+.ctrl img{width:24px;height:24px;display:block}
+.ctrl a.dc{background:#5865F2;border-color:#5865F2;box-shadow:0 6px 18px rgba(88,101,242,.45)}
+.ctrl a.dc:hover,.ctrl a.dc:focus-visible{background:#4752C4;border-color:#4752C4}
   .menuBtn{position:absolute;left:12px;top:12px;z-index:3;display:none;align-items:center;gap:8px;padding:10px 14px;border-radius:13px;border:1px solid rgba(255,255,255,.14);background:rgba(10,12,18,.9);cursor:pointer;font-weight:600}
   .menuBtn svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none}
   .legend{position:absolute;left:12px;bottom:12px;padding:6px 11px;border-radius:10px;background:rgba(10,12,18,.78);backdrop-filter:blur(10px);font-size:11px;color:#c9d3df;z-index:2}
@@ -270,6 +273,8 @@
     <div class="ctrl">
       <button id="zIn" aria-label="Acercar">+</button><button id="zOut" aria-label="Alejar">−</button><button id="zReset" aria-label="Ver todo">⟲</button><button id="mode" class="mode" aria-label="Día / Noche">☀️</button>
       <a href="./" id="home" aria-label="Inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a>
+      <button id="rkBtn" class="rk" data-open-ranking title="Ranking de la comunidad" aria-label="Ranking de la comunidad" data-l-title="Ranking de la comunidad|Community leaderboard|Classement de la communauté"><img src="img/ico/puntos.svg" alt="" width="24" height="24"></button>
+      <a id="dcBtn" class="dc" href="https://discord.gg/wuSJuvWuUK" target="_blank" rel="noopener" data-src="mapa-flotante" title="Únete a la comunidad" aria-label="Únete a la comunidad" data-l-title="Únete a la comunidad|Join the community|Rejoins la communauté"><img src="img/ico/discord-w.webp" alt="" width="24" height="24"></a>
     </div>
     <div class="route" id="route" hidden></div>
     <div class="pop" id="pop" hidden></div>
@@ -281,7 +286,7 @@
 <div class="toast" id="toast"></div>
 <dialog id="dlg"><button class="dx" id="dx" aria-label="Cerrar">✕</button><div id="dlgBody"></div></dialog>
 
-<script src="sync.js?v=20261215a"></script>
+<script src="sync.js?v=20261218e"></script>
 <script>
 (function(){
 'use strict';
@@ -808,7 +813,7 @@ fetch('mapa/datos.json?v=0907e02e').then(r=>r.json()).then(D=>{
 }).catch(()=>{ $('#loading').textContent='Error'; });
 })();
 </script>
-<script src="menu.js?v=20261215e"></script>
+<script src="menu.js?v=20261218e"></script>
 <script>(function(){ const top=document.querySelector('#side .top'), lang=top&&top.querySelector('.lang'); if(top&&window.ESMenu){ const s=document.createElement('span'); s.style.cssText='display:contents'; top.insertBefore(s,lang); ESMenu.button(s); const b=s.querySelector('button'); if(b){ b.style.padding='7px 10px'; } } })();</script>
 </body>
 </html>
