@@ -12,6 +12,16 @@ const EXTRA_NAMES = (Deno.env.get("DISCORD_EXTRA_ROLE_NAMES") ?? "Ciudadano de V
 const API = "https://discord.com/api/v10";
 const ORIGINS = ["https://gtaeston.com", "https://www.gtaeston.com", "http://localhost:8765"];
 
+// clave de servidor (proyectos con claves antiguas o nuevas)
+function secretKey(): string {
+  const k = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("SUPABASE_SECRET_KEY");
+  if (k) return k;
+  try {
+    const o = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
+    return String(o.default ?? Object.values(o)[0] ?? "");
+  } catch { return ""; }
+}
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("Origin") ?? "";
   const cors = {
@@ -28,7 +38,7 @@ Deno.serve(async (req) => {
 
   // 1. ¿Quién es? (sesión de la web)
   const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
-  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, secretKey());
   const { data: { user }, error } = await db.auth.getUser(jwt);
   if (error || !user) return out({ error: "nosess" }, 401);
   const idn = (user.identities ?? []).find((i) => i.provider === "discord");
