@@ -55,6 +55,7 @@ const GROUPS=[
   {id:'leonida', ico:'🏙', n:'Viaje por Leonida|Leonida tour|Voyage à Leonida', d:'De Vice City a Mount Kalaga|From Vice City to Mount Kalaga|De Vice City au mont Kalaga', href:'#leonida'},
   {id:'test', ico:'🎲', n:'¿Qué personaje eres?|Which character are you?|Quel personnage êtes-vous ?', d:'Test de 1 minuto|1-minute quiz|Quiz d\'une minute', href:'#test'},
   {id:'faq', ico:'❓', n:'Preguntas frecuentes|FAQ|Questions fréquentes', d:'Precio, tamaño, PC, online…|Price, size, PC, online…|Prix, taille, PC, en ligne…', href:'#faq'},
+  {id:'rank', ico:'🏆', n:'Ranking de la comunidad|Community leaderboard|Classement de la communauté', d:'Top 10 y cómo ganar puntos|Top 10 and how to earn points|Top 10 et comment gagner des points', href:'#ranking'},
   {id:'comm', ico:'💬', n:'Comunidad|Community|Communauté', d:'Discord, redes y quién soy|Discord, socials and about me|Discord, réseaux et qui suis-je', href:'#comunidad'}
  ]}
 ];
