@@ -179,8 +179,12 @@
     if(note) h+=note;
     h+='</div>'; dlg.innerHTML=h; bind();
   }
-  function dcBox(box,st){
+  async function hasDc(){ try{ const at=await tok(); if(!at) return false; const u=await fetch(SB_URL+'/auth/v1/user',{headers:{apikey:SB_KEY,Authorization:'Bearer '+at}}).then(r=>r.json()); return (u.identities||[]).some(i=>i.provider==='discord'); }catch(e){ return false; } }
+  async function dcBox(box,st){
     if(st===null){ box.remove(); return; }
+    if(!st&&await hasDc()){ /* Discord ya unido a esta cuenta: completar la vinculación (rango y puntos) */
+      box.innerHTML=`<span class="dcico">${DC_SVG}</span><span class="grow">${esc(L('Completando la vinculación con Discord…|Finishing your Discord link…|Finalisation de la liaison Discord…'))}</span>`;
+      try{ const j=await dcSync(); render(dcMsg(j)); }catch(x){ box.insertAdjacentHTML('beforeend',dcErr(x)); } return; }
     if(!st){ box.innerHTML=`<span class="dcico">${DC_SVG}</span><span class="grow"><b>${esc(L('Vincula tu Discord|Link your Discord|Lie ton Discord'))}</b><br>${esc(L('Consigue el rango «Colaborador Web», la zona VIP privada del servidor y +10 puntos.|Get the “Web Contributor” role, the server’s private VIP area and +10 points.|Obtiens le rôle « Collaborateur Web », la zone VIP privée et +10 points.'))}</span><button class="b dc" data-dclink>${esc(L('Vincular Discord|Link Discord|Lier Discord'))}</button>`;
       box.querySelector('[data-dclink]').onclick=async e=>{ e.target.disabled=true; try{ await dcLink(); }catch(x){ e.target.disabled=false; box.insertAdjacentHTML('beforeend',dcErr(x)); } }; return; }
     box.innerHTML=`${st.avatar_url?`<img class="av" src="${esc(st.avatar_url)}" alt="">`:`<span class="dcico">${DC_SVG}</span>`}<span class="grow"><b>${esc(st.usuario||'Discord')}</b> · ${esc(L('vinculado|linked|lié'))} ✓<br>${st.rol_ok?`<span class="tag">⭐ ${esc(L('Colaborador Web|Web Contributor|Collaborateur Web'))}</span>`:esc(L('Falta el rango: únete al servidor y compruébalo.|Role pending: join the server and check again.|Rôle en attente : rejoins le serveur et vérifie.'))}</span>
@@ -216,7 +220,7 @@
   /* volver desde los enlaces del correo (confirmar cuenta / nueva contraseña) en cualquier página */
   (()=>{ const q=new URLSearchParams(location.search), he=new URLSearchParams(location.hash.slice(1)), ed=he.get('error_description')||q.get('error_description');
     if(ed){ history.replaceState(null,'',location.pathname); const note=`<p class="er">${esc(/already linked|identity_already_exists/i.test(ed)?L('Esa cuenta de Discord ya está vinculada a otra cuenta de la web.|That Discord account is already linked to another site account.|Ce compte Discord est déjà lié à un autre compte.'):(/exchange external code/i.test(ed)?L('No se pudo conectar con Discord (error de configuración del servidor). Avisa al administrador.|Could not connect to Discord (server configuration error). Please tell the admin.|Connexion Discord impossible (erreur de configuration). Préviens l’administrateur.'):L('No se completó el acceso con Discord. Inténtalo de nuevo.|Discord sign-in was not completed. Please try again.|La connexion Discord n’a pas abouti. Réessaie.')))}</p>`;
-      const go=()=>{ openAccount(); const t=dlg&&dlg.querySelector('h3'); t?t.insertAdjacentHTML('afterend',note):render(note); }; document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>setTimeout(go,300)):setTimeout(go,300); } })();
+      const go=async()=>{ if(/already linked|identity_already_exists/i.test(ed)&&await hasDc()){ openAccount(); return; } openAccount(); const t=dlg&&dlg.querySelector('h3'); t?t.insertAdjacentHTML('afterend',note):render(note); }; document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>setTimeout(go,300)):setTimeout(go,300); } })();
   (()=>{ const h=new URLSearchParams(location.hash.slice(1)); if(!h.get('access_token')) return;
     keep({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600,user:null});
     history.replaceState(null,'',location.pathname+location.search); const type=h.get('type'); if(type==='signup') S._justSignedUp=true;

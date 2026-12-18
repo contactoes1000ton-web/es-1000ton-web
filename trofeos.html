@@ -168,7 +168,7 @@
 <div class="mini" id="mini" aria-hidden="true"><b id="mPct">0%</b><i><b id="mBar"></b></i><span id="mTxt"></span></div>
 <dialog id="zoom" onclick="this.close()"><img alt=""><p></p></dialog>
 <div class="toast" id="toast"></div>
-<script src="sync.js?v=20261218c"></script>
+<script src="sync.js?v=20261218d"></script>
 <script src="capturas.js?v=20261214d"></script>
 <script>
 let lang='es'; try{lang=localStorage.getItem('leonida-lang')||''}catch(e){} if(!['es','en','fr'].includes(lang)) lang=(navigator.language||'es').slice(0,2); if(!['es','en','fr'].includes(lang)) lang='es';
@@ -320,6 +320,6 @@ ESShots.init({L,loc,toast,name:id=>{ const t=TR.find(x=>'tr:'+x.id===id); return
 render();
 if(window.ES1000Sync){ ES1000Sync.on((st,info)=>{ if(info&&info.changed){ reload(); render(); } else cloudUI(st); }); ES1000Sync.pull(); }
 </script>
-<script src="menu.js?v=20261218c" data-bar></script>
+<script src="menu.js?v=20261218d" data-bar></script>
 </body>
 </html>
