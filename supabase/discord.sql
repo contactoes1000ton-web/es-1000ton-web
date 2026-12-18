@@ -21,6 +21,8 @@ drop policy if exists dv_delete on public.discord_vinculos;
 create policy dv_delete on public.discord_vinculos for delete to authenticated
   using (user_id = auth.uid() or public.is_admin());
 grant select, delete on public.discord_vinculos to authenticated;
+-- la función del servidor (discord-vincular) es la única que escribe
+grant select, insert, update, delete on public.discord_vinculos to service_role;
 
 -- El avatar del perfil puede ser uno de los 16 iconos o la foto de Discord
 alter table public.perfiles drop constraint if exists perfiles_avatar_check;

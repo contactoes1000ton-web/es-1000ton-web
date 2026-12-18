@@ -55,11 +55,11 @@ Deno.serve(async (req) => {
   const bot = { Authorization: `Bot ${BOT}`, "Content-Type": "application/json", "X-Audit-Log-Reason": "Vinculado en gtaeston.com" };
   // buscar los roles por su nombre (sin importar emojis delante)
   const rr0 = await fetch(`${API}/guilds/${GUILD}/roles`, { headers: bot });
-  if (!rr0.ok) return out({ error: "bot", status: rr0.status }, 502);
+  if (!rr0.ok) { console.error("bot roles:", rr0.status, await rr0.text()); return out({ error: "bot", status: rr0.status }, 502); }
   const roles = (await rr0.json()) as { id: string; name: string }[];
   const find = (n: string) => roles.find((r) => r.name.toLowerCase().includes(n.toLowerCase()))?.id;
   const ROLE = find(ROLE_NAME);
-  if (!ROLE) return out({ error: "norole" }, 500);
+  if (!ROLE) { console.error("rol no encontrado:", ROLE_NAME, roles.map((r) => r.name)); return out({ error: "norole" }, 500); }
   const EXTRA = EXTRA_NAMES.map(find).filter((x): x is string => !!x);
   let enServidor = false, rolOk = false;
 
@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
     user_id: user.id, discord_id: did, usuario, avatar_url: av,
     en_servidor: enServidor, rol_ok: rolOk, actualizado_at: new Date().toISOString(),
   }, { onConflict: "user_id" });
-  if (e2) return out({ error: /duplicate/i.test(e2.message) ? "duplicado" : "db" }, 500);
+  if (e2) { console.error("discord_vinculos:", e2.message, e2.code, e2.details); return out({ error: /duplicate/i.test(e2.message) ? "duplicado" : "db", detail: e2.message }, 500); }
 
   return out({ ok: true, rol: rolOk, servidor: enServidor, usuario, avatar_url: av });
 });
