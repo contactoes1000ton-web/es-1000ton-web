@@ -42,17 +42,9 @@ drop policy if exists fotos_delete on public.fotos;
 create policy fotos_delete on public.fotos for delete to authenticated
   using (public.is_admin() or user_id = auth.uid());
 
--- máximo 20 fotos al día por usuario
-create or replace function public.fotos_limite() returns trigger
-language plpgsql security definer set search_path = public as $$
-begin
-  if (select count(*) from public.fotos where user_id = new.user_id and created_at > now() - interval '1 day') >= 20 then
-    raise exception 'Has llegado al máximo de 20 fotos al día';
-  end if;
-  return new;
-end $$;
+-- sin límite de fotos al día (quitado el 25 dic 2026)
 drop trigger if exists fotos_limite on public.fotos;
-create trigger fotos_limite before insert on public.fotos for each row execute function public.fotos_limite();
+drop function if exists public.fotos_limite();
 
 grant select on public.fotos to anon, authenticated;
 grant insert, update, delete on public.fotos to authenticated;
